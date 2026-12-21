@@ -75,5 +75,5 @@ If you use this code or data, please cite the article (citation to be added afte
 
 ## License
 
-To be added by the authors before release. The files in `patches/` modify OpenAirInterface and FlexRIC and are subject
-to their licences (OAI Public License v1.1 and the FlexRIC licence, respectively).
+MIT License (see `LICENSE`). The files in `patches/` modify OpenAirInterface and FlexRIC and are not covered by the MIT
+License; they are subject to the licences of those projects (OAI Public License v1.1 and the FlexRIC licence, respectively).
