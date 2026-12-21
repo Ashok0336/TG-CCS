@@ -1,0 +1,38 @@
+# DL+UL slice-quota prototype on top of ranfeas-oai-e2:dev (incremental rebuild only).
+# Build from repo root:
+#   docker build -f ci-scripts/yaml_files/5g_rfsimulator/ran/docker/Dockerfile.ran \
+#     --build-arg JOBS=2 -t ranfeas-oai-e2:proto .
+FROM ranfeas-oai-e2:dev
+ARG JOBS=2
+COPY CMakeLists.txt /oai-ran/CMakeLists.txt
+COPY openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.h openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.c \
+     openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c \
+     /oai-ran/openair2/LAYER2/NR_MAC_gNB/
+COPY openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c /oai-ran/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/
+# KPM S-NSSAI (SST+SD) condition crash fix: malloc(**sd) -> malloc(sizeof(**sd))
+# + KPM delta state keyed by UE (concurrent subscriptions corrupted RRU.PrbTot*/UEThp*/PdcpSduVolume*)
+COPY openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm.c openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm_subs.c /oai-ran/openair2/E2AP/RAN_FUNCTION/O-RAN/
+COPY openair2/RRC/NR/rrc_gNB.c /oai-ran/openair2/RRC/NR/rrc_gNB.c
+# COPY keeps source mtimes (older than the .o files built in ranfeas-oai-e2:dev) -> touch
+RUN cd /oai-ran && touch CMakeLists.txt openair2/RRC/NR/rrc_gNB.c openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.* openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm.c openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm_subs.c && sleep 1 && touch openair2/LAYER2/NR_MAC_gNB/*.c && \
+    cd /oai-ran/cmake_targets/ran_build/build && nice -n 19 ninja -j${JOBS} nr-softmodem && ls -la nr-softmodem
+# FlexRIC robustness fix (EINTR in epoll_wait aborted the gNB's E2 agent / could corrupt the nearRT-RIC):
+# patched sources from the vendored FlexRIC -> the copy inside OAI (agent, linked into nr-softmodem) and /flexric (RIC)
+COPY ci-scripts/yaml_files/5g_rfsimulator/flexric/src/agent/asio_agent.c /oai-ran/openair2/E2AP/flexric/src/agent/asio_agent.c
+COPY ci-scripts/yaml_files/5g_rfsimulator/flexric/src/agent/asio_agent.c /flexric/src/agent/asio_agent.c
+COPY ci-scripts/yaml_files/5g_rfsimulator/flexric/src/ric/iApp/asio_iapp.c /flexric/src/ric/iApp/asio_iapp.c
+RUN touch /oai-ran/openair2/E2AP/flexric/src/agent/asio_agent.c /flexric/src/agent/asio_agent.c /flexric/src/ric/iApp/asio_iapp.c && \
+    cd /oai-ran/cmake_targets/ran_build/build && nice -n 19 ninja -j${JOBS} nr-softmodem && \
+    cd /flexric/build && nice -n 19 ninja -j${JOBS} nearRT-RIC && ninja install >/dev/null
+# xApp
+COPY ci-scripts/yaml_files/5g_rfsimulator/ran/xapp/xapp_slice_quota.c /flexric/examples/xApp/c/slice/
+RUN cd /flexric/examples/xApp/c/slice && \
+    printf '\nadd_executable(xapp_slice_quota xapp_slice_quota.c ../../../../src/util/alg_ds/alg/defer.c ../../../../src/util/time_now_us.c)\ntarget_link_libraries(xapp_slice_quota PUBLIC e42_xapp -pthread -lsctp -ldl)\n' >> CMakeLists.txt && \
+    cd /flexric/build && nice -n 19 ninja -j${JOBS} xapp_slice_quota && \
+    cp examples/xApp/c/slice/xapp_slice_quota /usr/local/bin/
+COPY ci-scripts/yaml_files/5g_rfsimulator/ran/xapp/xapp_kpm_slice.c /flexric/examples/xApp/c/monitor/
+RUN cd /flexric/examples/xApp/c/monitor && \
+    printf '\nadd_executable(xapp_kpm_slice xapp_kpm_slice.c ../../../../src/util/alg_ds/alg/defer.c)\ntarget_link_libraries(xapp_kpm_slice PUBLIC e42_xapp -pthread -lsctp -ldl)\n' >> CMakeLists.txt && \
+    cd /flexric/build && nice -n 19 ninja -j${JOBS} xapp_kpm_slice && cp examples/xApp/c/monitor/xapp_kpm_slice /usr/local/bin/
+# traffic tools for the test
+RUN apt-get update && apt-get install -y --no-install-recommends iperf3 && rm -rf /var/lib/apt/lists/*

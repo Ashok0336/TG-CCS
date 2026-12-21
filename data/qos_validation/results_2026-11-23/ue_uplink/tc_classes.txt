@@ -1,0 +1,45 @@
+## fifo
+class htb 1:10 parent 1:1 prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 19329024 bytes 16208 pkt (dropped 0, overlimits 16202 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 16208 borrowed: 0 giants: 0
+ tokens: -17812 ctokens: -17812
+
+class htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 19329024 bytes 16208 pkt (dropped 0, overlimits 4 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: -17812 ctokens: -17812
+
+## prio
+class htb 1:10 parent 1:1 prio 1 rate 8Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 19080744 bytes 14698 pkt (dropped 0, overlimits 8894 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 11964 borrowed: 2734 giants: 0
+ tokens: -22300 ctokens: -15463
+
+class htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 19314744 bytes 16198 pkt (dropped 0, overlimits 2736 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2734 borrowed: 0 giants: 0
+ tokens: -32887 ctokens: -32887
+
+class htb 1:20 parent 1:1 prio 0 rate 2Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 234000 bytes 1500 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 1500 borrowed: 0 giants: 0
+ tokens: 90250 ctokens: 18050
+
+## fifo2
+class htb 1:10 parent 1:1 prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 19329024 bytes 16208 pkt (dropped 0, overlimits 16204 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 16208 borrowed: 0 giants: 0
+ tokens: -17841 ctokens: -17841
+
+class htb 1:1 root rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 19329024 bytes 16208 pkt (dropped 0, overlimits 2 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: -17841 ctokens: -17841
+

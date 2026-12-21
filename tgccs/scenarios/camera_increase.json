@@ -1,0 +1,3 @@
+{"name": "camera_increase", "_comment": "Camera rate rises from 10 to 18 Mbit/s with 50 sensors at N6 capacity 22 Mbit/s.",
+ "duration": 60, "camera_mbps": 10, "n_sensors": 50, "parent_mbps": 22, "hold": 3,
+ "events": [{"t": 20, "type": "camera_rate", "mbps": 18}]}

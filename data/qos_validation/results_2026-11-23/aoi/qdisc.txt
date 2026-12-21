@@ -1,0 +1,102 @@
+## fifo
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+## after fifo
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 30880756 bytes 28002 pkt (dropped 0, overlimits 24672 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 30880756 bytes 28002 pkt (dropped 0, overlimits 9961 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 21436 borrowed: 0 giants: 0
+ tokens: 7862 ctokens: 7862
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 608 bytes 8 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 8 borrowed: 0 giants: 0
+ tokens: 15562499 ctokens: 9337
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 28966896 bytes 20088 pkt (dropped 0, overlimits 6816 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2602 borrowed: 17486 giants: 0
+ tokens: -58677 ctokens: -742
+
+class htb 1:3 parent 1:fffe prio 0 rate 500Kbit ceil 1Mbit burst 1564b cburst 1564b 
+ Sent 1913252 bytes 7906 pkt (dropped 0, overlimits 7895 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 3956 borrowed: 3950 giants: 0
+ tokens: -16228 ctokens: -30228
+
+## headdrop
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 30880756 bytes 28002 pkt (dropped 0, overlimits 24672 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo_head_drop 30: parent 1:3 limit 20p
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+## after headdrop
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 61730472 bytes 55866 pkt (dropped 7226, overlimits 49190 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc pfifo_head_drop 30: parent 1:3 limit 20p
+ Sent 1881308 bytes 7774 pkt (dropped 7226, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 61730472 bytes 55866 pkt (dropped 0, overlimits 19906 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 42807 borrowed: 0 giants: 0
+ tokens: 7862 ctokens: 7862
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 678 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 9 borrowed: 0 giants: 0
+ tokens: 15562499 ctokens: 9337
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 57935234 bytes 40177 pkt (dropped 0, overlimits 13627 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 5204 borrowed: 34973 giants: 0
+ tokens: -46986 ctokens: -4511
+
+class htb 1:3 parent 1:fffe leaf 30: prio 0 rate 500Kbit ceil 1Mbit burst 1564b cburst 1564b 
+ Sent 3794560 bytes 15680 pkt (dropped 7226, overlimits 15657 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 7846 borrowed: 7834 giants: 0
+ tokens: -16223 ctokens: -30223
+
+## fifo2
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 61730472 bytes 55866 pkt (dropped 7226, overlimits 49190 requeues 0) 
+ backlog 0b 0p requeues 0
+## after fifo2
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 92627108 bytes 83924 pkt (dropped 7226, overlimits 73496 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 92627108 bytes 83924 pkt (dropped 0, overlimits 29633 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 64275 borrowed: 0 giants: 0
+ tokens: 7862 ctokens: 7862
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 720 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 10 borrowed: 0 giants: 0
+ tokens: 15666666 ctokens: 9400
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 86903572 bytes 60266 pkt (dropped 0, overlimits 20250 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 7806 borrowed: 52460 giants: 0
+ tokens: -47226 ctokens: -3987
+
+class htb 1:3 parent 1:fffe prio 0 rate 500Kbit ceil 1Mbit burst 1564b cburst 1564b 
+ Sent 5722816 bytes 23648 pkt (dropped 7226, overlimits 23613 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 11833 borrowed: 11815 giants: 0
+ tokens: -16168 ctokens: -30168
+

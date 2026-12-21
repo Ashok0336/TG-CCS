@@ -1,0 +1,122 @@
+{
+ "frozen_at": "2026-12-14T14:20:51",
+ "actions": [
+  "none",
+  "realloc_s_small",
+  "realloc_s_large",
+  "headdrop_5",
+  "headdrop_20",
+  "headdrop_100",
+  "realloc_s_small_headdrop_20",
+  "tighten_camera",
+  "tighten_camera_realloc_s_large",
+  "cam_rate_60",
+  "cam_rate_60_headdrop_20",
+  "ran_ctrl_grant",
+  "ran_cam_ul40",
+  "ran_ctrl_grant_cam_ul40",
+  "ran_sens_ul_min20",
+  "cam_rate_60_ran_ctrl_grant",
+  "ran_ctrl_grant_realloc_s_small",
+  "ran_ctrl_grant_headdrop_20",
+  "ran_ctrl_grant_realloc_s_small_headdrop_20"
+ ],
+ "eta": {
+  "0": 1.0,
+  "1": 1.0,
+  "3": 1.0
+ },
+ "cam_base": 0.05,
+ "cam_scale": 0.01,
+ "ran_effects": {
+  "ran_ctrl_grant": {
+   "control": -0.7907383333333333,
+   "camera": 0.04667166666666667,
+   "sensors": 0.0,
+   "n_units": 60
+  },
+  "ran_cam_ul40": {
+   "control": 0.009441666666666673,
+   "camera": 0.09611666666666667,
+   "sensors": -0.005526666666666667,
+   "n_units": 60
+  },
+  "ran_ctrl_grant_cam_ul40": {
+   "control": -0.7907016666666666,
+   "camera": 0.08556,
+   "sensors": -0.002865000000000001,
+   "n_units": 60
+  },
+  "ran_sens_ul_min20": {
+   "control": 0.005041666666666674,
+   "camera": 0.012781666666666667,
+   "sensors": -8.666666666666637e-05,
+   "n_units": 60
+  },
+  "cam_rate_60_ran_ctrl_grant": {
+   "control": -0.7907383333333333,
+   "camera": 0.04094751599758719,
+   "sensors": 0.0,
+   "n_units": 60
+  },
+  "ran_ctrl_grant_realloc_s_small": {
+   "control": -0.7907383333333333,
+   "camera": 0.01726191717888721,
+   "sensors": 0.0,
+   "n_units": 60
+  },
+  "ran_ctrl_grant_headdrop_20": {
+   "control": -0.7907383333333333,
+   "camera": 0.021485000000000004,
+   "sensors": 0.0646785185185185,
+   "n_units": 60
+  },
+  "ran_ctrl_grant_realloc_s_small_headdrop_20": {
+   "control": -0.7907383333333333,
+   "camera": 0.00930025051222054,
+   "sensors": 0.09416882352941176,
+   "n_units": 60
+  }
+ },
+ "scales": {
+  "control": 1.0,
+  "camera": 1.0,
+  "sensors": 1.0
+ },
+ "q": 0.27347981858004955,
+ "n_cal_units": 30,
+ "alpha": 0.1,
+ "epsilon": {
+  "control": 0.3,
+  "camera": 0.3,
+  "sensors": 0.3
+ },
+ "gamma": 0.5,
+ "options": {
+  "top_k": 1,
+  "gate": true,
+  "prune": true
+ },
+ "train_workloads": [
+  "cam10_s25_p18",
+  "cam10_s25_p22",
+  "cam10_s25_p26",
+  "cam10_s50_p18",
+  "cam10_s75_p26",
+  "cam18_s25_p18",
+  "cam18_s25_p26",
+  "cam18_s50_p18",
+  "cam18_s50_p22",
+  "cam18_s50_p26",
+  "cam18_s75_p18",
+  "cam18_s75_p26"
+ ],
+ "cal_workloads": [
+  "cam10_s50_p22",
+  "cam10_s50_p26",
+  "cam10_s75_p18",
+  "cam10_s75_p22",
+  "cam18_s25_p22",
+  "cam18_s75_p22"
+ ]
+}

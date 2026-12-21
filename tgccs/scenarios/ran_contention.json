@@ -1,0 +1,3 @@
+{"name": "ran_contention", "_comment": "N6 has ample capacity (60 Mbit/s); the camera rate rises to 35 Mbit/s and its uplink bursts contend with motion control in the RAN. N6 actions are futile; only the application action (or RAN control) can help.",
+ "duration": 60, "camera_mbps": 10, "n_sensors": 25, "parent_mbps": 60, "hold": 3,
+ "events": [{"t": 20, "type": "camera_rate", "mbps": 35}]}

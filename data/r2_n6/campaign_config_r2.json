@@ -1,0 +1,83 @@
+{
+  "_comment": "R2 counterfactual campaign: every action on every workload, randomized order. Rates in bit/s. Base N6 profile per workload: q2 control 1-2 Mbit/s prio 0; q1 production min parent-4M / max parent-1M prio 1; q3 telemetry 1-2 Mbit/s prio 1. Actions override parts of the base.",
+  "duration_s": 15,
+  "window_s": [
+    4,
+    13
+  ],
+  "repetitions": 5,
+  "seed": 20261123,
+  "health_every": 10,
+  "workloads": {
+    "camera_mbps": [
+      10,
+      18
+    ],
+    "n_sensors": [
+      25,
+      50,
+      75
+    ],
+    "parent_mbps": [
+      18,
+      22,
+      26
+    ]
+  },
+  "holdout": {
+    "_comment": "workloads reserved for model testing (not used for fitting)",
+    "parent_mbps": [
+      22
+    ],
+    "n_sensors": [
+      50
+    ]
+  },
+  "actions": {
+    "none": {},
+    "realloc_s_small": {
+      "q3": [
+        3000000,
+        4000000
+      ]
+    },
+    "realloc_s_large": {
+      "q3": [
+        6000000,
+        8000000
+      ]
+    },
+    "headdrop_5": {
+      "q3_leaf": 5
+    },
+    "headdrop_20": {
+      "q3_leaf": 20
+    },
+    "headdrop_100": {
+      "q3_leaf": 100
+    },
+    "realloc_s_small_headdrop_20": {
+      "q3": [
+        3000000,
+        4000000
+      ],
+      "q3_leaf": 20
+    },
+    "tighten_camera": {
+      "q1_delta": [
+        -4000000,
+        -4000000
+      ]
+    },
+    "tighten_camera_realloc_s_large": {
+      "q1_delta": [
+        -4000000,
+        -4000000
+      ],
+      "q3": [
+        6000000,
+        8000000
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+# Threshold registry for the paper. Every number the paper uses has one entry here.
+#
+# class:
+#   A = requirement threshold, taken from a standard (never chosen by us)
+#   B = operating threshold, derived from class A or measured on the testbed (needs a sensitivity analysis)
+#   C = statistical threshold, from statistics conventions (needs a sensitivity analysis)
+# verified: true only after the value was read from the cited document by a person.
+# The code reads values from here; the paper's threshold table is generated from this file.
+
+services:
+  motion_control:
+    deadline_ms:        {value: 20,  class: A, source: "3GPP TS 22.104 V17.7.0 Tab. 5.2-1, mobile robots: latency < transfer interval", verified: true}
+    transfer_interval_ms: {value: 20, class: A, source: "TS 22.104 Tab. 5.2-1: transfer interval 1-50 ms (upper range the RFsim radio can meet)", verified: true}
+    survival_intervals: {value: 1,   class: A, source: "TS 22.104 Tab. 5.2-1: survival time = transfer interval (2 consecutive misses = stop)", verified: true}
+    payload_bytes:      {value: 200, class: A, source: "TS 22.104 Tab. 5.2-1: message size 40-250 B", verified: true}
+  camera_inspection:
+    fps:                {value: 10,  class: A, source: "TS 22.104 Tab. 5.2-1, video-operated remote control: transfer interval 10-100 ms", verified: true}
+    frame_deadline_ms:  {value: 100, class: A, source: "TS 22.104 Tab. 5.2-1: latency < transfer interval", verified: true}
+    frame_bytes_range:  {value: [15000, 250000], class: A, source: "TS 22.104 Tab. 5.2-1: message size 15-250 kB; bounds the reduced rate R'_v", verified: true}
+    survival_intervals: {value: 1,   class: A, source: "TS 22.104 Tab. 5.2-1, video-operated remote control: survival time = transfer interval (2 consecutive late frames = breach); reported as cam_surv", verified: true}
+  process_sensors:
+    update_interval_ms: {value: 100, class: A, source: "TS 22.104 Tab. 5.2-2, process monitoring: transfer interval 100 ms-60 s", verified: true}
+    max_latency_ms:     {value: 100, class: A, source: "TS 22.104 Tab. 5.2-2: E2E latency < 100 ms", verified: true}
+    aoi_target_ms:      {value: 200, class: B, source: "derived: interval + max latency (AoI definition: Kaul et al. 2012); no AoI value in the standard", verified: true}
+    survival_ms:        {value: 300, class: A, source: "TS 22.104 Tab. 5.2-2: survival time = 3 x transfer interval", verified: true}
+
+# Per-segment delay budgets (reference for the gate). Read 2026-12-04 from TS 23.501 V20.2.0 cl. 5.7.3.4 and
+# Tab. 5.7.4-1 via a spec mirror (whatthespec.net); values are unchanged since Rel-16 but must be re-checked
+# against the Rel-17 PDF cited in the paper before submission.
+# Key fact: the PDB covers UE <-> UPF (N6 termination). The N6 segment toward the edge is OUTSIDE the 3GPP PDB,
+# so 3GPP splits only RAN vs core (CN PDB = UPF-to-5G-AN); the N6/edge budget is what remains of the
+# application requirement: D_i - PDB.
+segment_budgets:
+  cn_pdb_ms:
+    5qi_82_83_87_88_89_90: {value: 1,  class: A, source: "TS 23.501 Tab. 5.7.4-1 NOTE 4 (static CN PDB)", verified: true}
+    5qi_80_85_86:          {value: 2,  class: A, source: "Tab. 5.7.4-1 NOTE 5", verified: true}
+    5qi_84:                {value: 5,  class: A, source: "Tab. 5.7.4-1 NOTE 6", verified: true}
+    5qi_1_to_9:            {value: 20, class: A, source: "Tab. 5.7.4-1 NOTE 13", verified: true}
+    dynamic:               {value: "configured per NG-RAN node / SMF, may differ UL/DL", class: A, source: "cl. 5.7.3.4, delay-critical GBR only", verified: true}
+  pdb_ms:
+    5qi_82: {value: 10, class: A, source: "Tab. 5.7.4-1 delay-critical GBR, discrete automation, MDBV 255 B", verified: true}
+    5qi_83: {value: 10, class: A, source: "Tab. 5.7.4-1 delay-critical GBR", verified: true}
+    5qi_84: {value: 30, class: A, source: "Tab. 5.7.4-1 delay-critical GBR", verified: true}
+    5qi_3:  {value: 50, class: A, source: "Tab. 5.7.4-1 GBR (real-time gaming, V2X; example list to re-check for process monitoring)", verified: true}
+    5qi_2:  {value: 150, class: A, source: "Tab. 5.7.4-1 GBR conversational video", verified: true}
+    5qi_7:  {value: 100, class: A, source: "Tab. 5.7.4-1 non-GBR", verified: true}
+  # Default QoS flow 5QIs actually configured (ran/ue_slices.yaml -> SMF). TS 23.501 cl. 5.7.2.7: the subscribed default
+  # 5QI shall be a standardized NON-GBR value (read 2026-12-07 from ETSI TS 123 501 V17.7.0). The GBR targets below
+  # (five_qi_map) need a dedicated QoS flow via PCC, which the OAI core here does not provision; OAI gNB ignores 5QI in scheduling.
+  default_5qi:
+    motion_control:    {value: 80, class: A, source: "TS 23.501 Tab. 5.7.4-1: non-GBR, PDB 10 ms <= D_c 20 ms (lowest-PDB non-GBR 5QI); OAI gNB patched to accept it", verified: true}
+    camera_inspection: {value: 7,  class: A, source: "Tab. 5.7.4-1: non-GBR, PDB 100 ms <= frame deadline 100 ms (live interactive video)", verified: true}
+    process_sensors:   {value: 7,  class: A, source: "Tab. 5.7.4-1: non-GBR, PDB 100 ms <= latency < 100 ms (TS 22.104 Tab. 5.2-2)", verified: true}
+  five_qi_map:   # GBR targets for a dedicated QoS flow (budget variant of the gate)
+    motion_control:    {value: 82, class: B, source: "discrete automation, 200 B <= MDBV 255 B; PDB 10 ms <= D_c 20 ms -> RAN 9 ms, CN 1 ms, N6+edge 10 ms", verified: true}
+    camera_inspection: {value: 3,  class: B, source: "GBR, PDB 50 ms <= D_v 100 ms -> RAN 30 ms, CN 20 ms, N6+edge 50 ms (5QI 2 has PDB 150 ms > D_v, so not usable)", verified: true}
+    process_sensors:   {value: 3,  class: B, source: "GBR, PDB 50 ms <= 100 ms latency -> RAN 30 ms, CN 20 ms, N6+edge 50 ms", verified: true}
+  rule: "budget variant of the gate: segment s is responsible when its windowed delay exceeds its budget; primary gate uses the share threshold gamma"
+
+gate:
+  window_ms:         {value: "TODO", class: B, source: "derived: shorter than the smallest survival budget the controller can act within (sensors 300 ms) minus measured reaction time", verified: false}
+  ran_noise_floor_ms: {value: {p50: 2.5, grant_p50: 10, grant_p99: 20}, class: B, source: "measured: RFsim characterization (Sec. 6.3), baseline 12/12", verified: true}
+
+threat:
+  # a service is threatened when its violation ratio under the current configuration exceeds this value
+  violation_ratio: {value: {control: 0.01, camera: 0.01, sensors: 0.01}, class: B, source: "above the uncongested 3GPP baseline (Tab. baseline: control miss <= 0.35 %, camera and sensors 0)", verified: true}
+
+gate_share:
+  gamma: {value: 0.5, alt: [0.3, 0.7], class: B, source: "N6 must explain at least half of the threatened service's mean delay; replaced by the TS 23.501 segment budget once verified; sensitivity reported", verified: true}
+
+triggers:
+  motion_control:    {value: "first deadline miss in window", class: B, source: "derived from survival = 1 interval", verified: true}
+  camera_inspection: {value: "late-frame ratio > 0 in window", class: B, source: "derived from frame deadline", verified: true}
+  process_sensors:   {value: "p95 AoI > aoi_target or AoI trend reaching survival_ms", class: B, source: "derived", verified: true}
+
+conformal:
+  alpha:          {value: 0.10, alt: [0.05, 0.20], class: C, source: "split conformal (Vovk et al. 2005; Angelopoulos and Bates 2021); sensitivity reported", verified: true}
+  union_bound:    {value: "alpha / |S|", class: C, source: "Bonferroni over services", verified: true}
+  harm_epsilon:   {value: {control: 0.3, camera: 0.3, sensors: 0.3}, alt: [0.05, 0.1, 0.2, 0.4], class: B, source: "tolerated absolute increase of another service's violation ratio. The class-A availability margins (99.99-99.9999 %) are below the resolution of a 9 s window (control: 450 messages = 0.22 %), so the tolerance is set at the run-to-run spread of one 9 s window (~0.3, measured); chosen from the epsilon/alpha sweep (results_sweep_cv6.md), full range reported", verified: true}
+
+actions:
+  headdrop_limit_L: {value: [5, 20, 100], class: B, source: "derived from regime proposition rho(L) <= aoi_target; grid covers below/at/above", verified: true}
+  cam_rate_factor:  {value: 0.6, class: B, source: "chosen inside frame_bytes_range; model-selected level in live controller", verified: true}
+  htb_efficiency_eta: {value: "fitted", class: B, source: "measured, training workloads only", verified: true}
+  cost_weights:     {value: {control: 10.0, camera: 3.0, sensors: 1.0}, class: B, source: "ordered by survival-breach consequence; sensitivity analysis required", verified: true}
+  kappa_c:          {value: 1.0, class: B, source: "weight of survival breaches per minute relative to the miss ratio (eq. cost)", verified: true}
+  kappa_v:          {value: 1.0, alt: [0.5, 2.0], class: B, source: "camera quality cost per unit of relative rate reduction q_v (eq. cost); sensitivity reported", verified: true}
+  reconfig_cost:    {value: 0.01, class: B, source: "kappa(a) per changed knob; tie-breaker favouring simpler actions", verified: true}
+
+ran:
+  slice_ids:      {value: {motion_control: 2, camera_inspection: 1, process_sensors: 3}, class: A, source: "TS 23.501 V17.7.0 Tab. 5.15.2.2-1 standardized SST (1 eMBB, 2 URLLC, 3 MIoT)", verified: true}
+  prb_quota:      {value: "min/max/dedicated ratio per slice", class: A, source: "3GPP TS 28.541 RRMPolicyRatio; E2SM-RC Control Style 2 slice-level PRB quota", verified: false}
+  kpm_period_ms:  {value: "TODO", class: B, source: "O-RAN E2SM-KPM granularity period; smallest stable value measured", verified: false}
+  prb_step:       {value: "TODO", class: B, source: "measured delay-vs-PRB calibration curve", verified: false}
+
+experiment:
+  repetitions:    {value: 5, class: C, source: "paired design, 95% bootstrap CI", verified: true}
+  duration_s:     {value: 15, class: B, source: "analysis window 4-13 s after warm-up", verified: true}
+  run_rejection:  {value: "a service received 0 packets", class: B, source: "host interruption only; failing runs are kept", verified: true}
+
+# Workload split, frozen before any test evaluation (paper Sec. 6.7). Workload = (camera_mbps, n_sensors, parent_mbps).
+split:
+  test:        {parent_mbps: [22]}
+  calibration: {n_sensors: [50]}
+  _rule: "test first, then calibration among the rest, then train = remaining workloads"

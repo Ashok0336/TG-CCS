@@ -1,0 +1,29 @@
+# Drop-in replacement for oaisoftwarealliance/oai-nr-ue:develop, built from the SAME source as
+# oai-gnb:e2-slicequota. Required: the RF simulator wire format differs between the Feb-2026 develop images
+# and this source (UE asserts in rfsimulator process_recv_header: beam_map), so gNB and UEs must match.
+# Same layout as the official image (/opt/oai-nr-ue/bin/{nr-uesoftmodem,entrypoint.sh}, /opt/oai-nr-ue/etc,
+# USE_ADDITIONAL_OPTIONS, tini) + the tools the TG-CCS harness uses inside UE containers
+# (python3 for gen.py / telem_capture.py, ping, ip, iperf3).
+#   docker build -f ci-scripts/yaml_files/5g_rfsimulator/ran/docker/Dockerfile.nrue \
+#     -t oai-nr-ue:e2-slicequota .
+FROM ranfeas-oai-e2:proto AS build
+FROM oaisoftwarealliance/oai-nr-ue:develop AS official
+
+FROM ubuntu:jammy
+ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libconfig9 libsctp1 libyaml-cpp0.7 libblas3 liblapacke libssl3 zlib1g libreadline8 \
+      iproute2 iputils-ping procps psmisc net-tools iperf3 python3 ethtool && \
+    rm -rf /var/lib/apt/lists/*
+COPY --from=official /tini /tini
+COPY --from=official /opt/oai-nr-ue/bin/entrypoint.sh /opt/oai-nr-ue/bin/entrypoint.sh
+COPY --from=build /oai-ran/cmake_targets/ran_build/build/nr-uesoftmodem /opt/oai-nr-ue/bin/nr-uesoftmodem
+COPY --from=build /oai-ran/cmake_targets/ran_build/build/librfsimulator.so /oai-ran/cmake_targets/ran_build/build/libcoding.so \
+     /oai-ran/cmake_targets/ran_build/build/libparams_libconfig.so /oai-ran/cmake_targets/ran_build/build/libparams_yaml.so \
+     /oai-ran/cmake_targets/ran_build/build/libdfts.so /oai-ran/cmake_targets/ran_build/build/libldpc.so \
+     /oai-ran/cmake_targets/ran_build/build/libldpc_orig.so /usr/local/lib/
+RUN ldconfig && mkdir -p /opt/oai-nr-ue/etc && \
+    ! ldd /opt/oai-nr-ue/bin/nr-uesoftmodem /usr/local/lib/*.so | grep "not found"
+WORKDIR /opt/oai-nr-ue
+ENTRYPOINT ["/tini", "-v", "--", "/opt/oai-nr-ue/bin/entrypoint.sh"]
+CMD ["/opt/oai-nr-ue/bin/nr-uesoftmodem"]

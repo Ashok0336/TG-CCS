@@ -1,0 +1,32 @@
+{
+  "_comment": "Baseline check: 3GPP profile, no N6 congestion (generous limits). Every service must meet its requirement here, otherwise congestion results are meaningless.",
+  "duration_s": 30,
+  "window_s": [
+    5,
+    28
+  ],
+  "repetitions": 3,
+  "seed": 20261124,
+  "health_every": 4,
+  "workloads": {
+    "camera_mbps": [
+      10,
+      18
+    ],
+    "n_sensors": [
+      25,
+      75
+    ],
+    "parent_mbps": [
+      100
+    ]
+  },
+  "actions": {
+    "uncongested": {
+      "q3": [
+        5000000,
+        50000000
+      ]
+    }
+  }
+}

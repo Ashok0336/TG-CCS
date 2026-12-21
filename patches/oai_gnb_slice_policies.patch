@@ -1,0 +1,994 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 99c537dc..321e7b2b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1236,6 +1236,7 @@ set (MAC_NR_SRC
+   ${NR_GNB_MAC_DIR}/gNB_scheduler.c
+   ${NR_GNB_MAC_DIR}/gNB_scheduler_bch.c
+   ${NR_GNB_MAC_DIR}/gNB_scheduler_dlsch.c
++  ${NR_GNB_MAC_DIR}/nr_slice_quota.c
+   ${NR_GNB_MAC_DIR}/gNB_scheduler_ulsch.c
+   ${NR_GNB_MAC_DIR}/gNB_scheduler_primitives.c
+   ${NR_GNB_MAC_DIR}/gNB_scheduler_phytest.c
+diff --git a/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c b/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
+index 11ce8b51..fa8182cf 100644
+--- a/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
++++ b/openair2/E2AP/RAN_FUNCTION/CUSTOMIZED/ran_func_slice.c
+@@ -19,44 +19,166 @@
+  *      contact@openairinterface.org
+  */
+ 
++/* FEASIBILITY PROTOTYPE (ran_feasibility_2026-12): the FlexRIC SLICE SM (custom, plain
++ * encoding) drives the per-slice PRB quota in openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.c.
++ * The upstream version of this file filled random indication data and only printed controls.
++ *
++ * Mapping of slice SM fields to TS 28.541 RRMPolicyRatio (per direction, dl / ul conf):
++ *   fr_slice_t.id                     -> slice id
++ *   label "rrm:<min>,<max>,<ded>[,<sst>[,<sd hex>[,<ul_grant_period_slots>[,<ul_grant_prb>]]]]"
++ *                                     -> min/max/dedicated ratio [%], S-NSSAI member, and (UL) the
++ *                                        per-slice proactive grant; parsed by nr_slice_policy_parse()
++ *   else params NVS CAPACITY pct      -> max ratio = pct*100 (min = ded = 0)
++ *   else params STATIC [low,high]     -> max ratio = (high-low+1) PRBs as % of 106 (approx.)
++ *   UE_SLICE_ASSOC (rnti, dl_id, ul_id) -> explicit UE->slice association
++ */
++
+ #include "ran_func_slice.h"
+-#include "../../flexric/test/rnd/fill_rnd_data_slice.h"
++#include "common/ran_context.h"
++#include "openair2/LAYER2/NR_MAC_gNB/mac_proto.h"
++#include "openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.h"
++#include "openair2/E2AP/flexric/src/util/time_now_us.h"
+ #include <assert.h>
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++static void fill_dir_conf(nr_slice_dir_e dir, ul_dl_slice_conf_t *c)
++{
++  nr_slice_quota_dir_t q;
++  nr_slice_quota_snapshot(dir, &q);
++  const char *name = q.n_slices > 0 ? "PF+RRMPolicyRatio" : "PF";
++  c->len_sched_name = strlen(name);
++  c->sched_name = malloc(c->len_sched_name);
++  assert(c->sched_name != NULL);
++  memcpy(c->sched_name, name, c->len_sched_name);
++  c->len_slices = q.n_slices;
++  c->slices = q.n_slices > 0 ? calloc(q.n_slices, sizeof(fr_slice_t)) : NULL;
++  for (int i = 0; i < q.n_slices; i++) {
++    fr_slice_t *s = &c->slices[i];
++    s->id = q.s[i].id;
++    char label[96];
++    // same format the control parser reads (nr_slice_policy_parse)
++    snprintf(label, sizeof(label), "rrm:%u,%u,%u,%u,%06x,%u,%u", q.s[i].min_ratio, q.s[i].max_ratio, q.s[i].ded_ratio,
++             q.s[i].nssai.sst, q.s[i].nssai.sd, q.s[i].ul_grant_period_slots, q.s[i].ul_grant_prb);
++    s->len_label = strlen(label);
++    s->label = malloc(s->len_label);
++    memcpy(s->label, label, s->len_label);
++    const char *sched = "PF";
++    s->len_sched = strlen(sched);
++    s->sched = malloc(s->len_sched);
++    memcpy(s->sched, sched, s->len_sched);
++    s->params.type = SLICE_ALG_SM_V0_NVS;
++    s->params.u.nvs.conf = SLICE_SM_NVS_V0_CAPACITY;
++    s->params.u.nvs.u.capacity.u.pct_reserved = q.s[i].max_ratio / 100.0f;
++  }
++}
+ 
+ bool read_slice_sm(void* data)
+ {
+   assert(data != NULL);
+-//  assert(data->type == SLICE_STATS_V0);
+-
+   slice_ind_data_t* slice = (slice_ind_data_t*)data;
+-  fill_slice_ind_data(slice);
++  memset(&slice->msg, 0, sizeof(slice->msg));
++  fill_dir_conf(NR_SLICE_DL, &slice->msg.slice_conf.dl);
++  fill_dir_conf(NR_SLICE_UL, &slice->msg.slice_conf.ul);
+ 
++  /* every connected UE with its (resolved) DL/UL slice id; UINT32_MAX = unsliced */
++  nr_slice_quota_dir_t qdl, qul;
++  nr_slice_quota_snapshot(NR_SLICE_DL, &qdl);
++  nr_slice_quota_snapshot(NR_SLICE_UL, &qul);
++  NR_UEs_t *UE_info = &RC.nrmac[0]->UE_info;
++  ue_slice_conf_t *uc = &slice->msg.ue_slice_conf;
++  uint32_t n = 0;
++  for (NR_UE_info_t **u = UE_info->connected_ue_list; *u; u++)
++    n++;
++  uc->len_ue_slice = n;
++  uc->ues = n > 0 ? calloc(n, sizeof(ue_slice_assoc_t)) : NULL;
++  uint32_t i = 0;
++  UE_iterator(UE_info->connected_ue_list, ue) {
++    if (i >= n)
++      break;
++    const int d = nr_slice_quota_ue_slice(&qdl, ue->rnti, &ue->UE_sched_ctrl.lc_config);
++    const int u = nr_slice_quota_ue_slice(&qul, ue->rnti, &ue->UE_sched_ctrl.lc_config);
++    uc->ues[i].rnti = ue->rnti;
++    uc->ues[i].dl_id = d >= 0 ? qdl.s[d].id : UINT32_MAX;
++    uc->ues[i].ul_id = u >= 0 ? qul.s[u].id : UINT32_MAX;
++    i++;
++  }
++  slice->msg.tstamp = time_now_us();
+   return true;
+ }
+ 
+ void read_slice_setup_sm(void* data)
+ {
+   assert(data != NULL);
+-//  assert(data->type == SLICE_AGENT_IF_E2_SETUP_ANS_V0 );
+-
+   assert(0 !=0 && "Not supported");
+ }
+ 
++static bool policy_from_slice(const fr_slice_t *s, int n_prb, nr_slice_policy_t *p)
++{
++  memset(p, 0, sizeof(*p));
++  p->id = s->id;
++  p->nssai.sd = 0xffffff;
++  p->max_ratio = 100;
++  char label[96] = {0};
++  if (s->label && s->len_label > 0)
++    memcpy(label, s->label, s->len_label < sizeof(label) - 1 ? s->len_label : sizeof(label) - 1);
++  if (strncmp(label, "rrm:", 4) == 0)
++    return nr_slice_policy_parse(label + 4, p); /* full RRMPolicyRatio (+ optional UL proactive grant) */
++  if (s->params.type == SLICE_ALG_SM_V0_NVS && s->params.u.nvs.conf == SLICE_SM_NVS_V0_CAPACITY) {
++    const float pct = s->params.u.nvs.u.capacity.u.pct_reserved;
++    if (pct < 0.0f || pct > 1.0f)
++      return false;
++    p->max_ratio = (uint8_t)(pct * 100.0f + 0.5f);
++    return true;
++  }
++  if (s->params.type == SLICE_ALG_SM_V0_STATIC && s->params.u.sta.pos_high >= s->params.u.sta.pos_low) {
++    const uint32_t r = (s->params.u.sta.pos_high - s->params.u.sta.pos_low + 1) * 100 / n_prb;
++    p->max_ratio = r > 100 ? 100 : r;
++    return true;
++  }
++  return false;
++}
++
++static void add_mod_dir(nr_slice_dir_e dir, const ul_dl_slice_conf_t *c)
++{
++  /* carrier PRBs, only used to convert a STATIC [low,high] PRB range into a ratio */
++  int n_prb = 106;
++  const NR_ServingCellConfigCommon_t *scc = RC.nrmac[0]->common_channels[0].ServingCellConfigCommon;
++  if (scc && scc->downlinkConfigCommon && scc->downlinkConfigCommon->frequencyInfoDL)
++    n_prb = scc->downlinkConfigCommon->frequencyInfoDL->scs_SpecificCarrierList.list.array[0]->carrierBandwidth;
++  for (uint32_t i = 0; i < c->len_slices; i++) {
++    nr_slice_policy_t p;
++    if (policy_from_slice(&c->slices[i], n_prb, &p))
++      nr_slice_quota_add_mod(dir, &p);
++    else
++      printf("[E2 Agent]: SLICE %s id %u rejected (unsupported params)\n", dir == NR_SLICE_DL ? "DL" : "UL", c->slices[i].id);
++  }
++}
++
+ sm_ag_if_ans_t write_ctrl_slice_sm(void const* data)
+ {
+   assert(data != NULL);
+-//  assert(data->type == SLICE_CTRL_REQ_V0);
+-
+-  slice_ctrl_req_data_t const* slice_req_ctrl = (slice_ctrl_req_data_t const* )data; // &data->slice_req_ctrl;
++  slice_ctrl_req_data_t const* slice_req_ctrl = (slice_ctrl_req_data_t const* )data;
+   slice_ctrl_msg_t const* msg = &slice_req_ctrl->msg;
+ 
+-  if(msg->type == SLICE_CTRL_SM_V0_ADD){
+-    printf("[E2 Agent]: SLICE CONTROL ADD rx\n");
+-  } else if (msg->type == SLICE_CTRL_SM_V0_DEL){
++  if (msg->type == SLICE_CTRL_SM_V0_ADD) {
++    printf("[E2 Agent]: SLICE CONTROL ADD rx (dl %u, ul %u slices)\n", msg->u.add_mod_slice.dl.len_slices, msg->u.add_mod_slice.ul.len_slices);
++    add_mod_dir(NR_SLICE_DL, &msg->u.add_mod_slice.dl);
++    add_mod_dir(NR_SLICE_UL, &msg->u.add_mod_slice.ul);
++  } else if (msg->type == SLICE_CTRL_SM_V0_DEL) {
+     printf("[E2 Agent]: SLICE CONTROL DEL rx\n");
+-  } else if (msg->type == SLICE_CTRL_SM_V0_UE_SLICE_ASSOC){
+-    printf("[E2 Agent]: SLICE CONTROL ASSOC rx\n");
++    for (uint32_t i = 0; i < msg->u.del_slice.len_dl; i++)
++      nr_slice_quota_del(NR_SLICE_DL, msg->u.del_slice.dl[i]);
++    for (uint32_t i = 0; i < msg->u.del_slice.len_ul; i++)
++      nr_slice_quota_del(NR_SLICE_UL, msg->u.del_slice.ul[i]);
++  } else if (msg->type == SLICE_CTRL_SM_V0_UE_SLICE_ASSOC) {
++    printf("[E2 Agent]: SLICE CONTROL ASSOC rx (%u UEs)\n", msg->u.ue_slice.len_ue_slice);
++    for (uint32_t i = 0; i < msg->u.ue_slice.len_ue_slice; i++) {
++      const ue_slice_assoc_t *a = &msg->u.ue_slice.ues[i];
++      nr_slice_quota_assoc(NR_SLICE_DL, a->rnti, a->dl_id);
++      nr_slice_quota_assoc(NR_SLICE_UL, a->rnti, a->ul_id);
++    }
+   } else {
+     assert(0!=0 && "Unknown msg_type!");
+   }
+@@ -64,7 +186,4 @@ sm_ag_if_ans_t write_ctrl_slice_sm(void const* data)
+   sm_ag_if_ans_t ans = {.type = CTRL_OUTCOME_SM_AG_IF_ANS_V0};
+   ans.ctrl_out.type = SLICE_AGENT_IF_CTRL_ANS_V0;
+   return ans;
+-
+ }
+-
+-
+diff --git a/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm.c b/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm.c
+index fd6578b3..01af4428 100644
+--- a/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm.c
++++ b/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm.c
+@@ -170,7 +170,7 @@ static void capture_sst_sd(test_cond_value_t* test_cond_value, uint8_t *sst, uin
+         DevAssert(test_cond_value->octet_string_value->len == 4);
+         uint8_t *buf = test_cond_value->octet_string_value->buf;
+         *sst = buf[0];
+-        *sd = malloc(**sd);
++        *sd = malloc(sizeof(**sd)); // was malloc(**sd): deref of uninitialised pointer
+         **sd = buf[1] << 16 | buf[2] << 8 | buf[3];
+       }
+       printf("[E2 AGENT][E2SM-KPM] Condition NSSAI (%d, %x).\n", *sst, (*sd) ? **sd : 0xffffff);
+diff --git a/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm_subs.c b/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm_subs.c
+index 80579e17..78e05606 100644
+--- a/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm_subs.c
++++ b/openair2/E2AP/RAN_FUNCTION/O-RAN/ran_func_kpm_subs.c
+@@ -30,6 +30,12 @@ typedef struct uldlcounter {
+   uint32_t ul;
+ } uldlcounter_t;
+ 
++/* ranfeas fix: the "last value" state of delta measurements was indexed by ue_idx, the UE's
++ * position in ONE subscription's matched-UE list. Two concurrent subscriptions (e.g. SST1 and
++ * SST2 filters) both write index 0 and corrupt each other's deltas (negative/huge PRB counts).
++ * Key by the UE's CU/RRC UE ID instead (unique per UE; still shared if two subscriptions match
++ * the same UE). */
++#define KPM_UE_SLOT(ui) ((ui).rrc_ue_id % MAX_MOBILES_PER_GNB)
+ static uldlcounter_t last_pdcp_sdu_total_bytes[MAX_MOBILES_PER_GNB] = {0};
+ 
+ static nr_pdcp_statistics_t get_pdcp_stats_per_drb(const uint32_t rrc_ue_id, const int rb_id)
+@@ -57,8 +63,8 @@ static meas_record_lst_t fill_DRB_PdcpSduVolumeDL(__attribute__((unused))uint32_
+   meas_record.value = INTEGER_MEAS_VALUE;
+ 
+   // Get DL data volume delivered to PDCP layer
+-  meas_record.int_val = (pdcp.rxsdu_bytes - last_pdcp_sdu_total_bytes[ue_idx].dl)*8/1000;   // [kb]
+-  last_pdcp_sdu_total_bytes[ue_idx].dl = pdcp.rxsdu_bytes;
++  meas_record.int_val = (pdcp.rxsdu_bytes - last_pdcp_sdu_total_bytes[KPM_UE_SLOT(ue_info)].dl)*8/1000;   // [kb]
++  last_pdcp_sdu_total_bytes[KPM_UE_SLOT(ue_info)].dl = pdcp.rxsdu_bytes;
+ 
+   return meas_record;
+ }
+@@ -76,8 +82,8 @@ static meas_record_lst_t fill_DRB_PdcpSduVolumeUL(__attribute__((unused))uint32_
+   meas_record.value = INTEGER_MEAS_VALUE;
+ 
+   // Get UL data volume delivered from PDCP layer
+-  meas_record.int_val = (pdcp.txsdu_bytes - last_pdcp_sdu_total_bytes[ue_idx].ul)*8/1000;   // [kb]
+-  last_pdcp_sdu_total_bytes[ue_idx].ul = pdcp.txsdu_bytes;
++  meas_record.int_val = (pdcp.txsdu_bytes - last_pdcp_sdu_total_bytes[KPM_UE_SLOT(ue_info)].ul)*8/1000;   // [kb]
++  last_pdcp_sdu_total_bytes[KPM_UE_SLOT(ue_info)].ul = pdcp.txsdu_bytes;
+ 
+   return meas_record;
+ }
+@@ -132,8 +138,8 @@ static meas_record_lst_t fill_DRB_UEThpDl(uint32_t gran_period_ms, cudu_ue_info_
+   meas_record.value = REAL_MEAS_VALUE;
+ 
+   // Calculate DL Thp
+-  meas_record.real_val = (double)(rlc.txpdu_bytes - last_rlc_pdu_total_bytes[ue_idx].dl)*8/gran_period_ms;  // [kbps]
+-  last_rlc_pdu_total_bytes[ue_idx].dl = rlc.txpdu_bytes;
++  meas_record.real_val = (double)(rlc.txpdu_bytes - last_rlc_pdu_total_bytes[KPM_UE_SLOT(ue_info)].dl)*8/gran_period_ms;  // [kbps]
++  last_rlc_pdu_total_bytes[KPM_UE_SLOT(ue_info)].dl = rlc.txpdu_bytes;
+ 
+   return meas_record;
+ }
+@@ -152,8 +158,8 @@ static meas_record_lst_t fill_DRB_UEThpUl(uint32_t gran_period_ms, cudu_ue_info_
+   meas_record.value = REAL_MEAS_VALUE;
+ 
+   // Calculate UL Thp
+-  meas_record.real_val = (double)(rlc.rxpdu_bytes - last_rlc_pdu_total_bytes[ue_idx].ul)*8/gran_period_ms;  // [kbps]
+-  last_rlc_pdu_total_bytes[ue_idx].ul = rlc.rxpdu_bytes;
++  meas_record.real_val = (double)(rlc.rxpdu_bytes - last_rlc_pdu_total_bytes[KPM_UE_SLOT(ue_info)].ul)*8/gran_period_ms;  // [kbps]
++  last_rlc_pdu_total_bytes[KPM_UE_SLOT(ue_info)].ul = rlc.rxpdu_bytes;
+   
+   return meas_record;
+ }
+@@ -168,8 +174,8 @@ static meas_record_lst_t fill_RRU_PrbTotDl(__attribute__((unused))uint32_t gran_
+   meas_record.value = INTEGER_MEAS_VALUE;
+ 
+   // Get the number of DL PRBs
+-  meas_record.int_val = ue_info.ue->mac_stats.dl.total_rbs - last_total_prbs[ue_idx].dl;   // [PRBs]
+-  last_total_prbs[ue_idx].dl = ue_info.ue->mac_stats.dl.total_rbs;
++  meas_record.int_val = ue_info.ue->mac_stats.dl.total_rbs - last_total_prbs[KPM_UE_SLOT(ue_info)].dl;   // [PRBs]
++  last_total_prbs[KPM_UE_SLOT(ue_info)].dl = ue_info.ue->mac_stats.dl.total_rbs;
+ 
+   return meas_record;
+ }
+@@ -184,8 +190,8 @@ static meas_record_lst_t fill_RRU_PrbTotUl(__attribute__((unused))uint32_t gran_
+   meas_record.value = INTEGER_MEAS_VALUE;
+ 
+   // Get the number of UL PRBs
+-  meas_record.int_val = ue_info.ue->mac_stats.ul.total_rbs - last_total_prbs[ue_idx].ul;   // [PRBs]
+-  last_total_prbs[ue_idx].ul = ue_info.ue->mac_stats.ul.total_rbs;
++  meas_record.int_val = ue_info.ue->mac_stats.ul.total_rbs - last_total_prbs[KPM_UE_SLOT(ue_info)].ul;   // [PRBs]
++  last_total_prbs[KPM_UE_SLOT(ue_info)].ul = ue_info.ue->mac_stats.ul.total_rbs;
+ 
+   return meas_record;
+ }
+diff --git a/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c b/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c
+index dad58f52..821e0152 100644
+--- a/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c
++++ b/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_dlsch.c
+@@ -34,6 +34,8 @@
+ #include "NR_MAC_COMMON/nr_mac.h"
+ #include "NR_MAC_gNB/nr_mac_gNB.h"
+ #include "LAYER2/NR_MAC_gNB/mac_proto.h"
++#include "LAYER2/NR_MAC_gNB/nr_slice_quota.h"
++#include <limits.h>
+ #include "openair2/LAYER2/nr_rlc/nr_rlc_oai_api.h"
+ 
+ /*TAG*/
+@@ -591,6 +593,7 @@ static uint32_t pf_tbs[3][29]; // pre-computed, approximate TBS values for PF co
+ typedef struct UEsched_s {
+   float coef;
+   NR_UE_info_t * UE;
++  int slice; // index in slice-quota snapshot, -1 = unsliced
+ } UEsched_t;
+ 
+ static int comparator(const void *p, const void *q) {
+@@ -616,6 +619,14 @@ static void pf_dl(module_id_t module_id,
+   int CC_id = 0;
+   int slots_per_frame = mac->frame_structure.numb_slots_frame;
+ 
++  /* per-slice PRB quota (RRMPolicyRatio). Prototype: budgets on beam 0's PRB count */
++  nr_slice_quota_dir_t qsnap;
++  nr_slice_quota_snapshot(NR_SLICE_DL, &qsnap);
++  nr_slice_slot_t qst;
++  const int n_rb_sched_init = n_rb_sched[0];
++  nr_slice_slot_init(&qsnap, n_rb_sched_init, &qst);
++  const bool quota_on = qst.n > 0;
++
+   /* Loop UE_info->list to check retransmission */
+   UE_iterator(UE_list, UE) {
+     NR_UE_sched_ctrl_t *sched_ctrl = &UE->UE_sched_ctrl;
+@@ -623,6 +634,7 @@ static void pf_dl(module_id_t module_id,
+ 
+     if (sched_ctrl->ul_failure)
+       continue;
++    const int ue_slice = quota_on ? nr_slice_quota_ue_slice(&qsnap, UE->rnti, &sched_ctrl->lc_config) : -1;
+ 
+     const NR_mac_dir_stats_t *stats = &UE->mac_stats.dl;
+     NR_sched_pdsch_t *sched_pdsch = &sched_ctrl->sched_pdsch;
+@@ -654,6 +666,9 @@ static void pf_dl(module_id_t module_id,
+       }
+       /* reduce max_num_ue once we are sure UE can be allocated, i.e., has CCE */
+       remainUEs[beam.idx]--;
++      /* retransmissions are never blocked by the quota, but they consume it */
++      if (ue_slice >= 0)
++        qst.used[ue_slice] += sched_pdsch->rbSize;
+ 
+     } else {
+       /* skip this UE if there are no free HARQ processes. This can happen e.g.
+@@ -705,20 +720,41 @@ static void pf_dl(module_id_t module_id,
+       /* Create UE_sched list for UEs eligible for new transmission*/
+       UE_sched[curUE].coef=coeff_ue;
+       UE_sched[curUE].UE=UE;
++      UE_sched[curUE].slice = ue_slice;
++      if (ue_slice >= 0)
++        qst.demand[ue_slice] = true;
+       curUE++;
+     }
+   }
+ 
+   qsort(UE_sched, sizeofArray(UE_sched), sizeof(UEsched_t), comparator);
+-  UEsched_t *iterator = UE_sched;
+ 
+   const int min_rbSize = 5;
++  bool done[MAX_MOBILES_PER_GNB + 1] = {0};
+ 
++  /* With a slice quota: pass 0 serves slices below their min ratio (PF order inside),
++   * pass 1 serves everybody up to their max ratio. Without quota: pass 1 only (= stock PF). */
++  for (int pass = quota_on ? 0 : 1; pass < 2; pass++) {
++  UEsched_t *iterator = UE_sched;
+   /* Loop UE_sched to find max coeff and allocate transmission */
+   while (iterator->UE != NULL) {
+ 
+     NR_UE_sched_ctrl_t *sched_ctrl = &iterator->UE->UE_sched_ctrl;
+     const uint16_t rnti = iterator->UE->rnti;
++    const int sl = iterator->slice;
++    int quota_prb = INT_MAX;
++    if (quota_on) {
++      if (done[iterator - UE_sched] || (pass == 0 && (sl < 0 || qst.used[sl] >= qst.min[sl]))) {
++        iterator++;
++        continue;
++      }
++      quota_prb = nr_slice_slot_avail(&qst, sl, n_rb_sched[0], pass == 0);
++      if (quota_prb < min_rbSize) {
++        LOG_D(NR_MAC, "[UE %04x][%4d.%2d] slice %d quota exhausted (%d PRB)\n", rnti, frame, slot, sl, quota_prb);
++        iterator++;
++        continue;
++      }
++    }
+ 
+     NR_UE_DL_BWP_t *dl_bwp = &iterator->UE->current_DL_BWP;
+     NR_UE_UL_BWP_t *ul_bwp = &iterator->UE->current_UL_BWP;
+@@ -780,6 +816,8 @@ static void pf_dl(module_id_t module_id,
+ 
+     while (rbStart + max_rbSize <= rbStop && !(rballoc_mask[rbStart + max_rbSize + bwp_start] & slbitmap))
+       max_rbSize++;
++    if (max_rbSize > quota_prb)
++      max_rbSize = quota_prb;
+ 
+     if (max_rbSize < min_rbSize) {
+       LOG_D(NR_MAC,
+@@ -863,8 +901,17 @@ static void pf_dl(module_id_t module_id,
+       rballoc_mask[rb + sched_pdsch->rbStart] |= slbitmap;
+ 
+     remainUEs[beam.idx]--;
++    if (quota_on) {
++      done[iterator - UE_sched] = true;
++      if (sl >= 0)
++        qst.used[sl] += sched_pdsch->rbSize;
++    }
+     iterator++;
+   }
++  } // pass
++
++  if (quota_on)
++    nr_slice_quota_account(NR_SLICE_DL, &qsnap, &qst, frame, n_rb_sched_init);
+ }
+ 
+ static void nr_dlsch_preprocessor(module_id_t module_id, frame_t frame, slot_t slot)
+diff --git a/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c b/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c
+index e0638e97..8e9de338 100644
+--- a/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c
++++ b/openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c
+@@ -30,6 +30,8 @@
+ 
+ 
+ #include "LAYER2/NR_MAC_gNB/mac_proto.h"
++#include "LAYER2/NR_MAC_gNB/nr_slice_quota.h"
++#include <limits.h>
+ #include "executables/softmodem-common.h"
+ #include "common/utils/nr/nr_common.h"
+ #include "utils.h"
+@@ -1574,11 +1576,14 @@ long get_K2(NR_PUSCH_TimeDomainResourceAllocationList_t *tdaList,
+     return 3 + NTN_gNB_Koffset;
+ }
+ 
++/* inactivity_slots: schedule a (proactive) grant if the UE was not scheduled for this many
++ * slots. The caller derives it from the UE's slice policy (ul_grant_period_slots) or from the
++ * gNB-wide ulsch_max_frame_inactivity (stock behaviour). */
+ static bool nr_UE_is_to_be_scheduled(const frame_structure_t *fs,
+                                      NR_UE_info_t *UE,
+                                      frame_t frame,
+                                      slot_t slot,
+-                                     uint32_t ulsch_max_frame_inactivity)
++                                     int inactivity_slots)
+ {
+   const int n = fs->numb_slots_frame;
+   const int now = frame * n + slot;
+@@ -1596,7 +1601,8 @@ static bool nr_UE_is_to_be_scheduled(const frame_structure_t *fs,
+    * (2) there is a scheduling request
+    * (3) or we did not schedule it in more than 10 frames */
+   const bool has_data = sched_ctrl->estimated_ul_buffer > sched_ctrl->sched_ul_bytes;
+-  const bool high_inactivity = diff >= (ulsch_max_frame_inactivity > 0 ? ulsch_max_frame_inactivity * n : num_slots_per_period);
++  const bool high_inactivity = diff >= inactivity_slots;
++  (void)num_slots_per_period;
+   LOG_D(NR_MAC,
+         "%4d.%2d UL inactivity %d slots has_data %d SR %d\n",
+         frame,
+@@ -1836,6 +1842,7 @@ static uint32_t ul_pf_tbs[5][29]; // pre-computed, approximate TBS values for PF
+ typedef struct UEsched_s {
+   float coef;
+   NR_UE_info_t * UE;
++  int slice; // index in slice-quota snapshot, -1 = unsliced
+ } UEsched_t;
+ 
+ static int comparator(const void *p, const void *q) {
+@@ -1864,12 +1871,21 @@ static void pf_ul(module_id_t module_id,
+     remainUEs[i] = max_num_ue;
+   int curUE = 0;
+ 
++  /* per-slice PRB quota (RRMPolicyRatio) for this UL slot (sched_slot). Budgets on beam 0 */
++  nr_slice_quota_dir_t qsnap;
++  nr_slice_quota_snapshot(NR_SLICE_UL, &qsnap);
++  nr_slice_slot_t qst;
++  const int n_rb_sched_init = n_rb_sched[0];
++  nr_slice_slot_init(&qsnap, n_rb_sched_init, &qst);
++  const bool quota_on = qst.n > 0;
++
+   /* Loop UE_list to calculate throughput and coeff */
+   UE_iterator(UE_list, UE) {
+ 
+     NR_UE_sched_ctrl_t *sched_ctrl = &UE->UE_sched_ctrl;
+     if (sched_ctrl->ul_failure)
+       continue;
++    const int ue_slice = quota_on ? nr_slice_quota_ue_slice(&qsnap, UE->rnti, &sched_ctrl->lc_config) : -1;
+ 
+     LOG_D(NR_MAC,"pf_ul: preparing UL scheduling for UE %04x\n",UE->rnti);
+     NR_UE_UL_BWP_t *current_BWP = &UE->current_UL_BWP;
+@@ -1930,6 +1946,9 @@ static void pf_ul(module_id_t module_id,
+ 
+       /* reduce max_num_ue once we are sure UE can be allocated, i.e., has CCE */
+       remainUEs[beam.idx]--;
++      /* retransmissions are never blocked by the quota, but they consume it */
++      if (ue_slice >= 0)
++        qst.used[ue_slice] += sched_pusch->rbSize;
+       continue;
+     }
+ 
+@@ -1945,11 +1964,21 @@ static void pf_ul(module_id_t module_id,
+ 
+     const int B = max(0, sched_ctrl->estimated_ul_buffer - sched_ctrl->sched_ul_bytes);
+     /* preprocessor computed sched_frame/sched_slot */
++    /* stock: ulsch_max_frame_inactivity frames, or one TDD period if 0; per-slice override */
++    int inactivity_slots = nrmac->ulsch_max_frame_inactivity > 0 ? nrmac->ulsch_max_frame_inactivity * slots_per_frame
++                                                                  : nrmac->frame_structure.numb_slots_period;
++    int pre_grant_rb = min_rb;
++    if (ue_slice >= 0) {
++      if (qsnap.s[ue_slice].ul_grant_period_slots > 0)
++        inactivity_slots = qsnap.s[ue_slice].ul_grant_period_slots;
++      if (qsnap.s[ue_slice].ul_grant_prb > 0)
++        pre_grant_rb = qsnap.s[ue_slice].ul_grant_prb;
++    }
+     const bool do_sched = nr_UE_is_to_be_scheduled(&nrmac->frame_structure,
+                                                    UE,
+                                                    sched_frame,
+                                                    sched_slot,
+-                                                   nrmac->ulsch_max_frame_inactivity);
++                                                   inactivity_slots);
+ 
+     LOG_D(NR_MAC,"pf_ul: do_sched UE %04x => %s\n", UE->rnti, do_sched ? "yes" : "no");
+     if ((B == 0 && !do_sched) || nr_timer_is_active(&sched_ctrl->transm_interrupt)) {
+@@ -2001,8 +2030,8 @@ static void pf_ul(module_id_t module_id,
+ 
+       int rbStart = 0; // wrt BWP start
+       LOG_D(NR_MAC,
+-            "Looking for min_rb %d RBs, starting at %d num_dmrs_cdm_grps_no_data %d\n",
+-            min_rb,
++            "Looking for pre_grant_rb %d RBs, starting at %d num_dmrs_cdm_grps_no_data %d\n",
++            pre_grant_rb,
+             rbStart,
+             sched_pusch->dmrs_info.num_dmrs_cdm_grps_no_data);
+       bwp_info_t bwp_info = get_pusch_bwp_start_size(UE);
+@@ -2011,14 +2040,18 @@ static void pf_ul(module_id_t module_id,
+       const uint16_t slbitmap = SL_to_bitmap(sched_pusch->tda_info.startSymbolIndex, sched_pusch->tda_info.nrOfSymbols);
+       while (rbStart < bwpSize && (rballoc_mask[rbStart + bwpStart] & slbitmap))
+         rbStart++;
+-      if (rbStart + min_rb > bwpSize) {
++      /* a per-slice pre-grant can be larger than min_grant_prb: require the whole run to be free */
++      int free_run = 0;
++      while (rbStart + free_run < bwpSize && free_run < pre_grant_rb && !(rballoc_mask[rbStart + bwpStart + free_run] & slbitmap))
++        free_run++;
++      if (rbStart + pre_grant_rb > bwpSize || free_run < pre_grant_rb) {
+         LOG_D(NR_MAC,
+-              "[UE %04x][%4d.%2d] could not allocate continuous UL data: no resources (rbStart %d, min_rb %d, bwpSize %d)\n",
++              "[UE %04x][%4d.%2d] could not allocate continuous UL data: no resources (rbStart %d, pre_grant_rb %d, bwpSize %d)\n",
+               UE->rnti,
+               frame,
+               slot,
+               rbStart,
+-              min_rb,
++              pre_grant_rb,
+               bwpSize);
+         reset_beam_status(&nrmac->beam_info, sched_frame, sched_slot, UE->UE_beam_index, slots_per_frame, beam.new_beam);
+         reset_beam_status(&nrmac->beam_info, frame, slot, UE->UE_beam_index, slots_per_frame, dci_beam.new_beam);
+@@ -2031,7 +2064,7 @@ static void pf_ul(module_id_t module_id,
+       NR_sched_pusch_t *sched_pusch = &sched_ctrl->sched_pusch;
+       update_ul_ue_R_Qm(sched_pusch->mcs, current_BWP->mcs_table, current_BWP->pusch_Config, &sched_pusch->R, &sched_pusch->Qm);
+       sched_pusch->rbStart = rbStart;
+-      sched_pusch->rbSize = min_rb;
++      sched_pusch->rbSize = pre_grant_rb;
+       sched_pusch->bwp_info = bwp_info;
+       sched_pusch->frame = sched_frame;
+       sched_pusch->slot = sched_slot;
+@@ -2069,6 +2102,9 @@ static void pf_ul(module_id_t module_id,
+         rballoc_mask[rb + sched_ctrl->sched_pusch.rbStart] |= slbitmap;
+ 
+       remainUEs[beam.idx]--;
++      /* SR / inactivity pre-grant: never blocked (SR starvation), but charged to the slice */
++      if (ue_slice >= 0)
++        qst.used[ue_slice] += sched_pusch->rbSize;
+       continue;
+     }
+ 
+@@ -2086,17 +2122,38 @@ static void pf_ul(module_id_t module_id,
+           coeff_ue);
+     UE_sched[curUE].coef = coeff_ue;
+     UE_sched[curUE].UE = UE;
++    UE_sched[curUE].slice = ue_slice;
++    if (ue_slice >= 0)
++      qst.demand[ue_slice] = true;
+     curUE++;
+   }
+ 
+   qsort(UE_sched, sizeofArray(UE_sched), sizeof(UEsched_t), comparator);
+-  UEsched_t *iterator=UE_sched;
++  bool done[MAX_MOBILES_PER_GNB + 1] = {0};
+ 
++  /* With a slice quota: pass 0 serves slices below their min ratio (PF order inside),
++   * pass 1 serves everybody up to their max ratio. Without quota: pass 1 only (= stock PF). */
++  for (int pass = quota_on ? 0 : 1; pass < 2; pass++) {
++  UEsched_t *iterator = UE_sched;
+   /* Loop UE_sched to find max coeff and allocate transmission */
+   while (iterator->UE != NULL) {
+     NR_UE_UL_BWP_t *current_BWP = &iterator->UE->current_UL_BWP;
+     NR_UE_sched_ctrl_t *sched_ctrl = &iterator->UE->UE_sched_ctrl;
+     NR_sched_pusch_t *sched_pusch = &sched_ctrl->sched_pusch;
++    const int sl = iterator->slice;
++    int quota_prb = INT_MAX;
++    if (quota_on) {
++      if (done[iterator - UE_sched] || (pass == 0 && (sl < 0 || qst.used[sl] >= qst.min[sl]))) {
++        iterator++;
++        continue;
++      }
++      quota_prb = nr_slice_slot_avail(&qst, sl, n_rb_sched[0], pass == 0);
++      if (quota_prb < min_rb) {
++        LOG_D(NR_MAC, "[UE %04x][%4d.%2d] UL slice %d quota exhausted (%d PRB)\n", iterator->UE->rnti, frame, slot, sl, quota_prb);
++        iterator++;
++        continue;
++      }
++    }
+ 
+     NR_beam_alloc_t beam = beam_allocation_procedure(&nrmac->beam_info, sched_frame, sched_slot, iterator->UE->UE_beam_index, slots_per_frame);
+     if (beam.idx < 0) {
+@@ -2165,6 +2222,8 @@ static void pf_ul(module_id_t module_id,
+     uint16_t max_rbSize = 1;
+     while (rbStart + max_rbSize < bwpSize && !(rballoc_mask[rbStart + bwpStart + max_rbSize] & slbitmap))
+       max_rbSize++;
++    if (max_rbSize > quota_prb)
++      max_rbSize = quota_prb;
+ 
+     if (rbStart + min_rb > bwpSize || max_rbSize < min_rb) {
+       reset_beam_status(&nrmac->beam_info, frame, slot, iterator->UE->UE_beam_index, slots_per_frame, dci_beam.new_beam);
+@@ -2252,8 +2311,16 @@ static void pf_ul(module_id_t module_id,
+ 
+     /* reduce max_num_ue once we are sure UE can be allocated, i.e., has CCE */
+     remainUEs[beam.idx]--;
++    if (quota_on) {
++      done[iterator - UE_sched] = true;
++      if (sl >= 0)
++        qst.used[sl] += sched_pusch->rbSize;
++    }
+     iterator++;
+   }
++  } // pass
++  if (quota_on)
++    nr_slice_quota_account(NR_SLICE_UL, &qsnap, &qst, frame, n_rb_sched_init);
+ }
+ 
+ nfapi_nr_pusch_pdu_t *prepare_pusch_pdu(nfapi_nr_ul_tti_request_t *future_ul_tti_req,
+diff --git a/openair2/RRC/NR/rrc_gNB.c b/openair2/RRC/NR/rrc_gNB.c
+index 75f6838a..4363f8b9 100644
+--- a/openair2/RRC/NR/rrc_gNB.c
++++ b/openair2/RRC/NR/rrc_gNB.c
+@@ -753,6 +753,10 @@ void rrc_gNB_modify_dedicatedRRCReconfiguration(gNB_RRC_INST *rrc, gNB_RRC_UE_t
+         case 7: //100ms
+         case 8: //300ms
+         case 9: //300ms Video (Buffered Streaming)TCP-based (e.g., www, e-mail, chat, ftp, p2p file sharing, progressive video, etc.)
++        case 69: //60ms  Mission Critical delay sensitive signalling (non-GBR)
++        case 70: //200ms Mission Critical Data (non-GBR)
++        case 79: //50ms  V2X messages (non-GBR)
++        case 80: //10ms  Low Latency eMBB applications (non-GBR); default 5QI of the motion-control UE (TG-CCS)
+           // TODO
+           break;
+ 
+diff --git a/openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.c b/openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.c
+new file mode 100644
+index 00000000..54c1d1f5
+--- /dev/null
++++ b/openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.c
+@@ -0,0 +1,231 @@
++/*
++ * Licensed to the OpenAirInterface (OAI) Software Alliance under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The OpenAirInterface Software Alliance licenses this file to You under
++ * the OAI Public License, Version 1.1  (the "License"); you may not use this file
++ * except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.openairinterface.org/?page_id=698
++ */
++
++#include "nr_slice_quota.h"
++#include "nr_mac_gNB.h"
++#include <pthread.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++static pthread_mutex_t quota_mtx = PTHREAD_MUTEX_INITIALIZER;
++static nr_slice_quota_dir_t quota[2];
++static pthread_once_t env_once = PTHREAD_ONCE_INIT;
++
++bool nr_slice_policy_parse(const char *str, nr_slice_policy_t *p)
++{
++  unsigned mn = 0, mx = 100, de = 0, sst = 0, sd = 0xffffff, per = 0, prb = 0;
++  const int n = sscanf(str, "%u,%u,%u,%u,%x,%u,%u", &mn, &mx, &de, &sst, &sd, &per, &prb);
++  if (n < 3 || mx > 100 || mn > mx || de > mx || sst > 255 || sd > 0xffffff || per > 10240 || prb > 275)
++    return false;
++  p->min_ratio = mn;
++  p->max_ratio = mx;
++  p->ded_ratio = de;
++  p->nssai.sst = sst;
++  p->nssai.sd = sd;
++  p->ul_grant_period_slots = per;
++  p->ul_grant_prb = prb;
++  return true;
++}
++
++/* Start-up policies (persist across gNB restarts without a RIC):
++ *   NR_SLICE_QUOTA_DL / NR_SLICE_QUOTA_UL = "<id>:<min>,<max>,<ded>,<sst>,<sd>[,<per>,<prb>];..." */
++static void load_env_dir(nr_slice_dir_e dir, const char *var)
++{
++  const char *v = getenv(var);
++  if (!v || !*v)
++    return;
++  char buf[1024];
++  snprintf(buf, sizeof(buf), "%s", v);
++  char *save = NULL;
++  for (char *tok = strtok_r(buf, ";", &save); tok; tok = strtok_r(NULL, ";", &save)) {
++    char *colon = strchr(tok, ':');
++    nr_slice_policy_t p = {0};
++    if (!colon) {
++      LOG_E(NR_MAC, "[SLICEQ] %s: bad item '%s' (want <id>:<min>,<max>,<ded>,...)\n", var, tok);
++      continue;
++    }
++    *colon = 0;
++    p.id = strtoul(tok, NULL, 10);
++    if (!nr_slice_policy_parse(colon + 1, &p)) {
++      LOG_E(NR_MAC, "[SLICEQ] %s: bad policy for slice %u\n", var, p.id);
++      continue;
++    }
++    nr_slice_quota_add_mod(dir, &p);
++  }
++}
++static void load_env(void)
++{
++  load_env_dir(NR_SLICE_DL, "NR_SLICE_QUOTA_DL");
++  load_env_dir(NR_SLICE_UL, "NR_SLICE_QUOTA_UL");
++}
++
++void nr_slice_quota_add_mod(nr_slice_dir_e dir, const nr_slice_policy_t *p)
++{
++  pthread_once(&env_once, load_env); /* E2 writes always win over start-up policies */
++  pthread_mutex_lock(&quota_mtx);
++  nr_slice_quota_dir_t *q = &quota[dir];
++  int i = 0;
++  while (i < q->n_slices && q->s[i].id != p->id)
++    i++;
++  if (i < NR_SLICE_QUOTA_MAX_SLICES) {
++    q->s[i] = *p;
++    if (i == q->n_slices)
++      q->n_slices++;
++  }
++  pthread_mutex_unlock(&quota_mtx);
++  LOG_I(NR_MAC,
++        "[SLICEQ] %s slice %u (sst %d sd %06x): min %u%% max %u%% ded %u%% ul_grant_period %u slots ul_grant_prb %u\n",
++        dir == NR_SLICE_DL ? "DL" : "UL",
++        p->id,
++        p->nssai.sst,
++        p->nssai.sd,
++        p->min_ratio,
++        p->max_ratio,
++        p->ded_ratio,
++        p->ul_grant_period_slots,
++        p->ul_grant_prb);
++}
++
++void nr_slice_quota_del(nr_slice_dir_e dir, uint32_t id)
++{
++  pthread_once(&env_once, load_env); /* E2 writes always win over start-up policies */
++  pthread_mutex_lock(&quota_mtx);
++  nr_slice_quota_dir_t *q = &quota[dir];
++  for (int i = 0; i < q->n_slices; i++) {
++    if (q->s[i].id == id) {
++      q->s[i] = q->s[q->n_slices - 1];
++      q->n_slices--;
++      break;
++    }
++  }
++  pthread_mutex_unlock(&quota_mtx);
++  LOG_I(NR_MAC, "[SLICEQ] %s slice %u deleted\n", dir == NR_SLICE_DL ? "DL" : "UL", id);
++}
++
++void nr_slice_quota_assoc(nr_slice_dir_e dir, uint16_t rnti, uint32_t slice_id)
++{
++  pthread_once(&env_once, load_env); /* E2 writes always win over start-up policies */
++  pthread_mutex_lock(&quota_mtx);
++  nr_slice_quota_dir_t *q = &quota[dir];
++  int i = 0;
++  while (i < q->n_assoc && q->assoc[i].rnti != rnti)
++    i++;
++  if (i < NR_SLICE_QUOTA_MAX_ASSOC) {
++    q->assoc[i].rnti = rnti;
++    q->assoc[i].slice_id = slice_id;
++    if (i == q->n_assoc)
++      q->n_assoc++;
++  }
++  pthread_mutex_unlock(&quota_mtx);
++  LOG_I(NR_MAC, "[SLICEQ] %s UE %04x -> slice %u\n", dir == NR_SLICE_DL ? "DL" : "UL", rnti, slice_id);
++}
++
++void nr_slice_quota_snapshot(nr_slice_dir_e dir, nr_slice_quota_dir_t *out)
++{
++  pthread_once(&env_once, load_env);
++  pthread_mutex_lock(&quota_mtx);
++  *out = quota[dir];
++  pthread_mutex_unlock(&quota_mtx);
++}
++
++int nr_slice_quota_ue_slice(const nr_slice_quota_dir_t *snap, uint16_t rnti, const seq_arr_t *lcs)
++{
++  if (snap->n_slices == 0)
++    return -1;
++  /* 1) explicit RNTI association (E2 slice SM UE_SLICE_ASSOC) */
++  for (int a = 0; a < snap->n_assoc; a++) {
++    if (snap->assoc[a].rnti != rnti)
++      continue;
++    for (int i = 0; i < snap->n_slices; i++)
++      if (snap->s[i].id == snap->assoc[a].slice_id)
++        return i;
++  }
++  /* 2) S-NSSAI of the UE's first DRB (RRMPolicyMember) */
++  for (size_t l = 0; l < seq_arr_size(lcs); ++l) {
++    const nr_lc_config_t *c = seq_arr_at(lcs, l);
++    if (c->lcid < 4) // SRBs
++      continue;
++    for (int i = 0; i < snap->n_slices; i++) {
++      const nssai_t *n = &snap->s[i].nssai;
++      if (n->sst != 0 && n->sst == c->nssai.sst && (n->sd == 0xffffff || n->sd == c->nssai.sd))
++        return i;
++    }
++    break;
++  }
++  return -1;
++}
++
++void nr_slice_slot_init(const nr_slice_quota_dir_t *snap, int n_prb, nr_slice_slot_t *st)
++{
++  memset(st, 0, sizeof(*st));
++  st->n = snap->n_slices;
++  for (int i = 0; i < st->n; i++) {
++    const nr_slice_policy_t *p = &snap->s[i];
++    st->cap[i] = p->max_ratio * n_prb / 100;
++    st->ded[i] = p->ded_ratio * n_prb / 100;
++    const int m = p->min_ratio * n_prb / 100;
++    st->min[i] = m > st->ded[i] ? m : st->ded[i];
++  }
++}
++
++int nr_slice_slot_avail(const nr_slice_slot_t *st, int s, int free_prb, bool protect_min)
++{
++  int avail = free_prb;
++  for (int t = 0; t < st->n; t++) {
++    if (t == s)
++      continue;
++    /* dedicated PRBs of other slices are never usable; their min only while they have demand */
++    int keep = st->ded[t] - st->used[t];
++    if (protect_min && st->demand[t]) {
++      const int k2 = st->min[t] - st->used[t];
++      keep = k2 > keep ? k2 : keep;
++    }
++    if (keep > 0)
++      avail -= keep;
++  }
++  if (s >= 0) {
++    const int left = st->cap[s] - st->used[s];
++    avail = left < avail ? left : avail;
++  }
++  return avail < 0 ? 0 : avail;
++}
++
++void nr_slice_quota_account(nr_slice_dir_e dir, const nr_slice_quota_dir_t *snap, const nr_slice_slot_t *st, int frame, int n_prb)
++{
++  /* only called from the MAC scheduler thread (one per direction) */
++  static uint64_t acc[2][NR_SLICE_QUOTA_MAX_SLICES];
++  static uint64_t slots[2];
++  static int last_period[2] = {-1, -1};
++  const int period = frame / 100; // 1 s with 10 ms frames
++  if (last_period[dir] >= 0 && period != last_period[dir] && slots[dir] > 0) {
++    for (int i = 0; i < st->n; i++)
++      LOG_I(NR_MAC,
++            "[SLICEQ] %s frame %4d slice %u (sst %d) min %u%% max %u%% ded %u%% -> %.1f PRB/slot = %.1f%% of %d\n",
++            dir == NR_SLICE_DL ? "DL" : "UL",
++            frame,
++            snap->s[i].id,
++            snap->s[i].nssai.sst,
++            snap->s[i].min_ratio,
++            snap->s[i].max_ratio,
++            snap->s[i].ded_ratio,
++            (double)acc[dir][i] / slots[dir],
++            100.0 * acc[dir][i] / slots[dir] / n_prb,
++            n_prb);
++    memset(acc[dir], 0, sizeof(acc[dir]));
++    slots[dir] = 0;
++  }
++  last_period[dir] = period;
++  for (int i = 0; i < st->n; i++)
++    acc[dir][i] += st->used[i];
++  slots[dir]++;
++}
+diff --git a/openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.h b/openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.h
+new file mode 100644
+index 00000000..781c7418
+--- /dev/null
++++ b/openair2/LAYER2/NR_MAC_gNB/nr_slice_quota.h
+@@ -0,0 +1,91 @@
++/*
++ * Licensed to the OpenAirInterface (OAI) Software Alliance under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The OpenAirInterface Software Alliance licenses this file to You under
++ * the OAI Public License, Version 1.1  (the "License"); you may not use this file
++ * except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.openairinterface.org/?page_id=698
++ */
++
++/* Per-slice PRB quota (3GPP TS 28.541 RRMPolicyRatio: min / max / dedicated, in % of PRBs).
++ *
++ * FEASIBILITY PROTOTYPE (ran_feasibility_2026-12): the DL pre-processor (pf_dl) enforces
++ * it; UL (pf_ul) is designed but not wired yet. Policies are written by the E2 agent
++ * (ran_func_slice.c) from another thread, so the scheduler takes a snapshot per slot. */
++
++#ifndef NR_SLICE_QUOTA_H
++#define NR_SLICE_QUOTA_H
++
++#include <stdbool.h>
++#include <stdint.h>
++#include "common/5g_platform_types.h"
++#include "common/utils/ds/seq_arr.h"
++
++#define NR_SLICE_QUOTA_MAX_SLICES 8
++#define NR_SLICE_QUOTA_MAX_ASSOC 64
++
++typedef struct {
++  uint32_t id;      // slice id (FlexRIC slice SM id)
++  nssai_t nssai;    // RRMPolicyMember S-NSSAI; sst == 0 -> only explicit RNTI association
++  uint8_t min_ratio; // [%] guaranteed if the slice has demand (others may use it otherwise)
++  uint8_t max_ratio; // [%] hard cap
++  uint8_t ded_ratio; // [%] reserved exclusively, idle or not
++  /* UL only: proactive grant for UEs of this slice, i.e. schedule a UL grant even without BSR/SR
++   * if the UE was not scheduled for ul_grant_period_slots slots (0 = gNB default
++   * ulsch_max_frame_inactivity), of ul_grant_prb PRBs (0 = gNB min_grant_prb). Removes the
++   * SR -> grant -> BSR wait for sparse periodic UL traffic (e.g. motion control). */
++  uint16_t ul_grant_period_slots;
++  uint8_t ul_grant_prb;
++} nr_slice_policy_t;
++
++typedef struct {
++  int n_slices;
++  nr_slice_policy_t s[NR_SLICE_QUOTA_MAX_SLICES];
++  int n_assoc;
++  struct {
++    uint16_t rnti;
++    uint32_t slice_id;
++  } assoc[NR_SLICE_QUOTA_MAX_ASSOC];
++} nr_slice_quota_dir_t;
++
++typedef enum { NR_SLICE_DL = 0, NR_SLICE_UL = 1 } nr_slice_dir_e;
++
++/* parse "<min>,<max>,<ded>[,<sst>[,<sd hex>[,<ul_grant_period_slots>[,<ul_grant_prb>]]]]" into p
++ * (id untouched). Returns false on syntax error or inconsistent ratios (ded <= min <= max <= 100
++ * is not required by TS 28.541 for min, but ded <= max and min <= max are). */
++bool nr_slice_policy_parse(const char *str, nr_slice_policy_t *p);
++
++/* writer side (E2 agent thread) */
++void nr_slice_quota_add_mod(nr_slice_dir_e dir, const nr_slice_policy_t *p);
++void nr_slice_quota_del(nr_slice_dir_e dir, uint32_t id);
++void nr_slice_quota_assoc(nr_slice_dir_e dir, uint16_t rnti, uint32_t slice_id);
++
++/* reader side (MAC scheduler / E2 indication) */
++void nr_slice_quota_snapshot(nr_slice_dir_e dir, nr_slice_quota_dir_t *out);
++
++/* index into snap->s[] for this UE (rnti + MAC LC config with per-DRB S-NSSAI),
++ * -1 if not in any slice */
++int nr_slice_quota_ue_slice(const nr_slice_quota_dir_t *snap, uint16_t rnti, const seq_arr_t *lc_config);
++
++/* per-slot accounting for one direction */
++typedef struct {
++  int n;                                  // number of slices in snapshot
++  int cap[NR_SLICE_QUOTA_MAX_SLICES];     // max PRBs this slot
++  int min[NR_SLICE_QUOTA_MAX_SLICES];     // max(min, ded) PRBs this slot
++  int ded[NR_SLICE_QUOTA_MAX_SLICES];     // dedicated PRBs this slot
++  int used[NR_SLICE_QUOTA_MAX_SLICES];
++  bool demand[NR_SLICE_QUOTA_MAX_SLICES]; // slice has a UE wanting resources this slot
++} nr_slice_slot_t;
++
++void nr_slice_slot_init(const nr_slice_quota_dir_t *snap, int n_prb, nr_slice_slot_t *st);
++/* PRBs slice `s` (-1 = unsliced) may still take, given `free_prb` left in the slot.
++ * protect_min: also keep other slices' unmet min (first pass). */
++int nr_slice_slot_avail(const nr_slice_slot_t *st, int s, int free_prb, bool protect_min);
++
++/* accumulate the slot's per-slice PRB usage and print a [SLICEQ] line once per second */
++void nr_slice_quota_account(nr_slice_dir_e dir, const nr_slice_quota_dir_t *snap, const nr_slice_slot_t *st, int frame, int n_prb);
++
++#endif

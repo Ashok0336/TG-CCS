@@ -1,0 +1,68 @@
+{
+ "_comment": "generated from ran/ue_slices.yaml; src_ip of each UE is assigned by the SMF from ue_pool",
+ "ran_xapp": "192.168.71.171:7000",
+ "services": {
+  "motion_control": {
+   "ue": "rfsim5g-oai-nr-ue",
+   "imsi": "208990100001100",
+   "slice": "urllc",
+   "sst": 2,
+   "sd": "112233",
+   "dnn": "urllc",
+   "ue_pool": "12.1.2.0/24",
+   "qos": {
+    "5qi": 80,
+    "session_ambr_ul": "100Mbps",
+    "session_ambr_dl": "100Mbps"
+   },
+   "type": "cyclic",
+   "cycle_ms": 20,
+   "payload_bytes": 200,
+   "deadline_ms": 20,
+   "survival_cycles": 1,
+   "port": 5202
+  },
+  "camera_inspection": {
+   "ue": "rfsim5g-oai-nr-ue2",
+   "imsi": "208990100001101",
+   "slice": "embb",
+   "sst": 1,
+   "sd": "ffffff",
+   "dnn": "oai",
+   "ue_pool": "12.1.1.0/24",
+   "qos": {
+    "5qi": 7,
+    "session_ambr_ul": "200Mbps",
+    "session_ambr_dl": "400Mbps"
+   },
+   "type": "video",
+   "fps": 10,
+   "bitrate_mbps": 18,
+   "fragment_bytes": 1200,
+   "frame_deadline_ms": 100,
+   "survival_intervals": 1,
+   "port": 5201
+  },
+  "process_sensors": {
+   "ue": "rfsim5g-oai-nr-ue7",
+   "imsi": "208990100001106",
+   "slice": "mmtc",
+   "sst": 3,
+   "sd": "334455",
+   "dnn": "mmtc",
+   "ue_pool": "12.1.3.0/24",
+   "qos": {
+    "5qi": 7,
+    "session_ambr_ul": "50Mbps",
+    "session_ambr_dl": "50Mbps"
+   },
+   "type": "status_updates",
+   "n_sensors": 50,
+   "update_hz_per_sensor": 10,
+   "payload_bytes": 1000,
+   "aoi_target_ms": 200,
+   "survival_x_interval": 3,
+   "port": 5203
+  }
+ }
+}

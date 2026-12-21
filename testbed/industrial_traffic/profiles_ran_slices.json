@@ -1,0 +1,59 @@
+{
+ "_comment": "Same services/KPIs as profiles.json, with the UEs in their 3GPP slices (ran/ue_slices.yaml): motion control SST 2 (urllc, 12.1.2.0/24), camera SST 1 (oai, 12.1.1.0/24), sensors SST 3 (mmtc, 12.1.3.0/24). src_ip 'auto' = read from the UE at load time (testbed_env.py); testbed_ready.sh checks it lies in ue_pool. Use with PROFILES_JSON=.../profiles_ran_slices.json",
+ "ext_dn_ip": "192.168.72.135",
+ "services": {
+  "motion_control": {
+   "ue": "rfsim5g-oai-nr-ue",
+   "src_ip": "auto",
+   "port": 5202,
+   "queue": 2,
+   "type": "cyclic",
+   "cycle_ms": 20,
+   "payload_bytes": 200,
+   "deadline_ms": 20,
+   "survival_cycles": 1,
+   "kpi": "deadline-miss ratio; survival-time breaches (> survival_cycles consecutive misses = machine stop)",
+   "standard": "3GPP TS 22.104 V17.7.0 Table 5.2-1, Mobile robots (A.2.2.3): message 40-250 B, transfer interval 1-50 ms, latency < transfer interval, survival time = transfer interval",
+   "slice": "urllc",
+   "ue_pool": "12.1.2.0/24"
+  },
+  "camera_inspection": {
+   "ue": "rfsim5g-oai-nr-ue2",
+   "src_ip": "auto",
+   "port": 5201,
+   "queue": 1,
+   "type": "video",
+   "fps": 10,
+   "bitrate_mbps": 18,
+   "fragment_bytes": 1200,
+   "frame_deadline_ms": 100,
+   "kpi": "late-or-incomplete frame ratio",
+   "standard": "3GPP TS 22.104 V17.7.0 Table 5.2-1, Mobile robots video-operated remote control (A.2.2.3): message 15k-250k B, transfer interval 10-100 ms, latency < transfer interval. Testbed: 10 fps (100 ms interval), deadline 100 ms, 125-225 kB frames at 10-18 Mbit/s.",
+   "slice": "embb",
+   "ue_pool": "12.1.1.0/24",
+   "survival_intervals": 1
+  },
+  "process_sensors": {
+   "ue": "rfsim5g-oai-nr-ue7",
+   "src_ip": "auto",
+   "port": 5203,
+   "queue": 3,
+   "type": "status_updates",
+   "n_sensors": 50,
+   "update_hz_per_sensor": 10,
+   "payload_bytes": 1000,
+   "aoi_target_ms": 200,
+   "kpi": "mean / p95 Age of Information; freshness-violation ratio (AoI > target)",
+   "survival_x_interval": 3,
+   "standard": "3GPP TS 22.104 V17.7.0 Table 5.2-2, Process monitoring (A.2.3.2): transfer interval 100 ms-60 s, latency < 100 ms, survival 3x transfer interval; AoI target = interval + max latency",
+   "slice": "mmtc",
+   "ue_pool": "12.1.3.0/24"
+  }
+ },
+ "_testbed_notes": [
+  "RFsim one-way floor ~2.5 ms; RAN uplink grant delay adds ~10 ms p50 (p99 16-20 ms) to sparse periodic traffic. Timing is set at the upper end of the 3GPP ranges the testbed can meet.",
+  "RFsim radio time is not locked to wall-clock; RAN latencies are not physical.",
+  "HTB achieved rate < configured ceiling for bursty video; the model is calibrated on measured rates.",
+  "Thresholds fixed from 3GPP TS 22.104 V17.7.0 on 2026-11-24 (paper/standards_thresholds.md)."
+ ]
+}

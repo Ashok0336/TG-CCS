@@ -1,0 +1,214 @@
+{
+  "_comment": "R3-RAN counterfactual campaign on the RAN-controlled testbed (slice-quota gNB + matching UEs in their 3GPP slices, ran/deploy_ran.sh): every action of R2 + the application actions + the RAN actions (generated from tgccs.actions.RAN_CATALOGUE) on the R2 workload grid. All actions are re-measured because the RAN changes the base behaviour. Freeze with: python -m tgccs.freeze <results.csv> --with-ran. Run with PROFILES_JSON=profiles_ran_slices.json. ~1710 cells, ~12 h.",
+  "duration_s": 15,
+  "window_s": [
+    4,
+    13
+  ],
+  "health_every": 10,
+  "ran": {
+    "xapp": "192.168.71.171:7000"
+  },
+  "telemetry_reps": [
+    1
+  ],
+  "repetitions": 5,
+  "seed": 20261207,
+  "workloads": {
+    "camera_mbps": [
+      10,
+      18
+    ],
+    "n_sensors": [
+      25,
+      50,
+      75
+    ],
+    "parent_mbps": [
+      18,
+      22,
+      26
+    ]
+  },
+  "holdout": {
+    "_comment": "workloads reserved for model testing (not used for fitting)",
+    "parent_mbps": [
+      22
+    ],
+    "n_sensors": [
+      50
+    ]
+  },
+  "actions": {
+    "none": {},
+    "realloc_s_small": {
+      "q3": [
+        3000000,
+        4000000
+      ]
+    },
+    "realloc_s_large": {
+      "q3": [
+        6000000,
+        8000000
+      ]
+    },
+    "headdrop_5": {
+      "q3_leaf": 5
+    },
+    "headdrop_20": {
+      "q3_leaf": 20
+    },
+    "headdrop_100": {
+      "q3_leaf": 100
+    },
+    "realloc_s_small_headdrop_20": {
+      "q3": [
+        3000000,
+        4000000
+      ],
+      "q3_leaf": 20
+    },
+    "tighten_camera": {
+      "q1_delta": [
+        -4000000,
+        -4000000
+      ]
+    },
+    "tighten_camera_realloc_s_large": {
+      "q1_delta": [
+        -4000000,
+        -4000000
+      ],
+      "q3": [
+        6000000,
+        8000000
+      ]
+    },
+    "cam_rate_60": {
+      "cam_rate_factor": 0.6
+    },
+    "cam_rate_60_headdrop_20": {
+      "q3_leaf": 20,
+      "cam_rate_factor": 0.6
+    },
+    "ran_ctrl_grant": {
+      "ran": [
+        [
+          2,
+          "ul",
+          0,
+          100,
+          0,
+          10,
+          10
+        ]
+      ]
+    },
+    "ran_cam_ul40": {
+      "ran": [
+        [
+          1,
+          "ul",
+          0,
+          40,
+          0
+        ]
+      ]
+    },
+    "ran_ctrl_grant_cam_ul40": {
+      "ran": [
+        [
+          2,
+          "ul",
+          0,
+          100,
+          0,
+          10,
+          10
+        ],
+        [
+          1,
+          "ul",
+          0,
+          40,
+          0
+        ]
+      ]
+    },
+    "ran_sens_ul_min20": {
+      "ran": [
+        [
+          3,
+          "ul",
+          20,
+          100,
+          0
+        ]
+      ]
+    },
+    "cam_rate_60_ran_ctrl_grant": {
+      "cam_rate_factor": 0.6,
+      "ran": [
+        [
+          2,
+          "ul",
+          0,
+          100,
+          0,
+          10,
+          10
+        ]
+      ]
+    },
+    "ran_ctrl_grant_realloc_s_small": {
+      "q3": [
+        3000000,
+        4000000
+      ],
+      "ran": [
+        [
+          2,
+          "ul",
+          0,
+          100,
+          0,
+          10,
+          10
+        ]
+      ]
+    },
+    "ran_ctrl_grant_headdrop_20": {
+      "q3_leaf": 20,
+      "ran": [
+        [
+          2,
+          "ul",
+          0,
+          100,
+          0,
+          10,
+          10
+        ]
+      ]
+    },
+    "ran_ctrl_grant_realloc_s_small_headdrop_20": {
+      "q3": [
+        3000000,
+        4000000
+      ],
+      "q3_leaf": 20,
+      "ran": [
+        [
+          2,
+          "ul",
+          0,
+          100,
+          0,
+          10,
+          10
+        ]
+      ]
+    }
+  }
+}

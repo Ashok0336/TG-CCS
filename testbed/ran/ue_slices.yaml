@@ -1,0 +1,77 @@
+# Single source of truth for the RAN side of the testbed: 3GPP slices, which UE is in which slice, its QoS in the
+# core, its service KPI targets, and (optionally) start-up RAN policies. gen_ran_configs.py derives from this file:
+#   - gNB snssaiList + e2_agent            (gen/gnb.ran.yaml)
+#   - SMF per-UE slice subscriptions       (gen/cn_config.ran.yaml, gen/cn_config.diff)
+#   - UE start options, images, RIC/xApp   (gen/docker-compose.ran.override.yaml)
+#   - service table for TG-CCS / harness    (gen/services_ran.json: UE address pool + KPI targets)
+# The live testbed files are only READ; nothing is deployed until deploy_ran.sh --apply.
+
+slices:                       # 3GPP S-NSSAI; must match the CN config's snssais (mini_nonrf_config.yaml)
+  embb:  {sst: 1, sd: "ffffff", dnn: oai,   ue_pool: 12.1.1.0/24}
+  urllc: {sst: 2, sd: "112233", dnn: urllc, ue_pool: 12.1.2.0/24}
+  mmtc:  {sst: 3, sd: "334455", dnn: mmtc,  ue_pool: 12.1.3.0/24}
+
+ues:
+  motion_control:
+    compose_service: oai-nr-ue
+    container: rfsim5g-oai-nr-ue
+    imsi: "208990100001100"
+    slice: urllc
+    qos: {5qi: 80, session_ambr_ul: 100Mbps, session_ambr_dl: 100Mbps}   # non-GBR, PDB 10 ms <= 20 ms deadline (TS 23.501 Tab. 5.7.4-1)
+    kpi:                      # 3GPP TS 22.104 V17.7.0 Table 5.2-1, mobile robots (A.2.2.3)
+      type: cyclic
+      cycle_ms: 20
+      payload_bytes: 200
+      deadline_ms: 20
+      survival_cycles: 1
+      port: 5202
+  camera_inspection:
+    compose_service: oai-nr-ue2
+    container: rfsim5g-oai-nr-ue2
+    imsi: "208990100001101"
+    slice: embb
+    qos: {5qi: 7, session_ambr_ul: 200Mbps, session_ambr_dl: 400Mbps}    # non-GBR, PDB 100 ms <= 100 ms frame deadline
+    kpi:                      # TS 22.104 Table 5.2-1, video-operated remote control (A.2.2.3)
+      type: video
+      fps: 10
+      bitrate_mbps: 18
+      fragment_bytes: 1200
+      frame_deadline_ms: 100
+      survival_intervals: 1   # TS 22.104: survival time = transfer interval (2 consecutive late frames = breach)
+      port: 5201
+  process_sensors:
+    compose_service: oai-nr-ue7
+    container: rfsim5g-oai-nr-ue7
+    imsi: "208990100001106"
+    slice: mmtc
+    qos: {5qi: 7, session_ambr_ul: 50Mbps, session_ambr_dl: 50Mbps}    # non-GBR, PDB 100 ms <= 100 ms latency; 75 sensors x 10 Hz x 1000 B = 6 Mbit/s
+    kpi:                      # TS 22.104 Table 5.2-2, process monitoring (A.2.3.2)
+      type: status_updates
+      n_sensors: 50
+      update_hz_per_sensor: 10
+      payload_bytes: 1000
+      aoi_target_ms: 200
+      survival_x_interval: 3
+      port: 5203
+
+# Note on 5QI: TS 23.501 cl. 5.7.2.7 requires the subscribed default 5QI to be a standardized NON-GBR value, so the
+# default QoS flows use 80/7/7 (PDB <= each service's latency requirement). The matching GBR 5QIs (82 discrete
+# automation for the robot, 3 for camera/sensors) need a dedicated QoS flow via PCC, which this core does not provision.
+# The OAI gNB scheduler does not differentiate by 5QI; RAN differentiation comes from the slice
+# policies below (set at start-up) and from TG-CCS's RAN actions over E2 at run time.
+
+# Optional start-up RAN policies (persist across gNB restarts without a RIC). TG-CCS normally sets them at run
+# time; empty = stock scheduler until TG-CCS acts. Fields: min/max/ded = TS 28.541 RRMPolicyRatio in % of the
+# carrier PRBs; ul_grant_period_slots / ul_grant_prb = per-slice proactive UL grant (0 = gNB default).
+ran_startup_policies:
+  dl: {}
+  ul: {}
+  # example:  ul: {urllc: {min: 0, max: 100, ded: 0, ul_grant_period_slots: 10, ul_grant_prb: 10}}
+
+ran_control:
+  image_gnb: oai-gnb:e2-slicequota
+  image_ue: oai-nr-ue:e2-slicequota      # must be built from the same source as the gNB (RF simulator format)
+  other_ues: [oai-nr-ue3]                # running background UEs (no service): same image, own SIM slice unchanged
+  ric_ip: 192.168.71.170
+  xapp_ip: 192.168.71.171
+  xapp_port: 7000

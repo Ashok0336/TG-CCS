@@ -1,0 +1,139 @@
+{
+ "_comment": "Action-grid sensitivity (paper Sec. 7): finer levels of the RAN knobs (tgccs.actions.RAN_GRID_CATALOGUE) plus 'none', on the TEST workloads only (N6 capacity 22 Mbit/s), same protocol as campaign_r3_ran.json. Analyse with python -m tgccs.grid <r3_ran results.csv> <this results.csv>. 6 workloads x 10 actions x 5 reps = 300 cells, ~2 h. Run with PROFILES_JSON=profiles_ran_slices.json after campaign_r3_ran.json.",
+ "duration_s": 15,
+ "window_s": [
+  4,
+  13
+ ],
+ "health_every": 10,
+ "ran": {
+  "xapp": "192.168.71.171:7000"
+ },
+ "telemetry_reps": [
+  1
+ ],
+ "repetitions": 5,
+ "seed": 20261208,
+ "workloads": {
+  "camera_mbps": [
+   10,
+   18
+  ],
+  "n_sensors": [
+   25,
+   50,
+   75
+  ],
+  "parent_mbps": [
+   22
+  ]
+ },
+ "actions": {
+  "none": {},
+  "grid_cam_ul20": {
+   "ran": [
+    [
+     1,
+     "ul",
+     0,
+     20,
+     0
+    ]
+   ]
+  },
+  "grid_cam_ul30": {
+   "ran": [
+    [
+     1,
+     "ul",
+     0,
+     30,
+     0
+    ]
+   ]
+  },
+  "grid_cam_ul50": {
+   "ran": [
+    [
+     1,
+     "ul",
+     0,
+     50,
+     0
+    ]
+   ]
+  },
+  "grid_cam_ul60": {
+   "ran": [
+    [
+     1,
+     "ul",
+     0,
+     60,
+     0
+    ]
+   ]
+  },
+  "grid_ctrl_grant_p10_g5": {
+   "ran": [
+    [
+     2,
+     "ul",
+     0,
+     100,
+     0,
+     10,
+     5
+    ]
+   ]
+  },
+  "grid_ctrl_grant_p10_g20": {
+   "ran": [
+    [
+     2,
+     "ul",
+     0,
+     100,
+     0,
+     10,
+     20
+    ]
+   ]
+  },
+  "grid_ctrl_grant_p20_g10": {
+   "ran": [
+    [
+     2,
+     "ul",
+     0,
+     100,
+     0,
+     20,
+     10
+    ]
+   ]
+  },
+  "grid_sens_ul_min10": {
+   "ran": [
+    [
+     3,
+     "ul",
+     10,
+     100,
+     0
+    ]
+   ]
+  },
+  "grid_sens_ul_min30": {
+   "ran": [
+    [
+     3,
+     "ul",
+     30,
+     100,
+     0
+    ]
+   ]
+  }
+ }
+}

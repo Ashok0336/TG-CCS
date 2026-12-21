@@ -1,0 +1,4 @@
+qos f480ae6a-6fbd-4876-9f0a-6fa004b59604 {max-rate="120000000"}
+queue 1 0167470e-5466-4c61-aebd-a2e259a2aa7c {max-rate="100000000", min-rate="50000000"}
+queue 2 dea05daa-8df3-4465-9e13-0ae08eb10242 {max-rate="20000000", min-rate="10000000"}
+queue 3 97e90906-4c3c-48ba-b418-8b2a7699f63b {max-rate="5000000", min-rate="1000000"}

@@ -1,0 +1,3 @@
+{"name": "sensor_burst", "_comment": "Sensor count grows from 25 to 75 during the run under a contested N6 capacity; the obvious fix (more sensor capacity) starves the camera.",
+ "duration": 60, "camera_mbps": 18, "n_sensors": 25, "parent_mbps": 22, "hold": 3,
+ "events": [{"t": 20, "type": "sensors", "n": 50, "duration": 35}]}

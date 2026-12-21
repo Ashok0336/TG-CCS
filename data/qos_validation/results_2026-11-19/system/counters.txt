@@ -1,0 +1,186 @@
+## before_correct
+OFPST_QUEUE reply (OF1.3) (xid=0x2): 3 queues
+  port 2 queue 0: bytes=336, pkts=4, errors=0, duration=619431083.3592967296s
+  port 2 queue 1: bytes=0, pkts=0, errors=0, duration=619431083.3592967296s
+  port 2 queue 2: bytes=0, pkts=0, errors=0, duration=619431083.3592967296s
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 336 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: 8787 ctokens: 8787
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 336 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 4 borrowed: 0 giants: 0
+ tokens: 14625412 ctokens: 9187
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: 97750 ctokens: 9775
+
+class htb 1:3 parent 1:fffe prio 0 rate 5Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: 39100 ctokens: 9775
+
+ cookie=0x0, duration=0.025s, table=0, n_packets=0, n_bytes=0, priority=50,udp,in_port=1,tp_dst=5201 actions=set_queue:1,output:2
+ cookie=0x0, duration=0.009s, table=0, n_packets=0, n_bytes=0, priority=60,udp,in_port=1,tp_dst=5202 actions=set_queue:2,output:2
+## after_correct
+OFPST_QUEUE reply (OF1.3) (xid=0x2): 3 queues
+  port 2 queue 0: bytes=608, pkts=8, errors=0, duration=619431100.3717967296s
+  port 2 queue 1: bytes=36773884, pkts=25502, errors=0, duration=619431100.3717967296s
+  port 2 queue 2: bytes=248880, pkts=1464, errors=0, duration=619431100.3717967296s
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 37023372 bytes 26974 pkt (dropped 0, overlimits 22934 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 22933 borrowed: 0 giants: 0
+ tokens: -8989 ctokens: -8989
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 608 bytes 8 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 8 borrowed: 0 giants: 0
+ tokens: 15562499 ctokens: 9337
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 36773884 bytes 25502 pkt (dropped 0, overlimits 12521 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2569 borrowed: 22933 giants: 0
+ tokens: -58589 ctokens: -1748
+
+class htb 1:3 parent 1:fffe prio 0 rate 5Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 248880 bytes 1464 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 1464 borrowed: 0 giants: 0
+ tokens: 34850 ctokens: 8712
+
+ cookie=0x0, duration=17.151s, table=0, n_packets=25502, n_bytes=36773884, priority=50,udp,in_port=1,tp_dst=5201 actions=set_queue:1,output:2
+ cookie=0x0, duration=17.135s, table=0, n_packets=1464, n_bytes=248880, priority=60,udp,in_port=1,tp_dst=5202 actions=set_queue:2,output:2
+## before_wrong
+OFPST_QUEUE reply (OF1.3) (xid=0x2): 3 queues
+  port 2 queue 0: bytes=608, pkts=8, errors=0, duration=619431102.3808967296s
+  port 2 queue 1: bytes=36773884, pkts=25502, errors=0, duration=619431102.3808967296s
+  port 2 queue 2: bytes=248880, pkts=1464, errors=0, duration=619431102.3808967296s
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 37023372 bytes 26974 pkt (dropped 0, overlimits 22934 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 22933 borrowed: 0 giants: 0
+ tokens: -8989 ctokens: -8989
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 608 bytes 8 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 8 borrowed: 0 giants: 0
+ tokens: 15562499 ctokens: 9337
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 36773884 bytes 25502 pkt (dropped 0, overlimits 12521 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2569 borrowed: 22933 giants: 0
+ tokens: -58589 ctokens: -1748
+
+class htb 1:3 parent 1:fffe prio 0 rate 5Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 248880 bytes 1464 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 1464 borrowed: 0 giants: 0
+ tokens: 34850 ctokens: 8712
+
+ cookie=0x0, duration=0.024s, table=0, n_packets=0, n_bytes=0, priority=50,udp,in_port=1,tp_dst=5201 actions=set_queue:1,output:2
+ cookie=0x0, duration=0.010s, table=0, n_packets=0, n_bytes=0, priority=60,udp,in_port=1,tp_dst=5202 actions=set_queue:1,output:2
+## after_wrong
+OFPST_QUEUE reply (OF1.3) (xid=0x2): 3 queues
+  port 2 queue 0: bytes=720, pkts=10, errors=0, duration=619431119.3918967296s
+  port 2 queue 1: bytes=74640570, pkts=53085, errors=0, duration=619431119.3918967296s
+  port 2 queue 2: bytes=248880, pkts=1464, errors=0, duration=619431119.3918967296s
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 74890170 bytes 54559 pkt (dropped 0, overlimits 47801 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 47817 borrowed: 0 giants: 0
+ tokens: 9000 ctokens: 9000
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 720 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 10 borrowed: 0 giants: 0
+ tokens: 15666666 ctokens: 9400
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 74640570 bytes 53085 pkt (dropped 0, overlimits 40036 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 5268 borrowed: 47817 giants: 0
+ tokens: -51527 ctokens: -8147
+
+class htb 1:3 parent 1:fffe prio 0 rate 5Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 248880 bytes 1464 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 1464 borrowed: 0 giants: 0
+ tokens: 34850 ctokens: 8712
+
+ cookie=0x0, duration=17.134s, table=0, n_packets=26083, n_bytes=37611686, priority=50,udp,in_port=1,tp_dst=5201 actions=set_queue:1,output:2
+ cookie=0x0, duration=17.120s, table=0, n_packets=1500, n_bytes=255000, priority=60,udp,in_port=1,tp_dst=5202 actions=set_queue:1,output:2
+## before_correct2
+OFPST_QUEUE reply (OF1.3) (xid=0x2): 3 queues
+  port 2 queue 0: bytes=720, pkts=10, errors=0, duration=619431121.4005967296s
+  port 2 queue 1: bytes=74640570, pkts=53085, errors=0, duration=619431121.4005967296s
+  port 2 queue 2: bytes=248880, pkts=1464, errors=0, duration=619431121.4005967296s
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 74890170 bytes 54559 pkt (dropped 0, overlimits 47801 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 47817 borrowed: 0 giants: 0
+ tokens: 9000 ctokens: 9000
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 720 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 10 borrowed: 0 giants: 0
+ tokens: 15666666 ctokens: 9400
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 74640570 bytes 53085 pkt (dropped 0, overlimits 40036 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 5268 borrowed: 47817 giants: 0
+ tokens: -51527 ctokens: -8147
+
+class htb 1:3 parent 1:fffe prio 0 rate 5Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 248880 bytes 1464 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 1464 borrowed: 0 giants: 0
+ tokens: 34850 ctokens: 8712
+
+ cookie=0x0, duration=0.023s, table=0, n_packets=0, n_bytes=0, priority=50,udp,in_port=1,tp_dst=5201 actions=set_queue:1,output:2
+ cookie=0x0, duration=0.008s, table=0, n_packets=0, n_bytes=0, priority=60,udp,in_port=1,tp_dst=5202 actions=set_queue:2,output:2
+## after_correct2
+OFPST_QUEUE reply (OF1.3) (xid=0x2): 3 queues
+  port 2 queue 0: bytes=790, pkts=11, errors=0, duration=619431138.4147967296s
+  port 2 queue 1: bytes=112341660, pkts=79230, errors=0, duration=619431138.4147967296s
+  port 2 queue 2: bytes=503880, pkts=2964, errors=0, duration=619431138.4147967296s
+class htb 1:fffe root rate 20Mbit ceil 20Mbit burst 1500b cburst 1500b 
+ Sent 112846330 bytes 82205 pkt (dropped 0, overlimits 71312 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 71328 borrowed: 0 giants: 0
+ tokens: 8937 ctokens: 8937
+
+class htb 1:1 parent 1:fffe prio 0 rate 12Kbit ceil 20Mbit burst 1563b cburst 1564b 
+ Sent 790 bytes 11 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 11 borrowed: 0 giants: 0
+ tokens: 15562499 ctokens: 9337
+
+class htb 1:2 parent 1:fffe prio 1 rate 2Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 112341660 bytes 79230 pkt (dropped 0, overlimits 46554 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 7902 borrowed: 71328 giants: 0
+ tokens: -90101 ctokens: -5718
+
+class htb 1:3 parent 1:fffe prio 0 rate 5Mbit ceil 20Mbit burst 1564b cburst 1564b 
+ Sent 503880 bytes 2964 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 2964 borrowed: 0 giants: 0
+ tokens: 34850 ctokens: 8712
+
+ cookie=0x0, duration=17.166s, table=0, n_packets=26145, n_bytes=37701090, priority=50,udp,in_port=1,tp_dst=5201 actions=set_queue:1,output:2
+ cookie=0x0, duration=17.151s, table=0, n_packets=1500, n_bytes=255000, priority=60,udp,in_port=1,tp_dst=5202 actions=set_queue:2,output:2

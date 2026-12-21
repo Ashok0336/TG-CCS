@@ -1,0 +1,32 @@
+# Drop-in replacement for oaisoftwarealliance/oai-gnb:develop with the slice-quota gNB
+# (ran_slice_quota.patch, E2AP_V2 / KPM_V2_03). Same layout: /opt/oai-gnb/bin/{nr-softmodem,entrypoint.sh},
+# config at /opt/oai-gnb/etc/gnb.yaml, USE_ADDITIONAL_OPTIONS, tini. Also carries the slice-quota
+# and KPM xApps + nearRT-RIC so the same image can run the RIC side.
+#   docker build -f ci-scripts/yaml_files/5g_rfsimulator/ran/docker/Dockerfile.gnb \
+#     -t oai-gnb:e2-slicequota .        (needs ranfeas-oai-e2:proto, see Dockerfile.ran)
+FROM ranfeas-oai-e2:proto AS build
+FROM oaisoftwarealliance/oai-gnb:develop AS official
+
+FROM ubuntu:jammy
+ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libconfig9 libsctp1 libyaml-cpp0.7 libblas3 liblapacke libssl3 zlib1g libreadline8 libpcre2-8-0 \
+      libsqlite3-0 iproute2 iputils-ping procps psmisc net-tools gdb python3 && \
+    rm -rf /var/lib/apt/lists/*
+COPY --from=official /tini /tini
+COPY --from=official /opt/oai-gnb/bin/entrypoint.sh /opt/oai-gnb/bin/entrypoint.sh
+COPY --from=build /oai-ran/cmake_targets/ran_build/build/nr-softmodem /opt/oai-gnb/bin/nr-softmodem
+COPY --from=build /oai-ran/cmake_targets/ran_build/build/librfsimulator.so /oai-ran/cmake_targets/ran_build/build/libcoding.so \
+     /oai-ran/cmake_targets/ran_build/build/libparams_libconfig.so /oai-ran/cmake_targets/ran_build/build/libparams_yaml.so \
+     /oai-ran/cmake_targets/ran_build/build/libdfts.so /oai-ran/cmake_targets/ran_build/build/libldpc.so /oai-ran/cmake_targets/ran_build/build/libldpc_orig.so \
+     /usr/local/lib/
+COPY --from=build /usr/local/lib/flexric /usr/local/lib/flexric
+COPY --from=build /flexric/build/examples/ric/nearRT-RIC /usr/local/bin/nearRT-RIC
+COPY --from=build /usr/local/bin/xapp_slice_quota /usr/local/bin/xapp_kpm_slice /usr/local/bin/
+COPY --from=build /flexric/build/src/xApp/libe42_xapp_shared.so /usr/local/lib/
+RUN ldconfig && mkdir -p /opt/oai-gnb/etc && \
+    echo "--- ldd check ---" && ! ldd /opt/oai-gnb/bin/nr-softmodem /usr/local/lib/*.so /usr/local/lib/flexric/*.so \
+       /usr/local/bin/nearRT-RIC /usr/local/bin/xapp_slice_quota | grep "not found"
+WORKDIR /opt/oai-gnb
+ENTRYPOINT ["/tini", "-v", "--", "/opt/oai-gnb/bin/entrypoint.sh"]
+CMD ["/opt/oai-gnb/bin/nr-softmodem"]

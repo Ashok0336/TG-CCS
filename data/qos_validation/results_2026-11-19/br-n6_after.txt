@@ -1,0 +1,69 @@
+59167887-7304-4c5c-8902-98439ea0ec5e
+    Bridge br-n6
+        Controller "tcp:192.168.71.160:6653"
+            is_connected: true
+        fail_mode: secure
+        datapath_type: netdev
+        Port v-upf-host
+            Interface v-upf-host
+        Port br-n6
+            Interface br-n6
+                type: internal
+        Port v-edn-host
+            Interface v-edn-host
+_uuid               : a66a9648-2fd8-4d5c-a33c-fff79e9b1be7
+external_ids        : {}
+other_config        : {max-rate="120000000"}
+queues              : {1=1d6fff58-19be-425b-a466-4627bf489af1, 2=319ba30a-c583-48f7-82dc-893b91bfc1aa, 3=945dc00c-edee-4c18-a2d8-d050d6ad2181}
+type                : linux-htb
+
+_uuid               : fe35226a-abfd-4359-ace4-0d1f7b896c5a
+external_ids        : {}
+other_config        : {max-rate="120000000"}
+queues              : {1=a60b2e9d-fde9-4e63-84ce-3352349e0c2c, 2=65e0fd63-987e-4e61-bbf4-019e4e2232b1, 3=8e2d397f-05cd-4288-bd68-426f9799838b}
+type                : linux-htb
+_uuid               : 945dc00c-edee-4c18-a2d8-d050d6ad2181
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="5000000", min-rate="1000000"}
+
+_uuid               : 1d6fff58-19be-425b-a466-4627bf489af1
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="100000000", min-rate="50000000"}
+
+_uuid               : a60b2e9d-fde9-4e63-84ce-3352349e0c2c
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="110000000", min-rate="70000000", priority="1"}
+
+_uuid               : 319ba30a-c583-48f7-82dc-893b91bfc1aa
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="20000000", min-rate="10000000"}
+
+_uuid               : 8e2d397f-05cd-4288-bd68-426f9799838b
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="10000000", min-rate="5000000", priority="1"}
+
+_uuid               : 65e0fd63-987e-4e61-bbf4-019e4e2232b1
+dscp                : []
+external_ids        : {}
+other_config        : {max-rate="20000000", min-rate="10000000", priority="0"}
+ cookie=0x1000042db5b8a, send_flow_rem priority=40000,dl_type=0x8942 actions=CONTROLLER:65535,clear_actions
+ cookie=0x100007ed172df, send_flow_rem priority=40000,dl_type=0x88cc actions=CONTROLLER:65535,clear_actions
+ cookie=0x10000d2a63ff3, send_flow_rem priority=40000,arp actions=CONTROLLER:65535,clear_actions
+ cookie=0xb400007457b36c, send_flow_rem priority=5000,ip,in_port=2 actions=output:4
+ cookie=0xb500000d8e1104, send_flow_rem priority=45000,arp,in_port=2 actions=output:4
+ cookie=0xb500001c2d52b7, send_flow_rem priority=45000,udp,in_port=2,tp_dst=5203 actions=set_queue:3,output:4
+ cookie=0xb5000020c3c4da, send_flow_rem priority=49000,udp,in_port=4,tp_dst=5202 actions=output:2
+ cookie=0xb500003460e966, send_flow_rem priority=39000,udp,in_port=4,tp_dst=5201 actions=output:2
+ cookie=0xb50000369be006, send_flow_rem priority=40000,udp,in_port=2,tp_dst=5201 actions=set_queue:1,output:4
+ cookie=0xb500003a13346f, send_flow_rem priority=5000,ip,in_port=4 actions=output:2
+ cookie=0xb500006e72240c, send_flow_rem priority=45000,arp,in_port=4 actions=output:2
+ cookie=0xb5000083a234a4, send_flow_rem priority=50000,udp,in_port=2,tp_dst=5202 actions=set_queue:2,output:4
+ cookie=0xb50000ce0d5992, send_flow_rem priority=50000,udp,in_port=4,tp_src=5202 actions=output:2
+ cookie=0xb50000d646f2c0, send_flow_rem priority=45000,udp,in_port=4,tp_src=5203 actions=output:2
+ cookie=0xb50000e62e4e13, send_flow_rem priority=44000,udp,in_port=4,tp_dst=5203 actions=output:2
+ cookie=0xb50000f8637df9, send_flow_rem priority=40000,udp,in_port=4,tp_src=5201 actions=output:2

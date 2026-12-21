@@ -1,0 +1,29 @@
+--- mini_nonrf_config.yaml (live)
++++ gen/cn_config.ran.yaml
+@@ -183,7 +183,7 @@
+       single_nssai: *urllc_slice
+       dnn: "urllc"
+       qos_profile:
+-        5qi: 1
++        5qi: 80
+         session_ambr_ul: "100Mbps"
+         session_ambr_dl: "100Mbps"
+ 
+@@ -191,7 +191,7 @@
+       single_nssai: *embb_slice1
+       dnn: "oai"
+       qos_profile:
+-        5qi: 9
++        5qi: 7
+         session_ambr_ul: "200Mbps"
+         session_ambr_dl: "400Mbps"
+ 
+@@ -207,7 +207,7 @@
+       single_nssai: *mmtc_slice
+       dnn: "mmtc"
+       qos_profile:
+-        5qi: 6
++        5qi: 7
+         session_ambr_ul: "50Mbps"
+         session_ambr_dl: "50Mbps"
+ 

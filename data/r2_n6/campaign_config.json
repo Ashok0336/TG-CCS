@@ -1,0 +1,39 @@
+{
+  "_comment": "Application-action cells (camera rate reduction) on the same workload grid as campaign_r2.json. Run into the SAME output directory as R2 so the counterfactual set per workload includes these actions. cam_rate_factor scales the camera's sending rate (frame size) at fixed 10 fps.",
+  "duration_s": 15,
+  "window_s": [
+    4,
+    13
+  ],
+  "repetitions": 5,
+  "seed": 20261130,
+  "health_every": 10,
+  "workloads": {
+    "camera_mbps": [
+      10,
+      18
+    ],
+    "n_sensors": [
+      25,
+      50,
+      75
+    ],
+    "parent_mbps": [
+      18,
+      22,
+      26
+    ]
+  },
+  "actions": {
+    "cam_rate_60": {
+      "cam_rate_factor": 0.6
+    },
+    "cam_rate_60_headdrop_20": {
+      "cam_rate_factor": 0.6,
+      "q3_leaf": 20
+    }
+  },
+  "telemetry_reps": [
+    1
+  ]
+}

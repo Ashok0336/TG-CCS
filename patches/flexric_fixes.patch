@@ -1,0 +1,34 @@
+diff --git a/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/agent/asio_agent.c b/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/agent/asio_agent.c
+index 61158e79..09ca3dd6 100644
+--- a/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/agent/asio_agent.c
++++ b/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/agent/asio_agent.c
+@@ -147,6 +147,10 @@ int event_asio_agent(asio_agent_t const* io)
+ 
+   const int events_ready = epoll_wait(io->efd, events, maxevents, timeout_ms);
+   if (events_ready < 0) {
++    // A signal interrupting epoll_wait is not an error: handle it like the timeout (seen in the OAI gNB:
++    // "errno 4, Interrupted system call" -> assert(0) aborted nr-softmodem)
++    if (errno == EINTR)
++      return -1;
+     fprintf(stderr, "epoll_wait() returned -1: errno %d, %s\n", errno, strerror(errno));
+     assert(0);
+   }
+diff --git a/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/ric/iApp/asio_iapp.c b/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/ric/iApp/asio_iapp.c
+index 56da17b9..8f9da3d3 100644
+--- a/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/ric/iApp/asio_iapp.c
++++ b/ci-scripts/yaml_files/5g_rfsimulator/flexric/src/ric/iApp/asio_iapp.c
+@@ -137,8 +137,12 @@ int event_asio_iapp(asio_iapp_t const* io)
+ 
+   const int events_ready = epoll_wait(io->efd, events, maxevents, timeout_ms);
+   if (events_ready < 0) {
+-    fprintf(stderr, "epoll_wait() returned -1: errno %d, %s\n", errno, strerror(errno));
+-    assert(0);
++    // EINTR is not an error: handle like the timeout. Any other error must not fall through: with NDEBUG
++    // (Release build) assert(0) is a no-op and events[0] would be read uninitialized
++    if (errno != EINTR)
++      fprintf(stderr, "epoll_wait() returned -1: errno %d, %s\n", errno, strerror(errno));
++    assert(errno == EINTR);
++    return -1;
+   }
+   assert(events_ready == 0 || events_ready == 1);
+   if(events_ready == 0) 

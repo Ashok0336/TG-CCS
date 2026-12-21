@@ -1,0 +1,11 @@
+{
+  "_comment": "Segment-telemetry validation on the 5G path: taps at UE, N3 (GTP-U), N6 and edge on every run. Uncongested (parent 60 Mbit/s) vs N6-congested (parent 18 Mbit/s) at the heaviest load; action 'none' and head-drop to show the N6 share moving.",
+  "duration_s": 15,
+  "window_s": [4, 13],
+  "repetitions": 2,
+  "telemetry_reps": [1, 2],
+  "seed": 20261204,
+  "health_every": 10,
+  "workloads": {"camera_mbps": [18], "n_sensors": [75], "parent_mbps": [60, 18]},
+  "actions": {"none": {}, "headdrop_20": {"q3_leaf": 20}}
+}
