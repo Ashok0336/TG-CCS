@@ -1,0 +1,219 @@
+\section{Results}
+\label{sec:results}
+
+This section answers the research questions of Table~\ref{tab:rq} on three data sets (Section~\ref{sec:tb-campaigns}): the counterfactual campaign R4 (24 workloads $\times$ 12 actions $\times$ 5 repetitions = 1440 runs, every service healthy before the disturbance), the confirmatory campaign R5 (12 new workloads, 432 runs, pre-registered before any of its data existed), and the live closed-loop campaign. All analysis settings were fixed before R4 started: $\epsilon_i = 0.3$, $\alpha = 0.1$, the cost weights of Equation~\eqref{eq:cost}, the breach term as a ratio of control cycles, 6-fold cross-validation (CV) over workloads with one third of the non-test workloads used for calibration, and TG-CCS with top-1 certification and without regime pruning. Every result reported as post hoc is labelled as such.
+
+\textbf{Statistics.} The five repetitions of an R4 workload share its no-action state and receive the same decision from every method, so the unit of analysis is the workload: 24 in R4 and 12 in R5. Regret and collateral harm are evaluated against the mean outcome of the chosen action. Safety violations are evaluated in the same run, which is the event Theorem~\ref{thm:safety} bounds. Confidence intervals (CIs) of mean regret are 95\,\% bootstrap intervals with workloads resampled (10{,}000 resamples); rates carry Clopper--Pearson intervals. Methods are compared with the Wilcoxon signed-rank test on per-workload mean regret; in R5, the four primary comparisons are Holm-corrected. With 24 or 12 workloads these tests have limited power, and differences are called significant only at this level.
+
+\begin{table}[t]
+\centering
+\caption{Research questions, data and measures.}
+\label{tab:rq}
+\small
+\begin{tabular}{@{}Y{0.07\columnwidth}Y{0.43\columnwidth}Y{0.15\columnwidth}Y{0.25\columnwidth}@{}}
+\toprule
+RQ & Question & Data & Measures \\
+\midrule
+RQ1 & Does a correction of one service harm services that were healthy? & R4 & KPI change vs.\ no action \\ \addlinespace[2pt]
+RQ2 & Where does the delay arise, and which action domain fixes it? Does the telemetry gate matter? & R4, telemetry & best outcome per domain, segment shares, decisions changed by the gate \\ \addlinespace[2pt]
+RQ3 & How accurate are the predicted changes? & R4 (CV) & MAE, under-predicted harm, rank correlation \\ \addlinespace[2pt]
+RQ4 & Does TG-CCS select good actions without collateral harm, on seen and on new workloads? & R4 (CV), R5 & regret, harm, same-run violations, coverage \\ \addlinespace[2pt]
+RQ5 & How robust is the guarantee to the tolerance, the risk level and model error? & R4 (CV) & violations per setting \\ \addlinespace[2pt]
+RQ6 & Does it work in closed loop on the live testbed? & closed loop & KPIs over time \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{RQ1: Collateral Harm of Corrective Actions}
+\label{sec:res-harm}
+
+Without action, the robot missed no deadline in any R4 run, and in every workload the services other than the disturbed one stayed within their thresholds (Table~\ref{tab:baseline}). Collateral harm was therefore possible in all 120 decisions (24 workloads $\times$ 5 repetitions), whereas in the earlier campaign R3 it was possible in only half of them.
+
+Figure~\ref{fig:harm} shows the change of each service's violation ratio under each action. The intuitive N6 fix for a late camera, moving N6 capacity from the sensors to the camera, reduced the camera's late-frame ratio by more than 0.10 in 9 of 18 camera-threatened workloads but raised the healthy sensors' violation ratio by more than $\epsilon$ in 17 of 25 cases where the sensors were healthy (0.68, CI [0.46, 0.85]); in most of them the sensors went from 0 to 1. Moving capacity to the sensors fixed every sensor burst in which the sensors were threatened but delayed the camera by more than $\epsilon$ in 1--2 of 25 cases. Head-drop at the sensor queue raised the sensors' violation ratio by more than 0.10 in 13 of 25 cases, but never by more than $\epsilon$. Reducing the camera rate to 60\,\% fixed the camera in 16 of 18 workloads and degraded no healthy service (0/48, CI [0, 0.07]); raising the eMBB uplink minimum harmed the sensors in 7 of 48 cases. The robot was unaffected by every action (motion control has strict N6 priority and its uplink grant).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Resultsfig/fig_harm.pdf}
+\caption{Change of the camera's late-frame ratio (a) and the sensors' freshness-violation ratio (b) under each action relative to no action, per R4 workload (mean over 5 repetitions). Workloads are labelled by disturbance and camera rate / sensors / N6 capacity (+ background uplink, Mbit/s). A dot marks a service that was healthy without action and degrades by more than 0.10. The robot is not shown: it missed no deadline in any R4 run.}
+\label{fig:harm}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{RQ2: Where the Delay Arises, Which Domain Fixes It, and the Telemetry Gate}
+\label{sec:res-gate}
+
+Figure~\ref{fig:domain}b shows the share of the threatened service's one-way delay that arises in N6 without action. In sensor bursts (D2) it was 0.60--0.98, in the radio-limited camera surge (D4) 0.22--0.31; in the N6 capacity drop (D1) and the N6-limited camera surge (D3), the camera's delay was split between the radio and N6 (0.35--0.78). The best reachable outcome follows the location (Figure~\ref{fig:domain}a): N6 actions fixed sensor bursts completely (mean violation 0.00 vs.\ 0.83 without action), whereas RAN quota actions left the camera late in every camera disturbance (0.35--0.43 vs.\ 0.42--0.49) and did not help the sensors in sensor bursts (0.84). The application action reached 0.00 for the camera in all three camera disturbances, and is the only single-domain action that did so without harming a healthy service (RQ1).
+
+The telemetry gate changed 68 of the 120 TG-CCS decisions (D1: 21/30, D2: 10/30, D3: 13/30, D4: 24/30). Without the gate, TG-CCS certified no action at all: its candidate set then contains all eleven actions, including the camera reallocation whose harm to the sensors is under-predicted, and the simultaneous score over this set is too large for any candidate to pass the conformal test (calibrated quantile $\approx 1$). TG-CCS without the gate therefore had the regret of no action (0.81 vs.\ 0.29 with the gate; lower in 14 workloads, equal in 9, higher in 1; $p = 0.001$). The gate is thus what makes the simultaneous certificate usable. A per-action certificate does not need it (RQ4).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Resultsfig/fig_domain.pdf}
+\caption{(a) Threatened service's violation ratio without action and with the best action of each domain (camera in D1, D3, D4; sensors in D2; mean over the 6 workloads of a disturbance). (b) Share of the threatened service's one-way delay that arises in N6 without action (per-packet telemetry, one dot per workload); dashed: gate threshold $\gamma = 0.5$.}
+\label{fig:domain}
+\end{figure}
+
+\textbf{Action regimes.}\label{sec:res-regimes} Proposition~\ref{prop:regimes} (Appendix~\ref{app:regimes}) predicts the best class of sensor action from the N6 load. Tested on the R2 campaign, where its assumptions hold, it matched the measured best class in 9 of 18 workloads (CI [0.26, 0.74]): in all 9 workloads with ample N6 capacity and in none of the 9 contested ones, which were exactly the workloads in which the camera was already failing before any action. We therefore do not use the proposition to prune actions.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{RQ3: Prediction Accuracy on Unseen Workloads}
+\label{sec:res-accuracy}
+
+On held-out workloads (6-fold CV), the predicted change of a service's violation ratio had a mean absolute error of 0.105 for the camera and 0.304 for the sensors under N6 actions, and 0.058 and 0.076 under RAN actions (Table~\ref{tab:accuracy}). The sensor model is the weak part: it under-predicted harm to the sensors by more than 0.1 in 31\,\% of N6 predictions, mostly for the camera reallocation: it lowers the sensors' guaranteed N6 rate to 1\,Mbit/s, below their 2\,Mbit/s load, and their freshness-violation ratio then jumps from 0 to 1, a step the model under-predicts. The predicted cost ranking agreed moderately with the measured one (Kendall $\tau$ = 0.54, median 0.57); the predicted best action was the measured best in 20 of 120 runs.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy of the predicted change of the violation ratio on held-out workloads (R4, 6-fold CV; robot: error 0 in every case).}
+\label{tab:accuracy}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Domain & Service & $n$ & MAE & Bias & Under-predicted harm $>0.1$ \\
+\midrule
+N6 & camera & 600 & 0.105 & $-$0.045 & 0.24 \\
+N6 & sensors & 600 & 0.304 & $-$0.061 & 0.31 \\
+application & camera & 120 & 0.098 & $-$0.000 & 0.21 \\
+application & sensors & 120 & 0.127 & $+$0.127 & 0.00 \\
+RAN & camera & 240 & 0.058 & $+$0.013 & 0.07 \\
+RAN & sensors & 240 & 0.076 & $-$0.005 & 0.10 \\
+cross-domain & camera & 240 & 0.084 & $+$0.011 & 0.15 \\
+cross-domain & sensors & 240 & 0.139 & $+$0.111 & 0.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{RQ4: Decision Quality and Collateral Safety}
+\label{sec:res-decision}
+
+Table~\ref{tab:decision} compares TG-CCS with no action, the intuitive rule (give the threatened service more N6 capacity), the model without gate and conformal test, a $k$-nearest-neighbour policy learned from the counterfactual training data, and a per-action conformal check without the gate, as in OpenTwin~\cite{zhang2026opentwin}, where each action is certified with its own calibrated margin.
+
+\begin{table}[t]
+\centering
+\caption{Decision quality in R4 (6-fold CV over the 24 workloads, 120 test runs). Regret: 95\,\% workload-bootstrap CI. Harm: mean degradation of a healthy service beyond $\epsilon$. Violations: same run, bounded by $\alpha = 0.1$ for TG-CCS (Theorem~\ref{thm:safety}).}
+\label{tab:decision}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Acted & Regret [CI] & Harm & Safety violations \\
+\midrule
+No action & 0.00 & 0.81 [0.57, 1.07] & 0.000 & 0/120 \\
+Intuitive rule & 0.85 & 0.81 [0.49, 1.18] & 0.446 & 77/120 = 0.64 \\
+Model only & 0.69 & 0.43 [0.26, 0.60] & 0.255 & 44/120 = 0.37 \\
+$k$-NN policy & 1.00 & 0.23 [0.05, 0.47] & 0.000 & 0/120 \\
+Per-action conformal (no gate) & 0.69 & 0.19 [0.06, 0.33] & 0.000 & 0/120 \\
+\textbf{TG-CCS} & 0.57 & 0.29 [0.13, 0.47] & 0.029 & 5/120 = 0.04 \\
+TG-CCS without gate & 0.00 & 0.81 [0.56, 1.07] & 0.000 & 0/120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Resultsfig/fig_decision.pdf}
+\caption{Mean regret (95\,\% workload-bootstrap CI) against the share of test runs with a same-run safety violation (Clopper--Pearson CI), (a) in R4 cross-validation and (b) on the 12 new R5 workloads with models fitted and calibrated on R4 only. Dashed: $\alpha = 0.1$.}
+\label{fig:decision}
+\end{figure}
+
+The intuitive rule and the model without safety test violated a healthy service's tolerance in 64\,\% and 37\,\% of the decisions. Figure~\ref{fig:decision} places every method by regret and safety. TG-CCS did so in 5 of 120 runs (0.04, CI [0.01, 0.09]), within $\alpha = 0.1$; all five are the repetitions of one workload (camera 10\,Mbit/s, N6 capacity 14\,Mbit/s), in which N6 carried 54\,\% of the camera's delay, the gate admitted the N6 actions, and the camera reallocation passed the test because its harm to the sensors was under-predicted (RQ3). Per workload, this is 1 of 24. The empirical coverage of the conformal quantile was 0.93 (112/120, CI [0.87, 0.97]).
+
+TG-CCS had lower regret than no action (lower in 14 workloads, equal in 9, higher in 1; $p = 0.001$) but was not significantly better than the intuitive rule ($p = 0.08$) or the model without safety test ($p = 0.33$). Two baselines did better on R4: the per-action conformal check had lower regret (0.19 vs.\ 0.29; never higher than TG-CCS, lower in 4 workloads; $p = 0.17$) and no safety violation, and the $k$-NN policy had regret 0.23 (lower than TG-CCS in 16 workloads, higher in 5; $p = 0.10$) and no safety violation. Neither has a guarantee for the action it selects: the per-action margins are calibrated for each action alone, not for the minimum-cost choice among them, and the $k$-NN policy has no calibrated test at all. TG-CCS is more conservative because its simultaneous certificate covers the selection; it acted in 57\,\% of the runs, the per-action check in 69\,\%. In three camera workloads, TG-CCS kept the base configuration where the per-action check applied a harmless action (the camera-rate reduction in two, the mMTC uplink cap in one).
+
+With the pre-specified split, each fold had 7 calibration workloads, fewer than the $\lceil 1/\alpha \rceil - 1 = 9$ needed for a finite workload-level quantile, so R4 supports the guarantee per run but not per workload. The confirmatory campaign R5 was designed to test both on new workloads.
+
+\subsection{RQ4 (Confirmatory): New Workloads}
+\label{sec:res-confirm}
+
+R5 was specified before any of its data existed (Section~\ref{sec:tb-campaigns}): 12 workloads whose camera rates, sensor counts and N6 capacities do not occur in R4, three repetitions each, every model fitted and calibrated on R4 only (12 training and 12 calibration workloads, enough for a finite workload-level quantile), and four endpoints with their tests fixed in advance. Table~\ref{tab:confirm} gives the results.
+
+\begin{table}[t]
+\centering
+\caption{Confirmatory test on the 12 new R5 workloads (36 runs), models fitted and calibrated on R4 only. Regret: 95\,\% workload-bootstrap CI. Violations: same run, per run and per workload (a workload counts if any repetition is violated). $p$: Wilcoxon test of TG-CCS against the baseline on per-workload regret, Holm-corrected over the four primary baselines.}
+\label{tab:confirm}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Regret [CI] & Harm & Violations (runs) & (workloads) & $p$ (Holm) \\
+\midrule
+No action & 0.92 [0.56, 1.30] & 0.000 & 0/36 & 0/12 & -- \\
+Intuitive rule & 1.19 [0.72, 1.68] & 0.532 & 27/36 & 10/12 & 0.12 \\
+Model only & 0.48 [0.21, 0.79] & 0.187 & 10/36 & 4/12 & 0.52 \\
+$k$-NN policy & 0.37 [0.13, 0.65] & 0.067 & 2/36 & 1/12 & 1.00 \\
+Per-action conformal & 0.37 [0.17, 0.59] & 0.000 & 0/36 & 0/12 & 1.00 \\
+\textbf{TG-CCS} & 0.39 [0.19, 0.60] & 0.019 & 1/36 & 1/12 & -- \\
+TG-CCS without gate & 0.92 [0.56, 1.29] & 0.000 & 0/36 & 0/12 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Safety.} TG-CCS violated a healthy service's tolerance in 1 of 36 runs (0.03, CI [0.00, 0.15]) and in 1 of 12 workloads, within $\alpha = 0.1$; the version with the workload-level quantile took the same decisions. The violation repeats the R4 failure: in an N6 capacity drop (camera 8\,Mbit/s, N6 13\,Mbit/s) the gate admitted the N6 actions and the camera reallocation passed the test. The intuitive rule violated the tolerance in 27 of 36 runs, the model without safety test in 10, the $k$-NN policy in 2, the per-action check in none.
+
+\textbf{Coverage.} Per run, the calibrated quantile covered the test score in 32 of 36 runs (0.89, CI [0.74, 0.97]). Per workload, it covered 8 of 12 (0.67, CI [0.35, 0.90]), below the target of 0.90. The calibrated quantiles were close to zero ($q = 0.000$, $q_w = 0.002$): on the calibration workloads, the gated candidates' harm was almost never under-predicted, so the test removed no candidate and TG-CCS took the same decisions as without it. The new workloads were chosen to differ from the calibration workloads, so the exchangeability that the guarantee assumes does not hold for them; the result shows that the guarantee does not carry over to workloads outside the calibrated range.
+
+\textbf{Regret.} After Holm correction, TG-CCS was not significantly better or worse than any of the four primary baselines (intuitive rule: lower in 9 workloads, higher in 2, $p = 0.031$ uncorrected; model only: lower in 3, equal in 9; $k$-NN: lower in 4, higher in 7; per-action check: equal in 11, higher in 1). The per-action check matched TG-CCS in every workload except the violated one, in which it chose the mMTC uplink cap. In the two threatened sensor bursts, all model-based methods (including the model without safety test) kept the base configuration; only the $k$-NN policy acted there, with regret 0.10 and 1.44. The telemetry gate changed 25 of the 36 decisions; without it, TG-CCS again certified no action.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{RQ5: Robustness to Tolerance, Risk Level and Model Error}
+\label{sec:res-robust}
+
+Over the twelve combinations of $\epsilon \in \{0.1, 0.2, 0.3, 0.4\}$ and $\alpha \in \{0.05, 0.1, 0.2\}$, the same-run violation rate of TG-CCS was 0.042 and within $\alpha$ in all twelve; that of the model without safety test was 0.37 and above $\alpha$ in all twelve. The per-action check and the $k$-NN policy had no violation in any setting. With deliberately degraded predictors (Table~\ref{tab:stress}), TG-CCS stayed within $\alpha$ when the N6 capacity or the camera's non-N6 delay was mis-estimated, mostly by acting less, but not when the RAN effects were 50\,\% too optimistic (0.12); the per-action check had 0.04 there. The calibration absorbs model error only to the extent that the calibration workloads exhibit it.
+
+\begin{table}[t]
+\centering
+\caption{TG-CCS with degraded predictors (R4, 6-fold CV, $\epsilon = 0.3$, $\alpha = 0.1$): regret, acted share and same-run violation rate; in brackets the per-action conformal check.}
+\label{tab:stress}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Predictor & Regret & Acted & Violations \\
+\midrule
+fitted (reference) & 0.29 (0.19) & 0.57 (0.69) & 0.04 (0.00) \\
+N6 capacity over-estimated 30\,\% & 0.83 (0.79) & 0.17 (0.17) & 0.04 (0.00) \\
+N6 capacity under-estimated 30\,\% & 0.24 (0.24) & 0.85 (0.85) & 0.00 (0.00) \\
+camera non-N6 delay ignored & 0.75 (0.73) & 0.12 (0.25) & 0.00 (0.00) \\
+camera non-N6 delay doubled & 0.84 (0.88) & 0.85 (0.85) & 0.00 (0.00) \\
+RAN side effect on the camera ignored & 0.38 (0.29) & 0.38 (0.46) & 0.04 (0.00) \\
+RAN effects 50\,\% too optimistic & 0.41 (0.28) & 0.48 (0.69) & 0.12 (0.04) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{RQ6: Closed-Loop Operation}
+\label{sec:res-closedloop}
+
+Four 60\,s scenarios start from the healthy R4 base configuration and apply one disturbance at $t = 20$\,s: an N6 capacity drop (24 to 14\,Mbit/s), a sensor burst (25 to 75 sensors for 35\,s), a camera surge that N6 limits (10 to 19\,Mbit/s) and a camera surge that the radio limits (20 to 32\,Mbit/s, N6 at 40\,Mbit/s). The live controller decides every second from the windowed KPIs and the per-segment telemetry, using the models frozen on R4 (Section~\ref{sec:tb-campaigns}); each policy ran three times per scenario. Table~\ref{tab:closedloop} gives the violation ratios over the run (3--59\,s, including the 17\,s before the disturbance) and Figure~\ref{fig:closed_loop} their course over time. The robot missed no deadline in any run.
+
+\begin{table}[t]
+\centering
+\caption{Closed-loop runs on the live testbed: camera late-frame ratio / sensor freshness-violation ratio over 3--59\,s (mean of 3 runs). Bold: a service that was healthy before the disturbance ends above its tolerance. TG-CCS with $\epsilon = 0.4$, $\alpha = 0.2$ took the same actions as with $\epsilon = 0.3$, $\alpha = 0.1$.}
+\label{tab:closedloop}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Policy & N6 capacity drop & Sensor burst & Camera surge (N6) & Camera surge (radio) \\
+\midrule
+No action & 0.65 / 0.00 & 0.00 / 0.88 & 0.46 / 0.00 & 0.67 / 0.00 \\
+Intuitive rule & 0.52 / \textbf{0.35} & 0.00 / 0.55 & 0.41 / \textbf{0.61} & 0.67 / \textbf{0.63} \\
+Model only & 0.15 / \textbf{0.62} & 0.00 / 0.35 & 0.02 / 0.00 & 0.03 / 0.00 \\
+Per-action conformal & 0.01 / 0.01 & 0.00 / 0.40 & 0.02 / 0.01 & 0.03 / 0.02 \\
+TG-CCS & 0.15 / \textbf{0.62} & 0.00 / 0.35 & 0.02 / 0.00 & 0.03 / 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Resultsfig/fig_closed_loop.pdf}
+\caption{Closed-loop runs on the live testbed: camera late-frame ratio and sensor freshness-violation ratio per second (mean of 3 runs, band: minimum--maximum); dotted: disturbance at $t = 20$\,s. The robot missed no deadline in any run and is not shown.}
+\label{fig:closed_loop}
+\end{figure}
+
+The intuitive rule alternated between moving capacity to the camera and to the sensors and harmed a healthy service in three of the four scenarios. In both camera surges, TG-CCS, the per-action check and the model without safety test all reduced the camera rate within 1\,s of the disturbance and kept the camera below 0.03 without harming the sensors. In the sensor burst, all three applied head-drop at the sensor queue 1\,s after the burst (and the mMTC uplink cap as the burst ended), which reduced the sensors' violations from 0.88 to 0.35--0.40. In the N6 capacity drop, TG-CCS and the model without safety test moved N6 capacity to the camera, which left the camera at 0.15 and drove the healthy sensors to 0.62; the per-action check reduced the camera rate instead and kept both services at 0.01. This is the failure observed offline in R4 and R5: the frozen calibrated quantile of TG-CCS was 0.0006, so its conformal test did not reject the camera reallocation, whose per-action margin was 1.0. Live, TG-CCS took the same actions as the model without safety test in every scenario. The median actuation latency was 0.31\,s (95th percentile 0.83\,s; 157 actuations).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Computational Cost and Measurement Overhead}
+\label{sec:res-cost}
+A TG-CCS decision over the 12 R4 actions took 0.24\,ms (median; 95th percentile 0.43\,ms; 120 decisions) on the testbed host, negligible against the 1\,s observation window and the actuation latencies. Per-packet telemetry capture was enabled in repetitions 1--2 of the no-action cells; compared with repetitions 3--5 of the same workload, the median paired difference was 0.000 for the robot's miss ratio, the camera's late-frame ratio and the sensors' freshness violations, and 0.10\,ms for the robot's median delay. We did not measure the CPU cost of the capture.

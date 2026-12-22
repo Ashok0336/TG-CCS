@@ -1,96 +1,73 @@
 #!/usr/bin/env python3
-"""Fig.: does the domain of the action matter? (R3-RAN, measured)
-(a) robot (motion-control) deadline-miss ratio under each of the 19 actions: one dot per workload (mean over
-    5 repetitions), bar = mean over the 18 workloads; colour = action domain.
-(b) share of each service's one-way delay per path segment without action (per-packet telemetry, mean over
-    workloads; ranges are given in the caption / results_r3_ran_rq.md).
-Data: industrial_traffic/results_r3_ran_2026-12-13/{results.csv,telemetry}. Outputs ../fig_domain.pdf/.png"""
-import sys, statistics as st
+"""Fig. (RQ2): where the threatened service's delay arises and which action domain fixes it (R4, measured).
+(a) threatened service's violation ratio without action and with the best action of each domain, per disturbance
+    (mean over the 6 workloads of the disturbance; per workload the best action of the domain, mean over 5
+    repetitions). Camera for D1, D3, D4; sensors for D2.
+(b) share of the threatened service's one-way delay that arises in N6 (per-packet telemetry of the no-action runs,
+    one dot per workload); dashed line = gate threshold gamma = 0.5.
+Data: industrial_traffic/results_r4_2026-12-22/{results.csv, w/*/telemetry}. Outputs ../fig_domain.pdf/.png"""
+import csv, sys, statistics as st
 from collections import defaultdict
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams.update({"axes.edgecolor": "#8a8a8a", "xtick.color": "#4a4a4a", "ytick.color": "#4a4a4a", "axes.labelcolor": "#2f2f2f", "text.color": "#2f2f2f"})   # soft greys for axes, ticks and text
-from matplotlib.patches import Patch
+plt.rcParams.update({"axes.edgecolor": "#8a8a8a", "xtick.color": "#4a4a4a", "ytick.color": "#4a4a4a",
+                     "axes.labelcolor": "#2f2f2f", "text.color": "#2f2f2f", "font.family": "DejaVu Sans",
+                     "font.size": 7.0, "axes.titlesize": 8.0, "axes.titleweight": "bold", "axes.titlelocation": "left",
+                     "pdf.fonttype": 42})
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+RUN = REPO / "ci-scripts/yaml_files/5g_rfsimulator/industrial_traffic/results_r4_2026-12-22"
 sys.path.insert(0, str(REPO / "tgccs"))
-from tgccs.data import load_rows, build_units, load_segment_shares
-from tgccs.actions import CATALOGUE, enable_ran_actions
+from tgccs.data import load_rows, workload_of, load_segment_shares_r4   # noqa: E402
 
-D = REPO / "ci-scripts/yaml_files/5g_rfsimulator/industrial_traffic/results_r3_ran_2026-12-13"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.2, "axes.titlesize": 8.2, "axes.titleweight": "bold",
-                     "axes.titlelocation": "left", "axes.labelsize": 7.6, "xtick.labelsize": 7.0, "ytick.labelsize": 6.8,
-                     "pdf.fonttype": 42})
-INK, GRID, NEUTRAL = "#3a3a3a", "#d9d9d9", "#a6a6a6"
-C_N6, C_RAN, C_APP, C_X, C_UPF = "#5b9bd5", "#ee9a5f", "#5fb98e", "#e8b84d", "#e6a0bd"
-DOM = [("none", NEUTRAL), ("N6 only", C_N6), ("application (+N6)", C_APP), ("RAN only", C_RAN), ("RAN + N6/app", C_X)]
-NAMES = {"none": "no action", "realloc_s_small": "sensor realloc. small", "realloc_s_large": "sensor realloc. large",
-         "headdrop_5": "head-drop L=5", "headdrop_20": "head-drop L=20", "headdrop_100": "head-drop L=100",
-         "realloc_s_small_headdrop_20": "realloc. + head-drop", "tighten_camera": "camera queue tighter",
-         "tighten_camera_realloc_s_large": "camera tighter + realloc.", "cam_rate_60": "camera rate 60 %",
-         "cam_rate_60_headdrop_20": "camera rate + head-drop", "ran_ctrl_grant": "robot UL grant",
-         "ran_cam_ul40": "camera UL cap 40 %", "ran_ctrl_grant_cam_ul40": "robot grant + camera cap",
-         "ran_sens_ul_min20": "sensor UL min 20 %", "cam_rate_60_ran_ctrl_grant": "robot grant + camera rate",
-         "ran_ctrl_grant_realloc_s_small": "robot grant + realloc.", "ran_ctrl_grant_headdrop_20": "robot grant + head-drop",
-         "ran_ctrl_grant_realloc_s_small_headdrop_20": "robot grant + realloc. + head-drop"}
+DOMAIN = {"realloc_cam": "N6", "realloc_s_small": "N6", "realloc_s_large": "N6", "headdrop_20": "N6",
+          "realloc_s_small_headdrop_20": "N6", "cam_rate_60": "application", "realloc_cam_cam_rate_60": "application",
+          "ran_mmtc_ul40": "RAN", "ran_embb_ul60": "RAN", "ran_mmtc_ul40_cam_rate_60": "cross-domain",
+          "ran_mmtc_ul40_headdrop_20": "cross-domain"}
+DOMS = [("none", "no action", "#bdbdbd"), ("N6", "best N6 action", "#4f86c6"), ("application", "best application action", "#e5a54b"),
+        ("RAN", "best RAN action", "#8c6bb1"), ("cross-domain", "best cross-domain action", "#5aa469")]
+DIST = [("D1_n6_capacity_drop", "D1 N6 drop\n(camera)", "cam_late"), ("D2_sensor_burst", "D2 sensor\nburst (sensors)", "fresh_viol"),
+        ("D3_camera_surge_n6", "D3 camera surge\n(N6-limited)", "cam_late"), ("D4_camera_surge_radio", "D4 camera surge\n(radio-limited)", "cam_late")]
+SVC = {"cam_late": "camera", "fresh_viol": "sensors"}
 
+raw = [r for r in csv.DictReader(open(RUN / "results.csv")) if r["status"] == "ok"]
+acc, dist = defaultdict(list), {}
+for r in raw:
+    w = (r["workload_id"])
+    acc[(w, r["action"])].append(r); dist[w] = r["disturbance"]
+mean = lambda w, a, k: st.mean(float(r[k]) for r in acc[(w, a)])
+shares = load_segment_shares_r4(RUN, load_rows([str(RUN / "results.csv")]))
+wobj = {r["workload_id"]: workload_of(r) for r in load_rows([str(RUN / "results.csv")])}
 
-def domain(a):
-    c = CATALOGUE[a]
-    if a == "none":
-        return "none"
-    if c.ran:
-        return "RAN + N6/app" if (c.uses_realloc or c.uses_discard or c.uses_app) else "RAN only"
-    return "application (+N6)" if c.uses_app else "N6 only"
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.5), gridspec_kw={"width_ratios": [1.7, 1], "wspace": 0.28})
+bw = 0.16
+for j, (d, dl, k) in enumerate(DIST):
+    ws = sorted(w for w in dist if dist[w] == d)
+    for i, (dom, _, col) in enumerate(DOMS):
+        acts = ["none"] if dom == "none" else [a for a, x in DOMAIN.items() if x == dom]
+        v = st.mean(min(mean(w, a, k) for a in acts) for w in ws)
+        ax1.bar(j + (i - 2) * bw, max(v, 0.008), bw * 0.92, color=col)
+        ax1.text(j + (i - 2) * bw, v + 0.015, f"{v:.2f}", ha="center", va="bottom", fontsize=4.9, rotation=90)
+ax1.set_xticks(range(len(DIST))); ax1.set_xticklabels([dl for _, dl, _ in DIST], fontsize=6)
+ax1.set_ylabel("threatened service's violation ratio"); ax1.set_ylim(0, 1.25); ax1.set_yticks([0, .2, .4, .6, .8, 1])
+ax1.set_title("(a) Best reachable outcome per action domain")
+ax1.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in DOMS], labels=[n for _, n, _ in DOMS],
+           fontsize=5.8, frameon=False, loc="upper center", ncol=3, handlelength=1.0, columnspacing=0.8, bbox_to_anchor=(0.5, 1.0))
+for sp in ("top", "right"):
+    ax1.spines[sp].set_visible(False); ax2.spines[sp].set_visible(False)
 
-
-enable_ran_actions()
-units = build_units(load_rows([D / "results.csv"]))
-acc = defaultdict(list)
-for (w, _), u in units.items():
-    for a, o in u.items():
-        acc[(w, a)].append(o.y["control"])
-W = sorted({w for (w, _) in units}, key=lambda w: w.label())
-order = [n for d, _ in DOM for n in CATALOGUE if domain(n) == d]
-
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.16, 3.75), gridspec_kw={"width_ratios": [1.55, 1.0], "wspace": 0.62})
-col = dict(DOM)
-for k, a in enumerate(order):
-    vals = [st.mean(acc[(w, a)]) for w in W]
-    c = col[domain(a)]
-    ax.barh(k, st.mean(vals), height=0.62, color=c, alpha=0.35, lw=0)
-    ax.scatter(vals, [k + (j - 8.5) * 0.022 for j in range(len(vals))], s=5, color=c, lw=0, zorder=3)
-    ax.text(max(vals) + 0.03, k, f"{st.mean(vals):.2f}", va="center", ha="left", fontsize=6.4, color=INK)
-ax.set_yticks(range(len(order))); ax.set_yticklabels([NAMES[a] for a in order])
-ax.invert_yaxis(); ax.set_xlim(0, 1.05)
-ax.set_xlabel("robot deadline-miss ratio (one dot per workload)")
-ax.set_title("(a) Robot misses under each action")
-ax.legend([Patch(fc=c, alpha=0.7) for _, c in DOM], [d for d, _ in DOM], loc="lower center", bbox_to_anchor=(0.32, -0.33),
-          ncol=3, frameon=False, fontsize=6.8, handlelength=1.1, columnspacing=0.9)
-
-sh = load_segment_shares(D / "telemetry")
-svcs = [("control", "robot\n(motion control)"), ("camera", "camera\n(remote video)"), ("sensors", "sensors\n(monitoring)")]
-for k, (s, lab) in enumerate(svcs):
-    left = 0.0
-    for seg, c in (("RAN", C_RAN), ("UPF", C_UPF), ("N6", C_N6)):
-        v = [sh[(w, "none")][s].get(seg, 0.0) for w in W if (w, "none") in sh and s in sh[(w, "none")]]
-        m = st.mean(v)
-        bx.barh(k, m, left=left, height=0.55, color=c, lw=0)
-        if m > 0.06:
-            bx.text(left + m / 2, k, f"{m:.2f}", ha="center", va="center", fontsize=6.8, color="white", fontweight="bold")
-        left += m
-bx.set_yticks(range(3)); bx.set_yticklabels([l for _, l in svcs]); bx.invert_yaxis()
-bx.set_xlim(0, 1.03); bx.set_xlabel("share of delay, no action")
-bx.set_title("(b) Where the delay is")
-bx.legend([Patch(fc=c) for c in (C_RAN, C_UPF, C_N6)], ["RAN", "UPF", "N6"], loc="lower center", bbox_to_anchor=(0.5, -0.33),
-          ncol=3, frameon=False, fontsize=6.8, handlelength=1.1)
-for a_ in (ax, bx):
-    a_.grid(axis="x", color=GRID, lw=0.5); a_.set_axisbelow(True)
-    for sp in ("top", "right"):
-        a_.spines[sp].set_visible(False)
+for j, (d, dl, k) in enumerate(DIST):
+    ws = sorted(w for w in dist if dist[w] == d)
+    ys = [shares[(wobj[w], "none")][SVC[k]].get("N6", 0.0) for w in ws if (wobj[w], "none") in shares]
+    xs = [j + (i - (len(ys) - 1) / 2) * 0.07 for i in range(len(ys))]
+    ax2.scatter(xs, ys, s=10, color="#4f86c6", zorder=3)
+ax2.axhline(0.5, ls="--", lw=0.8, color="#7a7a7a"); ax2.text(3.45, 0.52, "gate threshold", fontsize=5.8, ha="right", color="#5a5a5a")
+ax2.set_xticks(range(len(DIST))); ax2.set_xticklabels([d.split("_")[0] for d, _, _ in DIST])
+ax2.set_ylim(0, 1); ax2.set_ylabel("N6 share of the delay (no action)")
+ax2.set_title("(b) Where the delay arises")
 fig.savefig(HERE.parent / "fig_domain.pdf", bbox_inches="tight", pad_inches=0.02, metadata={"Creator": None, "Producer": None, "CreationDate": None})
 fig.savefig(HERE.parent / "fig_domain.png", dpi=400, bbox_inches="tight", pad_inches=0.02, metadata={"Software": None})
-print("wrote fig_domain", len(W), "workloads", len(order), "actions")
+print("wrote fig_domain")
