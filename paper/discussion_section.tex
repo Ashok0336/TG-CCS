@@ -1,0 +1,55 @@
+\subsection{Implications for Industrial Private 5G Operation}
+\label{sec:disc-implications}
+
+The results have three practical implications. First, a corrective action must be checked against every service before it is applied: the intuitive rule, which gives the threatened service more resources, violated a healthy service's tolerance in 64\,\% (R4) and 75\,\% (R5) of the decisions and in three of four live scenarios, and a model without a calibrated safety test still did so in 28--37\,\%. Second, the action must act where the delay arises, and corrections at the source are the safest: N6 actions cannot fix a radio-limited camera and RAN quota actions did not fix it either, whereas reducing the camera rate fixed the camera in every camera disturbance without harming another service. Exposing source-rate adaptation of bulk services as a control knob is therefore worth more than another network-side knob. Third, periodic motion-control traffic should be provisioned with a configured uplink grant: on the emulated radio, scheduling-request-based access alone put the robot at its 20\,ms deadline even without any congestion (Section~\ref{sec:tb-radio}), and no corrective action can compensate for that.
+
+\subsection{Joint versus Per-Action Certification}
+\label{sec:disc-price}
+
+TG-CCS certifies the selected action with one simultaneous score over the gated candidate set, so its bound holds for the action that the minimum-cost selection picks (Theorem~\ref{thm:safety}). The per-action check calibrates a separate margin for each action; because the selection then favours actions whose harm is under-predicted, the per-action bound does not transfer to the chosen action in general. In our data, however, the per-action check was as safe and less conservative: no safety violation in R4, R5 or live, with equal or lower regret. The data show why. The model's error was concentrated in one action, the camera reallocation, whose harm to the sensors it under-predicted; the per-action check gave this action a margin of 1.0 (frozen model) and did not select it, whereas TG-CCS's single quantile was calibrated over gated candidate sets that rarely contained it, came out close to zero, and let it pass whenever the gate admitted the N6 actions. The simultaneous score also depends on the gate to keep the candidate set small: without the gate it certified nothing. A single shared quantile is thus a poor fit when the model error is concentrated in a few actions. Action-specific score scales within a selection-aware bound~\cite{jin2023selection}, or risk control over the selection~\cite{angelopoulos2024crc}, combine both strengths and are the natural next step. Until then, the two variants are two operating points: TG-CCS offers a guarantee for the selection under exchangeability; the per-action check behaved better on our workloads.
+
+\subsection{Scope of the Claims}
+\label{sec:disc-scope}
+
+The safety claims are per run and marginal over workloads exchangeable with the calibration workloads. With 12 calibration workloads, the workload-level quantile is finite, but on the 12 deliberately different R5 workloads it covered only 8; the guarantee should therefore not be assumed for workloads outside the calibrated range. The regret claims are comparative and limited by power: TG-CCS was better than no action in R4 but not significantly different from the intuitive rule (after correction), the model without safety test, the $k$-NN policy or the per-action check. All results come from one prototype with an emulated radio, one cell and three services.
+
+\subsection{Threats to Validity}
+\label{sec:disc-threats}
+
+Table~\ref{tab:threats} lists the main threats and how the study addresses them.
+
+\begin{table}[t]
+\centering
+\caption{Threats to validity and how they are addressed.}
+\label{tab:threats}
+\small
+\begin{tabular}{@{}Y{0.27\columnwidth}Y{0.67\columnwidth}@{}}
+\toprule
+Threat & How it is addressed \\
+\midrule
+Settings tuned on the evaluation data & All R4 analysis settings were fixed before R4; R5 was pre-registered with its endpoints and tests; post hoc analyses are labelled. \\ \addlinespace[2pt]
+Weak baselines & A learned $k$-NN policy and a per-action conformal check (as in OpenTwin) are included; both did as well as or better than TG-CCS, and this is reported. \\ \addlinespace[2pt]
+Correlated repetitions & Workloads are the unit of analysis: workload bootstrap, Wilcoxon tests on workload means, Holm correction in R5. \\ \addlinespace[2pt]
+Emulated radio & The radio was characterized (Section~\ref{sec:tb-radio}); the robot's access delay is disclosed and removed by provisioning, not claimed as a result. \\ \addlinespace[2pt]
+Measurement overhead & Telemetry capture did not change any KPI (Section~\ref{sec:res-cost}). \\ \addlinespace[2pt]
+Hand-designed action set & Regret is relative to the 12 actions; the set was fixed before R4 and includes actions in every domain. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Changes made after the first evaluation.} An earlier version of this study evaluated two campaigns in which the robot missed its deadline in every workload, the sensors violated their freshness in every no-action run, and the camera failed before any action in half of the workloads, so collateral harm could show in only half of the decisions. We traced the robot's misses to the scheduling-request-based uplink access of the emulated radio and the sensors' violations to an N6 queue capped below their load, made the robot's grant part of the provisioning, sized the queues to the nominal load and replaced the campaign by R4. We also tested Proposition~\ref{prop:regimes} on the earlier campaign (9 of 18 workloads matched), moved it to the appendix and removed regime pruning from TG-CCS. All of this was decided before any R4 data existed. After R4, the frozen model for the live controller was corrected to calibrate on the candidate set the controller actually uses (with the telemetry gate active), and the workload-level variant and the live per-action policy were added; both were part of the R5 pre-registration.
+
+\subsection{Limitations}
+\label{sec:disc-limitations}
+
+\emph{Radio and scale.} The prototype runs on one host with an emulated radio; channel effects, real scheduling-request timing and multi-cell interference are not represented, and the access-delay characteristics we measured are specific to the emulation. The evaluation covers 24 + 12 workloads and four live scenarios with one disturbance at a time; the tests have limited power.
+
+\emph{Model.} The predictor of the sensors' freshness under N6 changes is the weakest component (mean absolute error 0.30), and its error caused every safety violation of TG-CCS. The guarantee absorbs model error only to the extent that the calibration workloads exhibit it.
+
+\emph{Control scope.} RAN actions are limited to per-slice PRB quotas applied through E2; the action set is finite and hand-designed; the controller does not coordinate with other xApps.
+
+\subsection{Future Research Directions}
+\label{sec:disc-future}
+
+Four directions follow from the results: action-specific scores within a selection-aware conformal bound, so that the guarantee for the selection keeps the per-action check's discrimination (Section~\ref{sec:disc-price}); a freshness model that captures the step behaviour of a sensor queue at its load; recalibration under workload drift, which R5 showed to be necessary; and evaluation on real radio hardware with several cells, where TG-CCS would have to coexist with conflict mitigation among xApps.
+
