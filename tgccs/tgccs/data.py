@@ -21,12 +21,23 @@ class Workload:
     camera_mbps: float
     n_sensors: int
     parent_mbps: float
+    bg_ul_mbps: float = 0.0     # R4: background uplink from the sensor UE (radio contention); 0 in R2/R3
 
     def as_dict(self):
         return {"camera_mbps": self.camera_mbps, "n_sensors": self.n_sensors, "parent_mbps": self.parent_mbps}
 
     def label(self):
-        return f"cam{self.camera_mbps:g}_s{self.n_sensors}_p{self.parent_mbps:g}"
+        s = f"cam{self.camera_mbps:g}_s{self.n_sensors}_p{self.parent_mbps:g}"
+        return s + (f"_b{self.bg_ul_mbps:g}" if self.bg_ul_mbps else "")
+
+
+def breach_term(breaches, p):
+    """Survival-breach term of the cost. 'per_minute' (R2/R3 papers): breaches per minute, which made one breach
+    worth ~7 violation-ratio units; 'ratio' (R4, supervisor comment 5): breaches as a fraction of the control
+    cycles in the window, so every cost term is a ratio in [0, 1]."""
+    if getattr(p, "cost_scale", "per_minute") == "ratio":
+        return breaches / (p.window_s * 1000.0 / p.control_cycle_ms)
+    return breaches / (p.window_s / 60)
 
 
 @dataclass
@@ -38,9 +49,8 @@ class Outcome:
     def cost(self, p, cam_rate_factor=1.0):
         """Measured production cost J (paper eq. cost)."""
         w = p.weights
-        breaches_per_min = self.breaches / (p.window_s / 60)
         q_v = 1.0 - cam_rate_factor
-        return (w["control"] * (self.y["control"] + p.kappa_c * breaches_per_min)
+        return (w["control"] * (self.y["control"] + p.kappa_c * breach_term(self.breaches, p))
                 + w["camera"] * (self.y["camera"] + p.kappa_v * q_v)
                 + w["sensors"] * self.y["sensors"])
 
@@ -54,7 +64,8 @@ def load_rows(paths):
 
 
 def workload_of(r):
-    return Workload(float(r["camera_mbps"]), int(float(r["n_sensors"])), float(r["parent_mbps"]))
+    return Workload(float(r["camera_mbps"]), int(float(r["n_sensors"])), float(r["parent_mbps"]),
+                    float(r.get("bg_ul_mbps") or 0.0))
 
 
 def outcome_of(r):
@@ -107,3 +118,17 @@ def load_segment_shares(telemetry_dir):
                         acc[(w, m["a"])][svc][seg].append(v)
     return {k: {svc: {seg: sum(v) / len(v) for seg, v in segs.items()} for svc, segs in by.items()}
             for k, by in acc.items()}
+
+
+def load_segment_shares_r4(run_dir, rows):
+    """R4 layout: <run_dir>/w/<workload_id>/telemetry/*_segments.json (file names carry the action). Same output
+    as load_segment_shares; the workload is resolved from the workload_id of the result rows."""
+    by_id = {r["workload_id"]: workload_of(r) for r in rows if r.get("workload_id")}
+    out = {}
+    for wid, w in by_id.items():
+        tdir = Path(run_dir) / "w" / wid / "telemetry"
+        if not tdir.is_dir():
+            continue
+        for (w0, a), v in load_segment_shares(tdir).items():
+            out[(w, a)] = v
+    return out

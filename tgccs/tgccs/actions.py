@@ -98,6 +98,38 @@ RAN_GRID_CATALOGUE = {a.name: a for a in [
     Action("grid_sens_ul_min30", ran=((3, "ul", 30, 100, 0),)),
 ]}
 
+# R4 campaign (healthy start, one controlled disturbance per workload; campaign_r4.json). The robot's proactive
+# uplink grant is part of the base configuration of every R4 cell (Configured-Grant-style provisioning), so it is
+# not an action. Base N6 queues: camera [P-4, P-1], robot [1, 2], sensors [3, 6] Mbit/s. SST 1 camera, 3 sensors.
+R4_BASE_Q3 = (3 * MBIT, 6 * MBIT)
+MMTC_UL40 = (3, "ul", 0, 40, 0)
+R4_CATALOGUE = {a.name: a for a in [
+    Action("none"),
+    Action("realloc_cam", q1_delta=(2 * MBIT, 1 * MBIT), q3=(1 * MBIT, 3 * MBIT)),
+    Action("realloc_s_small", q1_delta=(-2 * MBIT, -2 * MBIT), q3=(5 * MBIT, 8 * MBIT)),
+    Action("realloc_s_large", q1_delta=(-5 * MBIT, -4 * MBIT), q3=(8 * MBIT, 12 * MBIT)),
+    Action("headdrop_20", q3_leaf=20),
+    Action("realloc_s_small_headdrop_20", q1_delta=(-2 * MBIT, -2 * MBIT), q3=(5 * MBIT, 8 * MBIT), q3_leaf=20),
+    Action("cam_rate_60", cam_rate_factor=0.6),
+    Action("ran_mmtc_ul40", ran=(MMTC_UL40,)),
+    Action("ran_embb_ul60", ran=((1, "ul", 60, 100, 0),)),
+    Action("ran_mmtc_ul40_cam_rate_60", cam_rate_factor=0.6, ran=(MMTC_UL40,)),
+    Action("realloc_cam_cam_rate_60", q1_delta=(2 * MBIT, 1 * MBIT), q3=(1 * MBIT, 3 * MBIT), cam_rate_factor=0.6),
+    Action("ran_mmtc_ul40_headdrop_20", q3_leaf=20, ran=(MMTC_UL40,)),
+]}
+# intuitive rule in R4: give the threatened service more N6 capacity (the robot is provisioned with its grant)
+RULE_R4 = {"sensors": "realloc_s_large", "camera": "realloc_cam", "control": None}
+_BASE_Q3 = [1 * MBIT, 2 * MBIT]
+
+
+def enable_r4_actions():
+    """Switch the module to the R4 campaign: R4 catalogue, R4 base sensor queue, R4 rule (idempotent)."""
+    CATALOGUE.clear()
+    CATALOGUE.update(R4_CATALOGUE)
+    _BASE_Q3[:] = list(R4_BASE_Q3)
+    RULE.clear(); RULE.update(RULE_R4)
+    return list(R4_CATALOGUE)
+
 
 def enable_ran_actions():
     """Register the RAN actions in CATALOGUE (idempotent); returns their names."""
@@ -128,7 +160,7 @@ def configure(workload, action):
     """Queue configuration of `action` under `workload` (dict with camera_mbps, n_sensors, parent_mbps)."""
     parent = int(workload["parent_mbps"] * MBIT)
     q1 = [parent - 4 * MBIT, parent - 1 * MBIT]
-    q3 = [1 * MBIT, 2 * MBIT]
+    q3 = list(_BASE_Q3)
     if action.q1_delta:
         q1 = [q1[0] + action.q1_delta[0], q1[1] + action.q1_delta[1]]
     if action.q3:

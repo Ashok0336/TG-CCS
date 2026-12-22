@@ -104,6 +104,7 @@ class Predictor:
         w = p.weights
         if control0 is not None and control0 > 0:
             breaches = breaches * y["control"] / control0
-        return (w["control"] * (y["control"] + p.kappa_c * breaches / (p.window_s / 60))
+        from .data import breach_term
+        return (w["control"] * (y["control"] + p.kappa_c * breach_term(breaches, p))
                 + w["camera"] * (y["camera"] + p.kappa_v * (1 - a.cam_rate_factor))
                 + w["sensors"] * y["sensors"])

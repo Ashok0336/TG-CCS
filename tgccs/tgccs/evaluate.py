@@ -13,7 +13,7 @@ from collections import defaultdict
 from . import SERVICES
 from .actions import CATALOGUE, affects, RULE_RAN
 from .config import Params, value
-from .data import load_rows, build_units, split, load_segment_shares, Outcome
+from .data import load_rows, build_units, split, load_segment_shares, load_segment_shares_r4, Outcome
 from .predictor import Predictor
 from .conformal import fit_scales, unit_score, quantile
 from .selector import select, rule, threatened_service, candidates, Options, Decision
@@ -42,6 +42,28 @@ METHODS = {
     "TG-CCS without discard": Options(discard=False, top_k=1),
     "TG-CCS without application action": Options(app=False, top_k=1),
 }
+
+# R4 (supervisor comments 1-9): the robot grant is provisioning, not an action (no "rule with RAN grant");
+# Proposition 1 moved to an appendix, so no method prunes by regime; ablations keep the same structure.
+METHODS_R4 = {
+    "no action": None,
+    "intuitive rule": "rule",
+    "model only (no gate, no conformal)": Options(gate=False, prune=False, conformal=False),
+    "learned policy (k-NN)": "knn",
+    "per-action conformal gate (OpenTwin-style)": Options(gate=False, prune=False, per_action=True),
+    "per-action conformal + gate": Options(prune=False, per_action=True),
+    "TG-CCS": Options(top_k=1, prune=False),
+    "TG-CCS (certify top-3)": Options(top_k=3, prune=False),
+    "TG-CCS (certify all)": Options(prune=False),
+    "TG-CCS without gate": Options(gate=False, top_k=1, prune=False),
+    "TG-CCS without conformal test": Options(conformal=False, top_k=1, prune=False),
+    "TG-CCS without discard": Options(discard=False, top_k=1, prune=False),
+    "TG-CCS without application action": Options(app=False, top_k=1, prune=False),
+}
+
+
+def use_r4_methods():
+    METHODS.clear(); METHODS.update(METHODS_R4)
 
 
 def mean_outcomes(part, pool_control=True):
@@ -128,7 +150,7 @@ class KnnPolicy:
 
     @staticmethod
     def _feat(w, y0):
-        return [w.camera_mbps, w.n_sensors, w.parent_mbps, y0.y["control"], y0.y["camera"], y0.y["sensors"]]
+        return [w.camera_mbps, w.n_sensors, w.parent_mbps, w.bg_ul_mbps, y0.y["control"], y0.y["camera"], y0.y["sensors"]]
 
     def decide(self, w, y0):
         np = self.np
@@ -239,6 +261,13 @@ def run(rows, actions, p, shares=None, rule_split=None, truth_mode="mean", parts
             r["safe_regret"].append(safe_regret(truth[w] if truth else u, d.action, i0, p))
             r["acted"].append(d.action != "none")
             r["decisions"].append((w.label(), rep, i0, d.action))
+            tu = truth[w] if truth else u
+            best = min(tu, key=lambda b: tu[b].cost(p, CATALOGUE[b].cam_rate_factor))
+            for i in SERVICES:   # per-service regret: violation of the chosen action minus that of the best action
+                r["svc_regret_" + i].append(tu[d.action].y[i] - tu[best].y[i])
+                r["svc_viol_" + i].append(tu[d.action].y[i])
+            # collateral harm possible at all: some other affected service has room to degrade by more than epsilon
+            r["harm_possible"].append(any(tu["none"].y[i] <= 1 - p.epsilon[i] for i in SERVICES if i != i0))
     return {"eta": pred.eta, "cam": (pred.cam_base, pred.cam_scale), "scales": scales, "q": q, "qs": qs, "cover": cover,
             "n_cal": n_cal, "coverage_test": coverage, "cover_counts": n_cover,
             "workload_units": {"n_cal": len(cal_w), "q": q_w, "cover_counts": cover_w}, "truth": "mean over repetitions" if truth_mode == "mean" else "same-run", "invariance": invariance,
@@ -307,6 +336,14 @@ def report(out, p, actions):
         k, n = sum(r["viol"]), len(r["viol"]); lo, hi = clopper_pearson(k, n)
         a(f"| {name} | {st.mean(r['regret']):.3f} | {st.mean(r['safe_regret']):.3f} | {st.mean(r['harm']):.3f} | {k / n:.3f} [{lo:.3f}, {hi:.3f}] | "
           f"{st.mean(r['acted']):.2f} | {st.mean(r['J']):.3f} |")
+    a("\n## Per-service outcome of the chosen action (mean violation ratio; regret = chosen minus best-cost action)\n")
+    a("| method | robot miss | camera late | sensor violation | robot regret | camera regret | sensor regret | harm possible |")
+    a("|---|---|---|---|---|---|---|---|")
+    for name, r in out["results"].items():
+        if "svc_viol_control" not in r:
+            continue
+        a(f"| {name} | " + " | ".join(f"{st.mean(r['svc_viol_' + i]):.3f}" for i in SERVICES) + " | "
+          + " | ".join(f"{st.mean(r['svc_regret_' + i]):+.3f}" for i in SERVICES) + f" | {st.mean(r['harm_possible']):.2f} |")
     a("\n## TG-CCS decisions on test units\n")
     a("| workload | rep | threatened | TG-CCS | rule |")
     a("|---|---|---|---|---|")
@@ -316,21 +353,34 @@ def report(out, p, actions):
     return "\n".join(L)
 
 
+def setup_r4():
+    """R4 campaign: R4 action catalogue and base queues, R4 methods (callable from the other analysis modules)."""
+    from .actions import enable_r4_actions
+    enable_r4_actions(); use_r4_methods()
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("csv", nargs="+"); ap.add_argument("--telemetry"); ap.add_argument("--actions", default="r2", choices=["r2", "all", "ran"])
+    ap.add_argument("csv", nargs="+"); ap.add_argument("--telemetry"); ap.add_argument("--actions", default="r2", choices=["r2", "all", "ran", "r4"])
+    ap.add_argument("--run-dir", help="R4 campaign directory (telemetry under w/<workload_id>/telemetry)")
     ap.add_argument("--alpha", type=float); ap.add_argument("--out"); ap.add_argument("--json")
     ap.add_argument("--cv", type=int, default=0, help="K-fold cross-validation over workloads (0 = frozen registry split)")
     ap.add_argument("--truth", default="mean", choices=["mean", "unit"],
                     help="score decisions against the mean outcome over repetitions (default) or the same run")
     a = ap.parse_args()
-    p = Params(**({"alpha": a.alpha} if a.alpha else {}))
+    over = {"alpha": a.alpha} if a.alpha else {}
     rows = load_rows(a.csv)
     if a.actions == "ran":
         from .actions import enable_ran_actions
         enable_ran_actions()
+    if a.actions == "r4":
+        setup_r4(); over["cost_scale"] = "ratio"
+    p = Params(**over)
     actions = R2_ACTIONS if a.actions == "r2" else [n for n in CATALOGUE]
-    shares = load_segment_shares(a.telemetry) if a.telemetry else None
+    if a.run_dir:
+        shares = load_segment_shares_r4(a.run_dir, rows)
+    else:
+        shares = load_segment_shares(a.telemetry) if a.telemetry else None
     if a.cv:
         out = merge_cv([run(rows, actions, p, shares, truth_mode=a.truth, parts=pt) for pt in cv_folds(rows, actions, a.cv)])
     else:
