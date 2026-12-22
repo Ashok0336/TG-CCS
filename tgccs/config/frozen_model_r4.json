@@ -1,0 +1,111 @@
+{
+ "frozen_at": "2026-12-22T12:28:26",
+ "actions": [
+  "none",
+  "realloc_cam",
+  "realloc_s_small",
+  "realloc_s_large",
+  "headdrop_20",
+  "realloc_s_small_headdrop_20",
+  "cam_rate_60",
+  "ran_mmtc_ul40",
+  "ran_embb_ul60",
+  "ran_mmtc_ul40_cam_rate_60",
+  "realloc_cam_cam_rate_60",
+  "ran_mmtc_ul40_headdrop_20"
+ ],
+ "eta": {
+  "0": 1.0,
+  "1": 1.0,
+  "3": 1.0
+ },
+ "cam_base": 0.02,
+ "cam_scale": 0.002,
+ "ran_effects": {
+  "ran_mmtc_ul40": {
+   "control": 0.0,
+   "camera": -0.045556250000000006,
+   "sensors": -0.0012787500000000002,
+   "n_units": 80
+  },
+  "ran_embb_ul60": {
+   "control": 0.0,
+   "camera": -0.06139,
+   "sensors": 0.14265250000000002,
+   "n_units": 80
+  },
+  "ran_mmtc_ul40_cam_rate_60": {
+   "control": 0.0,
+   "camera": 0.030031742388274458,
+   "sensors": -0.06662625,
+   "n_units": 80
+  },
+  "ran_mmtc_ul40_headdrop_20": {
+   "control": 0.0,
+   "camera": -0.044445000000000005,
+   "sensors": -0.03963,
+   "n_units": 80
+  }
+ },
+ "scales": {
+  "control": 1.0,
+  "camera": 1.0,
+  "sensors": 1.0
+ },
+ "q": 0.0006000000000000003,
+ "q_per_action": {
+  "realloc_cam": 1.0,
+  "realloc_s_small": 0.0019999999999999996,
+  "realloc_s_large": 0.0026000000000000003,
+  "headdrop_20": 0.1291,
+  "realloc_s_small_headdrop_20": 0.0979,
+  "cam_rate_60": 0.0015999999999999999,
+  "ran_mmtc_ul40": 0.0,
+  "ran_embb_ul60": 0.2912475,
+  "ran_mmtc_ul40_cam_rate_60": 0.0,
+  "realloc_cam_cam_rate_60": 1.0,
+  "ran_mmtc_ul40_headdrop_20": 0.0013999999999999993
+ },
+ "n_cal_units": 40,
+ "alpha": 0.1,
+ "epsilon": {
+  "control": 0.3,
+  "camera": 0.3,
+  "sensors": 0.3
+ },
+ "gamma": 0.5,
+ "options": {
+  "top_k": 1,
+  "gate": true,
+  "prune": false
+ },
+ "gate_shares_in_calibration": true,
+ "train_workloads": [
+  "cam10_s25_p14",
+  "cam10_s25_p16",
+  "cam10_s58_p24",
+  "cam10_s75_p24",
+  "cam12_s25_p15",
+  "cam12_s25_p17",
+  "cam12_s62_p24",
+  "cam12_s75_p24",
+  "cam17_s25_p24",
+  "cam18_s25_p24",
+  "cam20_s25_p24",
+  "cam26_s25_p40_b8",
+  "cam28_s25_p40",
+  "cam28_s25_p40_b8",
+  "cam30_s25_p40",
+  "cam32_s25_p40"
+ ],
+ "cal_workloads": [
+  "cam10_s25_p15",
+  "cam10_s62_p24",
+  "cam12_s25_p16",
+  "cam12_s58_p24",
+  "cam15_s25_p24",
+  "cam16_s25_p24",
+  "cam19_s25_p24",
+  "cam30_s25_p40_b8"
+ ]
+}

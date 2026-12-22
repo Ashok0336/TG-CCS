@@ -35,8 +35,12 @@ class Controller:
         self.hold = hold
         self.p = p or Params(alpha=frozen["alpha"], epsilon=frozen["epsilon"], gamma=frozen["gamma"])
         self.current, self.since = "none", -10**9
-        self.opt = (Options(top_k=frozen["options"]["top_k"], prune=frozen["options"].get("prune", True)) if policy == "tgccs"
-                    else Options(gate=False, prune=False, conformal=False))
+        if policy == "tgccs":
+            self.opt = Options(top_k=frozen["options"]["top_k"], prune=frozen["options"].get("prune", True))
+        elif policy == "per_action":     # OpenTwin-style baseline: per-action calibrated margins, no gate
+            self.opt = Options(gate=False, prune=False, per_action=True)
+        else:
+            self.opt = Options(gate=False, prune=False, conformal=False)
 
     def workload(self, k):
         n_s = max(1, k["load"].get("n_sensors", 1))
@@ -53,7 +57,8 @@ class Controller:
         if self.policy == "rule":
             d = rule(w, y0, self.f["actions"], self.p)
         else:
-            d = select(w, y0, self.f["actions"], self.pred, self.p, self.f["q"], self.f["scales"],
+            q = self.f["q_per_action"] if self.policy == "per_action" else self.f["q"]
+            d = select(w, y0, self.f["actions"], self.pred, self.p, q, self.f["scales"],
                        k_now["shares"] if self.policy == "tgccs" else None, self.opt, current=self.current)
         target = d.action
         # return to the base configuration when the model says the base no longer threatens anyone
@@ -119,7 +124,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--duration", type=float, default=60); ap.add_argument("--window", type=float, default=1.0)
     ap.add_argument("--grace", type=float, default=0.3, help="delay before a window is evaluated (late packets count as misses)")
-    ap.add_argument("--policy", default="tgccs", choices=["tgccs", "model", "rule", "none"])
+    ap.add_argument("--policy", default="tgccs", choices=["tgccs", "model", "rule", "none", "per_action"])
     ap.add_argument("--camera", type=float, required=True, help="nominal camera rate (Mbit/s)")
     ap.add_argument("--parent", type=float, required=True, help="N6 capacity C (Mbit/s) of the base profile")
     ap.add_argument("--hold", type=int, default=3); ap.add_argument("--model"); ap.add_argument("--log")

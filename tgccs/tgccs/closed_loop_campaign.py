@@ -29,7 +29,8 @@ POLICIES = [("none", "none", "config/frozen_model_r3_ran.json"),
 if R4_MODE:
     POLICIES = [("none", "none", "config/frozen_model_r4.json"), ("rule", "rule", "config/frozen_model_r4.json"),
                 ("model", "model", "config/frozen_model_r4.json"), ("tgccs", "tgccs", "config/frozen_model_r4.json"),
-                ("tgccs_e04a02", "tgccs", "config/frozen_model_r4_e04_a02.json")]
+                ("tgccs_e04a02", "tgccs", "config/frozen_model_r4_e04_a02.json"),
+                ("per_action", "per_action", "config/frozen_model_r4.json")]   # R5 pre-registration, sec. 5
 
 
 def sh(cmd, timeout=600):
@@ -54,7 +55,8 @@ def healthy():
 
 def repair(log):
     log(f"full RAN-control restart")
-    sh(f'RAN_UES="oai-nr-ue oai-nr-ue2 oai-nr-ue3 oai-nr-ue7" {RAN}/restart_ran_control.sh', 600)
+    ues = "oai-nr-ue oai-nr-ue2 oai-nr-ue7" if R4_MODE else "oai-nr-ue oai-nr-ue2 oai-nr-ue3 oai-nr-ue7"   # R4: 3 UEs
+    sh(f'RAN_UES="{ues}" {RAN}/restart_ran_control.sh', 600)
     rc, out = sh(f"{HARNESS}/testbed_ready.sh --repair", 600)
     log(f"testbed_ready: {out.splitlines()[-1] if out else rc}")
     # the UEs are recreated: re-read their addresses for the generators

@@ -26,7 +26,7 @@ from . import SERVICES
 from .actions import CATALOGUE, affects
 from .config import Params
 from .data import load_rows, build_units, load_segment_shares_r4
-from .evaluate import run, cv_folds, merge_cv, mean_outcomes, clopper_pearson, measure, setup_r4, METHODS
+from .evaluate import run, cv_folds, confirm_parts, merge_cv, mean_outcomes, clopper_pearson, measure, setup_r4, METHODS
 from .predictor import Predictor
 from .selector import threatened_service
 from .gate import dominant_segment
@@ -69,11 +69,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir"); ap.add_argument("--out"); ap.add_argument("--json"); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--cv", type=int, default=6)
+    ap.add_argument("--cal-frac", type=float, default=1 / 3,
+                    help="share of the non-test workloads used for calibration (pre-specified: 1/3)")
+    ap.add_argument("--train-run-dir", help="confirmatory mode (R5 pre-registration): fit and calibrate on this "
+                    "campaign only (seeded split, --cal-frac), test on every workload of run_dir")
     a = ap.parse_args()
     setup_r4()
     rows = load_rows([str(Path(a.run_dir) / "results.csv")])
     actions = list(CATALOGUE)
     shares = load_segment_shares_r4(a.run_dir, rows)
+    confirm = bool(a.train_run_dir)
+    if confirm:
+        rows_tr = load_rows([str(Path(a.train_run_dir) / "results.csv")])
+        shares = {**load_segment_shares_r4(a.train_run_dir, rows_tr), **shares}
     p = Params(cost_scale="ratio")
     units = {k: u for k, u in build_units(rows).items() if all(x in u for x in actions)}
     dist = {}
@@ -84,8 +92,8 @@ def main():
     lab = {w.label(): w for w in W}
     M = workload_means(units)
     L, J = [], {}
-    L.append(f"# R4 results\n\n{len(rows)} ok rows, {len(units)} complete units, {len(W)} workloads, {len(actions)} actions; "
-             f"epsilon={p.epsilon['camera']}, alpha={p.alpha}, cost scale = ratio, weights {p.weights}.\n")
+    L.append(("# R5 confirmatory test (models fitted and calibrated on the training campaign only)\n\n" if confirm else "# R4 results\n\n") + f"{len(rows)} ok rows, {len(units)} complete units, {len(W)} workloads, {len(actions)} actions; "
+             f"epsilon={p.epsilon['camera']}, alpha={p.alpha}, cost scale = ratio, weights {p.weights}; calibration share of non-test workloads {a.cal_frac:.2f}.\n")
 
     # ---------------------------------------------------------------- A healthy start
     L += ["## A. No-action state per disturbance (mean violation ratio over workloads and repetitions)\n",
@@ -143,11 +151,20 @@ def main():
         L.append(f"| {d} | {i0} | {segs} | {dict(dom)} | {' / '.join(best)} |")
 
     # ---------------------------------------------------------------- D decision quality
-    folds = list(cv_folds(rows, actions, a.cv))
-    out = merge_cv([run(rows, actions, p, shares, parts=pt) for pt in folds])
-    same = merge_cv([run(rows, actions, p, shares, parts=pt, truth_mode="unit", invariance=False) for pt in folds])
+    if confirm:
+        folds = [confirm_parts(rows_tr, rows, actions, cal_frac=a.cal_frac)]
+        rows_run = rows_tr + rows
+        design = (f"confirmatory: {len({w for (w, _) in folds[0]['train']})} training / "
+                  f"{len({w for (w, _) in folds[0]['calibration']})} calibration workloads from the training campaign, "
+                  f"{len({w for (w, _) in folds[0]['test']})} new test workloads")
+    else:
+        folds = list(cv_folds(rows, actions, a.cv, cal_frac=a.cal_frac))
+        rows_run = rows
+        design = f"{a.cv}-fold workload CV"
+    out = merge_cv([run(rows_run, actions, p, shares, parts=pt) for pt in folds])
+    same = merge_cv([run(rows_run, actions, p, shares, parts=pt, truth_mode="unit", invariance=False) for pt in folds])
     R, S = out["results"], same["results"]
-    L += [f"\n## D. Decision quality, {a.cv}-fold workload CV ({out['n_units']['test']} test runs)\n",
+    L += [f"\n## D. Decision quality, {design} ({out['n_units']['test']} test runs)\n",
           "Regret/harm use the mean outcome over repetitions; 'safety violation (same run)' is the event Theorem 1 bounds by alpha.\n",
           "| method | acted | mean regret | regret when acted | regret when not acted | collateral harm | safety violation (mean outcome) | safety violation (same run) [95 % CI] |",
           "|---|---|---|---|---|---|---|---|"]
@@ -184,6 +201,41 @@ def main():
         lo, eq, hi = sum(x < -1e-9 for x in diff), sum(abs(x) <= 1e-9 for x in diff), sum(x > 1e-9 for x in diff)
         pv = "identical" if lo + hi == 0 else f"{wilcoxon([tw[k] for k in ks], [ow[k] for k in ks], zero_method='zsplit').pvalue:.3g}"
         L.append(f"| {m} | {lo} / {eq} / {hi} | {pv} |")
+    if confirm:
+        # pre-registered E2: safety violations per workload (a workload is violated if any repetition is)
+        L += ["\n### E2. Same-run safety violations, runs and workloads as units\n",
+              "| method | runs violated | workloads violated |", "|---|---|---|"]
+        e2 = {}
+        for m, r in S.items():
+            g = defaultdict(bool)
+            for d_, v in zip(r["decisions"], r["viol"]):
+                g[d_[0]] |= bool(v)
+            e2[m] = dict(runs=[sum(r["viol"]), len(r["viol"])], workloads=[sum(g.values()), len(g)])
+            L.append(f"| {m} | {ci(sum(r['viol']), len(r['viol']))} | {ci(sum(g.values()), len(g))} |")
+        J["e2"] = e2
+        # pre-registered E3: Holm over the four primary comparisons, for both TG-CCS versions
+        L += ["\n### E3. Regret, TG-CCS vs the four primary baselines (Wilcoxon, Holm-corrected over the four)\n",
+              "| TG-CCS version | baseline | mean regret TG-CCS / baseline | lower / equal / higher | p | p (Holm) | significant |",
+              "|---|---|---|---|---|---|---|"]
+        e3 = []
+        for tgv in (TG, "TG-CCS (workload-level quantile)"):
+            if tgv not in R:
+                continue
+            tv = per_w(R[tgv]); rows3 = []
+            for m in (RU, MO, KN, PA):
+                ow = per_w(R[m]); ks = sorted(tv)
+                diff = [tv[k] - ow[k] for k in ks]
+                lo, eq, hi = sum(x < -1e-9 for x in diff), sum(abs(x) <= 1e-9 for x in diff), sum(x > 1e-9 for x in diff)
+                pv = 1.0 if lo + hi == 0 else wilcoxon([tv[k] for k in ks], [ow[k] for k in ks], zero_method="zsplit").pvalue
+                rows3.append([m, st.mean(tv.values()), st.mean(ow.values()), lo, eq, hi, pv])
+            order = sorted(range(len(rows3)), key=lambda j: rows3[j][6]); adj = [0.0] * len(rows3); run_max = 0.0
+            for rank, j in enumerate(order):
+                run_max = max(run_max, min(1.0, (len(rows3) - rank) * rows3[j][6])); adj[j] = run_max
+            for j, (m, a1, a2, lo, eq, hi, pv) in enumerate(rows3):
+                sig = "yes, TG-CCS lower" if adj[j] < 0.05 and a1 < a2 else ("yes, TG-CCS higher" if adj[j] < 0.05 else "no")
+                L.append(f"| {tgv} | {m} | {a1:.3f} / {a2:.3f} | {lo} / {eq} / {hi} | {pv:.3g} | {adj[j]:.3g} | {sig} |")
+                e3.append(dict(tg=tgv, baseline=m, regret_tg=a1, regret_base=a2, lower=lo, equal=eq, higher=hi, p=pv, p_holm=adj[j]))
+        J["e3"] = e3
     J["cv"] = {m: {k: (st.mean(v) if k in ("regret", "harm", "viol", "acted", "J", "safe_regret") else None) for k, v in r.items()} for m, r in R.items()}
     J["cv_same_run_viol"] = {m: st.mean(r["viol"]) for m, r in S.items()}
 
@@ -225,8 +277,8 @@ def main():
         for eps in (0.1, 0.2, 0.3, 0.4):
             for al in (0.05, 0.1, 0.2):
                 pp = Params(cost_scale="ratio", alpha=al, epsilon={i: eps for i in SERVICES})
-                o = merge_cv([run(rows, actions, pp, shares, parts=pt, invariance=False) for pt in folds])
-                s = merge_cv([run(rows, actions, pp, shares, parts=pt, invariance=False, truth_mode="unit") for pt in folds])
+                o = merge_cv([run(rows_run, actions, pp, shares, parts=pt, invariance=False) for pt in folds])
+                s = merge_cv([run(rows_run, actions, pp, shares, parts=pt, invariance=False, truth_mode="unit") for pt in folds])
                 for m in (TG, MO, PA, RU, KN):
                     r = o["results"][m]; vs = st.mean(s["results"][m]["viol"])
                     sweep.append(dict(eps=eps, alpha=al, method=m, regret=st.mean(r["regret"]), acted=st.mean(r["acted"]),
@@ -247,8 +299,8 @@ def main():
         stress = []
         for name, deg in {**DEGRADATIONS, **RAN_DEGRADATIONS}.items():
             mk = lambda tr, d=deg: d(_fit(tr, actions))
-            o = merge_cv([run(rows, actions, p, shares, parts=pt, invariance=False, make_predictor=mk) for pt in folds])
-            s = merge_cv([run(rows, actions, p, shares, parts=pt, invariance=False, make_predictor=mk, truth_mode="unit") for pt in folds])
+            o = merge_cv([run(rows_run, actions, p, shares, parts=pt, invariance=False, make_predictor=mk) for pt in folds])
+            s = merge_cv([run(rows_run, actions, p, shares, parts=pt, invariance=False, make_predictor=mk, truth_mode="unit") for pt in folds])
             for m in (TG, MO, PA, RU):
                 r = o["results"][m]; vs = st.mean(s["results"][m]["viol"])
                 stress.append(dict(predictor=name, method=m, regret=st.mean(r["regret"]), viol=st.mean(r["viol"]), viol_same=vs))

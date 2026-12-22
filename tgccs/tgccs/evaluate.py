@@ -53,6 +53,8 @@ METHODS_R4 = {
     "per-action conformal gate (OpenTwin-style)": Options(gate=False, prune=False, per_action=True),
     "per-action conformal + gate": Options(prune=False, per_action=True),
     "TG-CCS": Options(top_k=1, prune=False),
+    # same method, quantile of the per-workload maximum score (carries the workload-level guarantee, comment 6)
+    "TG-CCS (workload-level quantile)": Options(top_k=1, prune=False),
     "TG-CCS (certify top-3)": Options(top_k=3, prune=False),
     "TG-CCS (certify all)": Options(prune=False),
     "TG-CCS without gate": Options(gate=False, top_k=1, prune=False),
@@ -239,6 +241,8 @@ def run(rows, actions, p, shares=None, rule_split=None, truth_mode="mean", parts
         return [max(v) for v in g.values()]
     cal_w, test_w = by_workload(parts["calibration"], METHODS["TG-CCS"]), by_workload(parts["test"], METHODS["TG-CCS"])
     q_w = quantile(cal_w, p.alpha)
+    if "TG-CCS (workload-level quantile)" in METHODS:
+        qs["TG-CCS (workload-level quantile)"] = q_w
     cover_w = (sum(s <= q_w for s in test_w), len(test_w))
     n_cover = (sum(s <= q for s in scores(parts["test"], METHODS["TG-CCS"])), len(parts["test"]))
     knn = KnnPolicy(parts["train"], actions, p)
@@ -278,6 +282,22 @@ def run(rows, actions, p, shares=None, rule_split=None, truth_mode="mean", parts
             "workload_units": {"n_cal": len(cal_w), "q": q_w, "cover_counts": cover_w}, "truth": "mean over repetitions" if truth_mode == "mean" else "same-run", "invariance": invariance,
             "split": {k: sorted({w.label() for (w, _) in v}) for k, v in parts.items()},
             "n_units": {k: len(v) for k, v in parts.items()}, "results": res}
+
+
+def confirm_parts(train_rows, test_rows, actions, cal_frac=0.5, seed=20261204):
+    """Confirmatory split (R5 pre-registration): training and calibration workloads from `train_rows` only (seeded
+    random split, `cal_frac` of them for calibration); every workload of `test_rows` is a test workload."""
+    import random
+    def complete(rows):
+        return {key: {a: u[a] for a in actions} for key, u in build_units(rows).items() if all(a in u for a in actions)}
+    tr, te = complete(train_rows), complete(test_rows)
+    wls = sorted({w for (w, _) in tr}, key=lambda w: w.label())
+    assert not {w for (w, _) in te} & set(wls), "test workloads must not appear in the training campaign"
+    random.Random(seed).shuffle(wls); cal = set(wls[:max(1, round(len(wls) * cal_frac))])
+    parts = {"train": {}, "calibration": {}, "test": dict(te)}
+    for key, u in tr.items():
+        parts["calibration" if key[0] in cal else "train"][key] = u
+    return parts
 
 
 def cv_folds(rows, actions, k=6, cal_frac=1 / 3, seed=20261204):
