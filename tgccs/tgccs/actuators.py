@@ -8,7 +8,7 @@
 Every apply() returns the wall-clock time it took, which the paper reports as the actuation latency.
 """
 import importlib.util, subprocess, time
-from .actions import CATALOGUE
+from .actions import CATALOGUE, R4_MODE, R4_BASE_RAN
 from .config import HARNESS
 
 
@@ -25,6 +25,11 @@ class N6Actuator:
     def __init__(self, dry_run=False):
         self.dry_run = dry_run
         self._campaign = None if dry_run else _harness("campaign")
+        if R4_MODE and not dry_run:            # R4 base queues (campaign_r4.json "base_queues")
+            import json
+            r4 = _harness("campaign_r4")
+            cfg = json.loads((HARNESS / "campaign_r4.json").read_text())
+            self._campaign.apply_cell = r4.patched_apply_cell(cfg["base_queues"])
 
     @staticmethod
     def action_dict(action):
@@ -87,13 +92,14 @@ class Actuators:
         t_n6, _ = self.n6.apply(workload, action_name)
         t_app = self.app.set_rate(self.nominal * a.cam_rate_factor)
         t_ran = 0.0
-        if a.ran or self.ran_active:
-            # absolute, like the N6 part: install exactly a.ran (5-tuples = quota, 7-tuples = quota + proactive
+        ran = tuple(R4_BASE_RAN) + tuple(a.ran or ()) if R4_MODE else a.ran
+        if ran or self.ran_active:
+            # absolute, like the N6 part: install exactly the policy (5-tuples = quota, 7-tuples = quota + proactive
             # UL grant); slices not listed lose their policy. One diffed update (no window without the other
-            # slices' policies); returns after the gNB echoed the new policy.
+            # slices' policies); returns after the gNB echoed the new policy. R4: the base grant is always kept.
             try:
-                t_ran = self.ran.apply(a.ran) if a.ran else self.ran.clear()
-                self.ran_active = bool(a.ran)
+                t_ran = self.ran.apply(ran) if ran else self.ran.clear()
+                self.ran_active = bool(ran)
             except RanError as e:                 # N6/app parts are applied; the RAN part is reported as failed
                 return {"n6_s": round(t_n6, 3), "app_s": round(t_app, 3), "ran_s": None, "ran_error": str(e)[:200]}
         return {"n6_s": round(t_n6, 3), "app_s": round(t_app, 3), "ran_s": round(t_ran, 3)}
@@ -101,5 +107,7 @@ class Actuators:
     def reset(self):
         self.app.clear()
         self.n6.restore_baseline()
-        if self.ran_active:
+        if R4_MODE:                       # R4 base configuration: the robot's grant only
+            self.ran.apply(tuple(R4_BASE_RAN)); self.ran_active = True
+        elif self.ran_active:
             self.ran.clear(); self.ran_active = False

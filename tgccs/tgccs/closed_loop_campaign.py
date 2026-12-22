@@ -18,11 +18,18 @@ from . import scenario as S
 RAN = HARNESS.parent / "ran"
 XAPP = "192.168.71.171:7000"
 SCENARIOS = ["ran_contention", "sensor_burst", "camera_increase"]
+from .actions import R4_MODE
+if R4_MODE:   # R4 closed loop (fixed 2026-12-22 before any R4 result): healthy start, one disturbance at t = 20 s
+    SCENARIOS = ["r4_n6_drop", "r4_sensor_burst", "r4_camera_surge_n6", "r4_radio_surge"]
 POLICIES = [("none", "none", "config/frozen_model_r3_ran.json"),
             ("rule", "rule", "config/frozen_model_r3_ran.json"),
             ("model", "model", "config/frozen_model_r3_ran.json"),
             ("tgccs", "tgccs", "config/frozen_model_r3_ran.json"),
             ("tgccs_e04a02", "tgccs", "config/frozen_model_r3_ran_e04_a02.json")]
+if R4_MODE:
+    POLICIES = [("none", "none", "config/frozen_model_r4.json"), ("rule", "rule", "config/frozen_model_r4.json"),
+                ("model", "model", "config/frozen_model_r4.json"), ("tgccs", "tgccs", "config/frozen_model_r4.json"),
+                ("tgccs_e04a02", "tgccs", "config/frozen_model_r4_e04_a02.json")]
 
 
 def sh(cmd, timeout=600):
@@ -39,7 +46,8 @@ def healthy():
         d = json.loads(out)
     except Exception:
         return False, "slice report unreadable"
-    if d["ul"] or d["dl"]:
+    base = [{"id": 2, "label": "rrm:0,100,0,2,112233,10,10"}] if R4_MODE else []   # R4: the robot's base grant only
+    if d["dl"] or [s for s in d["ul"] if s not in base]:
         return False, f"leftover RAN slices ul={d['ul']} dl={d['dl']}"
     return True, "ok"
 

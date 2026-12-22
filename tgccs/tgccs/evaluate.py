@@ -66,6 +66,11 @@ def use_r4_methods():
     METHODS.clear(); METHODS.update(METHODS_R4)
 
 
+from .actions import R4_MODE as _R4
+if _R4:
+    use_r4_methods()
+
+
 def mean_outcomes(part, pool_control=True):
     """Expected outcome per (workload, action): mean over the repetitions of the measured outcomes.
 

@@ -1,0 +1,16 @@
+{
+ "name": "r4_radio_surge",
+ "_comment": "R4: healthy start at N6 40 Mbit/s; camera rate rises from 20 to 32 Mbit/s at t=20 s (camera radio-limited, N6 actions futile).",
+ "duration": 60,
+ "camera_mbps": 20,
+ "n_sensors": 25,
+ "parent_mbps": 40,
+ "hold": 3,
+ "events": [
+  {
+   "t": 20,
+   "type": "camera_rate",
+   "mbps": 32
+  }
+ ]
+}

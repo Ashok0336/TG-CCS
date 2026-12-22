@@ -132,7 +132,10 @@ def enable_r4_actions():
 
 
 def enable_ran_actions():
-    """Register the RAN actions in CATALOGUE (idempotent); returns their names."""
+    """Register the RAN actions in CATALOGUE (idempotent); returns their names. No-op in R4 mode, whose catalogue
+    already contains its RAN actions (the R3 RAN actions assume a robot without its provisioned grant)."""
+    if R4_MODE:
+        return [a for a in CATALOGUE if CATALOGUE[a].ran]
     CATALOGUE.update(RAN_CATALOGUE)
     return list(RAN_CATALOGUE)
 
@@ -168,3 +171,12 @@ def configure(workload, action):
     q1 = [max(1 * MBIT, q1[0]), max(2 * MBIT, q1[1])]
     return {"q1_min": q1[0], "q1_max": q1[1], "q3_min": q3[0], "q3_max": q3[1],
             "q3_leaf": action.q3_leaf, "cam_rate_factor": action.cam_rate_factor, "ran": action.ran}
+
+
+# R4 mode for every tool (controller, actuators, freeze, analyses): TGCCS_CAMPAIGN=r4 in the environment.
+import os as _os
+R4_MODE = _os.environ.get("TGCCS_CAMPAIGN", "").lower() == "r4"
+# base RAN policy of every R4 configuration: the robot's Configured-Grant-style proactive uplink grant
+R4_BASE_RAN = (GRANT,)
+if R4_MODE:
+    enable_r4_actions()

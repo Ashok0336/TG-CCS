@@ -1,0 +1,16 @@
+{
+ "name": "r4_n6_drop",
+ "_comment": "R4: healthy start (camera 10, 25 sensors, N6 24 Mbit/s, robot grant); N6 capacity drops to 14 Mbit/s at t=20 s (camera N6-limited).",
+ "duration": 60,
+ "camera_mbps": 10,
+ "n_sensors": 25,
+ "parent_mbps": 24,
+ "hold": 3,
+ "events": [
+  {
+   "t": 20,
+   "type": "parent",
+   "mbps": 14
+  }
+ ]
+}

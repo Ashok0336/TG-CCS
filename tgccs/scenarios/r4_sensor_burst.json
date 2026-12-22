@@ -1,0 +1,17 @@
+{
+ "name": "r4_sensor_burst",
+ "_comment": "R4: healthy start; 50 extra sensors (75 in total) from t=20 s for 35 s (sensors N6-limited).",
+ "duration": 60,
+ "camera_mbps": 10,
+ "n_sensors": 25,
+ "parent_mbps": 24,
+ "hold": 3,
+ "events": [
+  {
+   "t": 20,
+   "type": "sensors",
+   "n": 50,
+   "duration": 35
+  }
+ ]
+}

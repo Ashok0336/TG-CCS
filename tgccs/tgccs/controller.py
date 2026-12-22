@@ -35,7 +35,8 @@ class Controller:
         self.hold = hold
         self.p = p or Params(alpha=frozen["alpha"], epsilon=frozen["epsilon"], gamma=frozen["gamma"])
         self.current, self.since = "none", -10**9
-        self.opt = Options(top_k=frozen["options"]["top_k"]) if policy == "tgccs" else Options(gate=False, prune=False, conformal=False)
+        self.opt = (Options(top_k=frozen["options"]["top_k"], prune=frozen["options"].get("prune", True)) if policy == "tgccs"
+                    else Options(gate=False, prune=False, conformal=False))
 
     def workload(self, k):
         n_s = max(1, k["load"].get("n_sensors", 1))

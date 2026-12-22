@@ -1,0 +1,16 @@
+{
+ "name": "r4_camera_surge_n6",
+ "_comment": "R4: healthy start; camera rate rises from 10 to 19 Mbit/s at t=20 s at N6 24 Mbit/s (camera N6-limited).",
+ "duration": 60,
+ "camera_mbps": 10,
+ "n_sensors": 25,
+ "parent_mbps": 24,
+ "hold": 3,
+ "events": [
+  {
+   "t": 20,
+   "type": "camera_rate",
+   "mbps": 19
+  }
+ ]
+}

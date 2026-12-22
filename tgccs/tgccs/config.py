@@ -34,7 +34,8 @@ class Params:
         self.threat = dict(value("threat", "violation_ratio"))
         self.gamma = value("gate_share", "gamma")
         self.window_s = 9.0
-        self.cost_scale = "per_minute"     # "ratio" for R4 (every cost term a ratio per window)
+        import os
+        self.cost_scale = "ratio" if os.environ.get("TGCCS_CAMPAIGN", "").lower() == "r4" else "per_minute"
         self.control_cycle_ms = 20.0
         for k, v in over.items():
             if not hasattr(self, k):

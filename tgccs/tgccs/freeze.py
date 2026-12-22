@@ -55,12 +55,20 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("csv", nargs="+"); ap.add_argument("--out", default=str(ROOT / "config/frozen_model.json"))
     ap.add_argument("--top-k", type=int, default=1); ap.add_argument("--all-actions", action="store_true")
     ap.add_argument("--with-ran", action="store_true", help="also freeze the RAN actions (needs campaign rows for them)")
+    ap.add_argument("--epsilon", type=float); ap.add_argument("--alpha", type=float)
     a = ap.parse_args()
     rows = load_rows(a.csv)
-    actions = list(CATALOGUE) if a.all_actions else list(R2_ACTIONS)
-    if a.with_ran:
+    from .actions import R4_MODE
+    actions = list(CATALOGUE) if (a.all_actions or R4_MODE) else list(R2_ACTIONS)
+    if a.with_ran and not R4_MODE:
         actions += [x for x in enable_ran_actions() if x not in actions]
-    d = freeze(rows, actions, Params(), Options(top_k=a.top_k))
+    over = {}
+    if a.epsilon is not None:
+        over["epsilon"] = {i: a.epsilon for i in SERVICES}
+    if a.alpha is not None:
+        over["alpha"] = a.alpha
+    # R4: no regime pruning (Proposition 1 moved to an appendix)
+    d = freeze(rows, actions, Params(**over), Options(top_k=a.top_k, prune=not R4_MODE))
     open(a.out, "w").write(json.dumps(d, indent=1))
     print(json.dumps({k: d[k] for k in ("q", "n_cal_units", "alpha", "epsilon", "eta", "cam_base", "cam_scale")}, indent=1))
 

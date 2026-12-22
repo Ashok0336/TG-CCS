@@ -10,6 +10,8 @@ Outputs per run: raw sink records, the controller's per-window log, KPIs over th
 Events:
   {"t": 20, "type": "sensors", "n": 50, "duration": 30}     extra sensors (ids from 1000) on the gateway UE
   {"t": 20, "type": "camera_rate", "mbps": 30}              the camera's nominal rate changes (load change)
+  {"t": 20, "type": "parent", "mbps": 14}                   the N6 capacity drops (R4); the current action is
+                                                            re-installed relative to the new capacity
 """
 import argparse, importlib.util, json, subprocess, sys, threading, time
 from pathlib import Path
@@ -101,6 +103,10 @@ def run_once(sc, policy, frozen, pred, outdir, tag, dry_run=False, ran=None):
             procs.append(subprocess.Popen(
                 f"docker exec {s['ue']} python3 /tmp/gen.py sensors {s['src_ip']} {DST} {s['port']} {e['duration']} {e['n']} "
                 f"{s['update_hz_per_sensor']} {s['payload_bytes']} 1000", shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
+        elif e["type"] == "parent":
+            from .data import Workload
+            ctl.parent = e["mbps"]
+            act.n6.apply(Workload(float(ctl.nominal), int(sc["n_sensors"]), float(e["mbps"])), ctl.current)
         elif e["type"] == "camera_rate":
             from .actions import CATALOGUE
             act.nominal = ctl.nominal = e["mbps"]
