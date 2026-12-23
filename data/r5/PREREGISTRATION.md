@@ -1,6 +1,6 @@
 # R5 confirmatory test: pre-registration (written 2026-12-22, before any R5 data)
 
-Purpose: answer supervisor comments 6 (guarantee over workloads, not only runs) and 9 ("better" not significant)
+Purpose: test the guarantee over workloads, not only over runs, and test whether TG-CCS is significantly better
 with data that played no part in designing, fitting or calibrating any method. Everything below is fixed now;
 the R5 report states any deviation.
 
@@ -9,7 +9,7 @@ the R5 report states any deviation.
 R4 (1440 runs, 24 workloads) showed: TG-CCS same-run safety violation 5/120 (one workload), within alpha = 0.1;
 the per-action conformal check (OpenTwin-style) and the k-NN policy had lower regret; TG-CCS was not
 significantly better than the intuitive rule or model-only over workloads. The pre-specified 6-fold split left 7
-calibration workloads per fold, fewer than the 9 a workload-level guarantee needs at alpha = 0.1, so comment 6 was
+calibration workloads per fold, fewer than the 9 a workload-level guarantee needs at alpha = 0.1, so the workload-level guarantee was
 only answered with a post-hoc split. No method is changed after R4: R5 tests the R4 methods as they are.
 
 ## 2. Workloads (12, none in R4)
@@ -42,12 +42,12 @@ Config: `industrial_traffic/campaign_r5.json`.
 
 ## 4. Endpoints (all on the 12 R5 test workloads)
 
-* **E1 (comment 6) workload-level coverage:** share of test workloads whose score (max over repetitions) is at
+* **E1 (workload-level guarantee) coverage:** share of test workloads whose score (max over repetitions) is at
   or below the workload-level quantile; target >= 0.90. With 12 workloads the 95 % Clopper-Pearson interval is
   reported; the test is descriptive (12 workloads cannot confirm 0.90 tightly) and this is stated.
-* **E2 (comment 6) safety:** same-run safety violations of both TG-CCS versions, per run (36) and per workload
+* **E2 (workload-level guarantee) safety:** same-run safety violations of both TG-CCS versions, per run (36) and per workload
   (a workload counts as violated if any repetition is), with 95 % intervals; bound alpha = 0.1.
-* **E3 (comment 9) regret:** per-workload mean regret; two-sided Wilcoxon signed-rank test (zero differences
+* **E3 (significance of the comparison) regret:** per-workload mean regret; two-sided Wilcoxon signed-rank test (zero differences
   split) of TG-CCS (run-level) against the four primary baselines intuitive rule, model only, k-NN and
   per-action conformal; **Holm correction over these four**, family-wise 0.05. "Better" is claimed only for a
   comparison significant after Holm. The same four tests for TG-CCS (workload-level) are reported as secondary.
@@ -57,7 +57,7 @@ Config: `industrial_traffic/campaign_r5.json`.
 
 Truth for regret and harm: mean outcome over the 3 repetitions (as in R4); safety violations: same run.
 
-## 5. Live check (comment 9)
+## 5. Live check of the per-action baseline
 
 After R5: the per-action conformal policy added to the closed-loop controller and run live in the
 `r4_n6_drop` scenario (3 repetitions), next to the existing TG-CCS / model-only / rule runs. Its frozen margins

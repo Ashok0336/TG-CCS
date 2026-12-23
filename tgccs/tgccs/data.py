@@ -33,7 +33,7 @@ class Workload:
 
 def breach_term(breaches, p):
     """Survival-breach term of the cost. 'per_minute' (R2/R3 papers): breaches per minute, which made one breach
-    worth ~7 violation-ratio units; 'ratio' (R4, supervisor comment 5): breaches as a fraction of the control
+    worth ~7 violation-ratio units; 'ratio' (R4, common scale of all cost terms): breaches as a fraction of the control
     cycles in the window, so every cost term is a ratio in [0, 1]."""
     if getattr(p, "cost_scale", "per_minute") == "ratio":
         return breaches / (p.window_s * 1000.0 / p.control_cycle_ms)

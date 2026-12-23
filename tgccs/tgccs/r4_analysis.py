@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R4 campaign analysis: every number of the revised Results section (supervisor comments 1-9).
+"""R4 campaign analysis: every number of the Results section.
 
   python -m tgccs.r4_analysis <run_dir> [--out results_r4.md] [--json results_r4.json] [--quick]
 
@@ -240,7 +240,7 @@ def main():
     J["cv_same_run_viol"] = {m: st.mean(r["viol"]) for m, r in S.items()}
 
     # ---------------------------------------------------------------- E gate
-    L += ["\n## E. The telemetry gate (comment 1): decisions it changes\n",
+    L += ["\n## E. The telemetry gate: decisions it changes\n",
           "| pair | test runs where the decision differs | regret with gate / without (those runs) | collateral harm with / without | futile actions with / without |",
           "|---|---|---|---|---|"]
     for with_, without in ((TG, "TG-CCS without gate"), ("per-action conformal + gate", PA)):

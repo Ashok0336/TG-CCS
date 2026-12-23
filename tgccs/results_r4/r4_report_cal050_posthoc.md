@@ -111,7 +111,7 @@ Regret/harm use the mean outcome over repetitions; 'safety violation (same run)'
 | TG-CCS without discard | 0 / 24 / 0 | identical |
 | TG-CCS without application action | 7 / 15 / 2 | 0.133 |
 
-## E. The telemetry gate (comment 1): decisions it changes
+## E. The telemetry gate: decisions it changes
 
 | pair | test runs where the decision differs | regret with gate / without (those runs) | collateral harm with / without | futile actions with / without |
 |---|---|---|---|---|

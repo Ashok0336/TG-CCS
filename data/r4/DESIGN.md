@@ -1,7 +1,7 @@
 # R4 campaign design: healthy start, controlled congestion in either domain
 
-Answer to the supervisor's major comments 1, 2, 4 and 5 (2026-12-21). Everything below is fixed **before**
-any R4 data is seen (addresses comment 8).
+Redesign after the first evaluation (2026-12-21): healthy start, an observable telemetry gate, observable collateral harm and a common cost scale. Everything below is fixed **before**
+any R4 data is seen.
 
 ## 1. What was wrong with R2 / R3-RAN (measured 2026-12-21)
 
@@ -31,7 +31,7 @@ sensor N6 queue sized to the sensor load:
 
 **Baseline (every cell):** robot grant on (not an action any more); N6 parent 24 Mbit/s; queues camera
 [14, 20], robot [1, 2], sensors [3, 6] Mbit/s; camera 10 or 12 Mbit/s; 25 sensors (2 Mbit/s). All services
-healthy → collateral harm is observable (comment 4).
+healthy → collateral harm is observable.
 
 **Disturbance = the workload** (one per workload, 3 intensities each, 2 base camera rates → 24 workloads):
 
@@ -43,7 +43,7 @@ healthy → collateral harm is observable (comment 4).
 | D4 radio contention | background uplink 8 / 12 / 16 Mbit/s from the sensor UE (mMTC slice) | radio uplink (camera) | RAN slice quota, camera rate |
 
 The same symptom (camera late) arises in N6 (D1) or in the radio (D4), so the telemetry gate has a real
-decision to make (comment 1).
+decision to make.
 
 **Actions (12):** none; N6: realloc to camera, realloc to sensors (small/large), head-drop 20,
 realloc+head-drop; application: camera rate 60 %; RAN: cap mMTC uplink 40 %, eMBB uplink minimum 60 %;
@@ -53,10 +53,12 @@ but can harm the sensors), so collateral harm is possible in most decisions; R4 
 harm was possible.
 
 **Size:** 24 workloads x 12 actions x 5 reps = 1440 cells, ~25 s each → **~11–12 h**; telemetry on rep 1.
-6-fold CV leaves 20 calibration workloads per fold (≥ 9 needed for a workload-level guarantee at α = 0.1,
-comment 6).
+6-fold CV leaves 20 non-test workloads per fold (≥ 9 calibration workloads are needed for a workload-level
+guarantee at α = 0.1). *Correction added after R4:* with the pre-specified calibration share of one third, a fold
+has 7 calibration workloads, too few for the workload-level guarantee; the confirmatory campaign R5 (`../r5`)
+tests it with 12 calibration workloads.
 
-**Cost (comment 5):** every term a violation ratio per window (robot breaches as a fraction of cycles),
+**Cost:** every term a violation ratio per window (robot breaches as a fraction of cycles),
 equal weights by default; regret reported per service as well.
 
 ## 4. Harness changes needed (before launch)

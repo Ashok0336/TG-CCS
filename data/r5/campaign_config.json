@@ -1,5 +1,5 @@
 {
-  "_comment": "R5 confirmatory test (supervisor comments 6 and 9), pre-registered in docs/r5_preregistration_2026-12-22.md before any R5 data: 12 NEW workloads (camera/N6/sensor levels not in R4), same base configuration, actions, window and telemetry as R4; 3 repetitions. All models are fitted and calibrated on R4 only. Run: PROFILES_JSON=profiles_ran_slices.json python3 campaign_r4.py campaign_r5.json results_r5_<date>",
+  "_comment": "R5 confirmatory test (workload-level guarantee and significance of the comparison), pre-registered in PREREGISTRATION.md before any R5 data: 12 NEW workloads (camera/N6/sensor levels not in R4), same base configuration, actions, window and telemetry as R4; 3 repetitions. All models are fitted and calibrated on R4 only. Run: PROFILES_JSON=profiles_ran_slices.json python3 campaign_r4.py campaign_r5.json results_r5_<date>",
   "duration_s": 15,
   "window_s": [
     4,

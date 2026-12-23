@@ -43,7 +43,7 @@ METHODS = {
     "TG-CCS without application action": Options(app=False, top_k=1),
 }
 
-# R4 (supervisor comments 1-9): the robot grant is provisioning, not an action (no "rule with RAN grant");
+# R4 (healthy-start redesign): the robot grant is provisioning, not an action (no "rule with RAN grant");
 # Proposition 1 moved to an appendix, so no method prunes by regime; ablations keep the same structure.
 METHODS_R4 = {
     "no action": None,
@@ -53,7 +53,7 @@ METHODS_R4 = {
     "per-action conformal gate (OpenTwin-style)": Options(gate=False, prune=False, per_action=True),
     "per-action conformal + gate": Options(prune=False, per_action=True),
     "TG-CCS": Options(top_k=1, prune=False),
-    # same method, quantile of the per-workload maximum score (carries the workload-level guarantee, comment 6)
+    # same method, quantile of the per-workload maximum score (carries the workload-level guarantee)
     "TG-CCS (workload-level quantile)": Options(top_k=1, prune=False),
     "TG-CCS (certify top-3)": Options(top_k=3, prune=False),
     "TG-CCS (certify all)": Options(prune=False),

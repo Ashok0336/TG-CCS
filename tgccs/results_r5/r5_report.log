@@ -149,7 +149,7 @@ Regret/harm use the mean outcome over repetitions; 'safety violation (same run)'
 | TG-CCS (workload-level quantile) | learned policy (k-NN) | 0.387 / 0.371 | 4 / 1 / 7 | 0.724 | 1 | no |
 | TG-CCS (workload-level quantile) | per-action conformal gate (OpenTwin-style) | 0.387 / 0.372 | 0 / 11 / 1 | 0.606 | 1 | no |
 
-## E. The telemetry gate (comment 1): decisions it changes
+## E. The telemetry gate: decisions it changes
 
 | pair | test runs where the decision differs | regret with gate / without (those runs) | collateral harm with / without | futile actions with / without |
 |---|---|---|---|---|
