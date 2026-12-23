@@ -1,0 +1,347 @@
+{
+  "_comment": "R4: healthy start (robot CG-style grant in base_ran, N6 queues sized to the nominal load), one disturbance per workload: D1 N6 capacity drop, D2 sensor burst (N6), D3 camera surge at N6 capacity 24 (N6-limited), D4 camera surge with N6 at 40 Mbit/s (radio-limited; half with an 8 Mbit/s background uplink from the sensor UE). Intensities fixed from the no-action smoke/tuning runs of 2026-12-22 (before any action data of R4): docs/r4_design_2026-12-22.md. Telemetry on reps 1-2 of 'none' (the gate uses the no-action state). Run: PROFILES_JSON=profiles_ran_slices.json python3 campaign_r4.py campaign_r4.json results_r4_<date>",
+  "duration_s": 15,
+  "window_s": [
+    4,
+    13
+  ],
+  "repetitions": 5,
+  "seed": 20261222,
+  "health_every": 10,
+  "telemetry_reps": [
+    1,
+    2
+  ],
+  "ran": {
+    "xapp": "192.168.71.171:7000"
+  },
+  "base_ran": [
+    [
+      2,
+      "ul",
+      0,
+      100,
+      0,
+      10,
+      10
+    ]
+  ],
+  "base_queues": {
+    "1": [
+      "P-4",
+      "P-1"
+    ],
+    "2": [
+      1000000,
+      2000000
+    ],
+    "3": [
+      3000000,
+      6000000
+    ]
+  },
+  "workloads": [
+    {
+      "id": "c10_n6drop_p16",
+      "disturbance": "D1_n6_capacity_drop",
+      "camera_mbps": 10,
+      "n_sensors": 25,
+      "parent_mbps": 16,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_n6drop_p15",
+      "disturbance": "D1_n6_capacity_drop",
+      "camera_mbps": 10,
+      "n_sensors": 25,
+      "parent_mbps": 15,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_n6drop_p14",
+      "disturbance": "D1_n6_capacity_drop",
+      "camera_mbps": 10,
+      "n_sensors": 25,
+      "parent_mbps": 14,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_n6drop_p17",
+      "disturbance": "D1_n6_capacity_drop",
+      "camera_mbps": 12,
+      "n_sensors": 25,
+      "parent_mbps": 17,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_n6drop_p16",
+      "disturbance": "D1_n6_capacity_drop",
+      "camera_mbps": 12,
+      "n_sensors": 25,
+      "parent_mbps": 16,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_n6drop_p15",
+      "disturbance": "D1_n6_capacity_drop",
+      "camera_mbps": 12,
+      "n_sensors": 25,
+      "parent_mbps": 15,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_sensburst_s58",
+      "disturbance": "D2_sensor_burst",
+      "camera_mbps": 10,
+      "n_sensors": 58,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_sensburst_s62",
+      "disturbance": "D2_sensor_burst",
+      "camera_mbps": 10,
+      "n_sensors": 62,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_sensburst_s75",
+      "disturbance": "D2_sensor_burst",
+      "camera_mbps": 10,
+      "n_sensors": 75,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_sensburst_s58",
+      "disturbance": "D2_sensor_burst",
+      "camera_mbps": 12,
+      "n_sensors": 58,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_sensburst_s62",
+      "disturbance": "D2_sensor_burst",
+      "camera_mbps": 12,
+      "n_sensors": 62,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_sensburst_s75",
+      "disturbance": "D2_sensor_burst",
+      "camera_mbps": 12,
+      "n_sensors": 75,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_camsurge_c15",
+      "disturbance": "D3_camera_surge_n6",
+      "camera_mbps": 15,
+      "n_sensors": 25,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_camsurge_c17",
+      "disturbance": "D3_camera_surge_n6",
+      "camera_mbps": 17,
+      "n_sensors": 25,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c10_camsurge_c19",
+      "disturbance": "D3_camera_surge_n6",
+      "camera_mbps": 19,
+      "n_sensors": 25,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_camsurge_c16",
+      "disturbance": "D3_camera_surge_n6",
+      "camera_mbps": 16,
+      "n_sensors": 25,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_camsurge_c18",
+      "disturbance": "D3_camera_surge_n6",
+      "camera_mbps": 18,
+      "n_sensors": 25,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "c12_camsurge_c20",
+      "disturbance": "D3_camera_surge_n6",
+      "camera_mbps": 20,
+      "n_sensors": 25,
+      "parent_mbps": 24,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "radio_c28",
+      "disturbance": "D4_camera_surge_radio",
+      "camera_mbps": 28,
+      "n_sensors": 25,
+      "parent_mbps": 40,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "radio_c30",
+      "disturbance": "D4_camera_surge_radio",
+      "camera_mbps": 30,
+      "n_sensors": 25,
+      "parent_mbps": 40,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "radio_c32",
+      "disturbance": "D4_camera_surge_radio",
+      "camera_mbps": 32,
+      "n_sensors": 25,
+      "parent_mbps": 40,
+      "bg_ul_mbps": 0
+    },
+    {
+      "id": "radio_c26_b8",
+      "disturbance": "D4_camera_surge_radio",
+      "camera_mbps": 26,
+      "n_sensors": 25,
+      "parent_mbps": 40,
+      "bg_ul_mbps": 8
+    },
+    {
+      "id": "radio_c28_b8",
+      "disturbance": "D4_camera_surge_radio",
+      "camera_mbps": 28,
+      "n_sensors": 25,
+      "parent_mbps": 40,
+      "bg_ul_mbps": 8
+    },
+    {
+      "id": "radio_c30_b8",
+      "disturbance": "D4_camera_surge_radio",
+      "camera_mbps": 30,
+      "n_sensors": 25,
+      "parent_mbps": 40,
+      "bg_ul_mbps": 8
+    }
+  ],
+  "actions": {
+    "none": {},
+    "realloc_cam": {
+      "q1_delta": [
+        2000000,
+        1000000
+      ],
+      "q3": [
+        1000000,
+        3000000
+      ]
+    },
+    "realloc_s_small": {
+      "q1_delta": [
+        -2000000,
+        -2000000
+      ],
+      "q3": [
+        5000000,
+        8000000
+      ]
+    },
+    "realloc_s_large": {
+      "q1_delta": [
+        -5000000,
+        -4000000
+      ],
+      "q3": [
+        8000000,
+        12000000
+      ]
+    },
+    "headdrop_20": {
+      "q3_leaf": 20
+    },
+    "realloc_s_small_headdrop_20": {
+      "q1_delta": [
+        -2000000,
+        -2000000
+      ],
+      "q3": [
+        5000000,
+        8000000
+      ],
+      "q3_leaf": 20
+    },
+    "cam_rate_60": {
+      "cam_rate_factor": 0.6
+    },
+    "ran_mmtc_ul40": {
+      "ran": [
+        [
+          3,
+          "ul",
+          0,
+          40,
+          0
+        ]
+      ]
+    },
+    "ran_embb_ul60": {
+      "ran": [
+        [
+          1,
+          "ul",
+          60,
+          100,
+          0
+        ]
+      ]
+    },
+    "ran_mmtc_ul40_cam_rate_60": {
+      "ran": [
+        [
+          3,
+          "ul",
+          0,
+          40,
+          0
+        ]
+      ],
+      "cam_rate_factor": 0.6
+    },
+    "realloc_cam_cam_rate_60": {
+      "q1_delta": [
+        2000000,
+        1000000
+      ],
+      "q3": [
+        1000000,
+        3000000
+      ],
+      "cam_rate_factor": 0.6
+    },
+    "ran_mmtc_ul40_headdrop_20": {
+      "ran": [
+        [
+          3,
+          "ul",
+          0,
+          40,
+          0
+        ]
+      ],
+      "q3_leaf": 20
+    }
+  },
+  "telemetry_actions": [
+    "none"
+  ]
+}

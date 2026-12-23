@@ -1,0 +1,4600 @@
+{
+ "tag": "r4_n6_drop_tgccs_e04a02_r3",
+ "policy": "tgccs",
+ "scenario": "r4_n6_drop",
+ "events": [
+  {
+   "t": 20,
+   "type": "parent",
+   "mbps": 14
+  }
+ ],
+ "overall": {
+  "control_miss": 0.0,
+  "control_breaches": 0,
+  "camera_late": 0.1339,
+  "sensors_viol": 0.6261,
+  "aoi_mean_ms": 1885.49,
+  "n_sensors": 25
+ },
+ "series": [
+  {
+   "t": 3,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.6,
+   "n_sensors": 25
+  },
+  {
+   "t": 4,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.52,
+   "n_sensors": 25
+  },
+  {
+   "t": 5,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.37,
+   "n_sensors": 25
+  },
+  {
+   "t": 6,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.8,
+   "n_sensors": 25
+  },
+  {
+   "t": 7,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.53,
+   "n_sensors": 25
+  },
+  {
+   "t": 8,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.68,
+   "n_sensors": 25
+  },
+  {
+   "t": 9,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.88,
+   "n_sensors": 25
+  },
+  {
+   "t": 10,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.21,
+   "n_sensors": 25
+  },
+  {
+   "t": 11,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.57,
+   "n_sensors": 25
+  },
+  {
+   "t": 12,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.39,
+   "n_sensors": 25
+  },
+  {
+   "t": 13,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.48,
+   "n_sensors": 25
+  },
+  {
+   "t": 14,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.48,
+   "n_sensors": 25
+  },
+  {
+   "t": 15,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.41,
+   "n_sensors": 25
+  },
+  {
+   "t": 16,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.6,
+   "n_sensors": 25
+  },
+  {
+   "t": 17,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.56,
+   "n_sensors": 25
+  },
+  {
+   "t": 18,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.61,
+   "n_sensors": 25
+  },
+  {
+   "t": 19,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.85,
+   "n_sensors": 25
+  },
+  {
+   "t": 20,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.6,
+   "n_sensors": 25
+  },
+  {
+   "t": 21,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.47,
+   "n_sensors": 25
+  },
+  {
+   "t": 22,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 1.0,
+   "sensors_viol": 0.0,
+   "aoi_mean_ms": 59.64,
+   "n_sensors": 25
+  },
+  {
+   "t": 23,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 0.102,
+   "aoi_mean_ms": 126.87,
+   "n_sensors": 25
+  },
+  {
+   "t": 24,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 0.9532,
+   "aoi_mean_ms": 300.65,
+   "n_sensors": 25
+  },
+  {
+   "t": 25,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.3,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 459.05,
+   "n_sensors": 25
+  },
+  {
+   "t": 26,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 666.72,
+   "n_sensors": 25
+  },
+  {
+   "t": 27,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 814.89,
+   "n_sensors": 25
+  },
+  {
+   "t": 28,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 954.97,
+   "n_sensors": 25
+  },
+  {
+   "t": 29,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.4,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 1088.68,
+   "n_sensors": 25
+  },
+  {
+   "t": 30,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 1255.0,
+   "n_sensors": 25
+  },
+  {
+   "t": 31,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 1424.32,
+   "n_sensors": 25
+  },
+  {
+   "t": 32,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 1608.25,
+   "n_sensors": 25
+  },
+  {
+   "t": 33,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 1792.2,
+   "n_sensors": 25
+  },
+  {
+   "t": 34,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 1969.34,
+   "n_sensors": 25
+  },
+  {
+   "t": 35,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 2136.96,
+   "n_sensors": 25
+  },
+  {
+   "t": 36,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 2291.41,
+   "n_sensors": 25
+  },
+  {
+   "t": 37,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 2441.03,
+   "n_sensors": 25
+  },
+  {
+   "t": 38,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 2594.1,
+   "n_sensors": 25
+  },
+  {
+   "t": 39,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 2767.51,
+   "n_sensors": 25
+  },
+  {
+   "t": 40,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.4,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 2906.42,
+   "n_sensors": 25
+  },
+  {
+   "t": 41,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 3036.36,
+   "n_sensors": 25
+  },
+  {
+   "t": 42,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 3194.45,
+   "n_sensors": 25
+  },
+  {
+   "t": 43,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 3391.13,
+   "n_sensors": 25
+  },
+  {
+   "t": 44,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 3567.72,
+   "n_sensors": 25
+  },
+  {
+   "t": 45,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 3765.98,
+   "n_sensors": 25
+  },
+  {
+   "t": 46,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 3957.78,
+   "n_sensors": 25
+  },
+  {
+   "t": 47,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.4,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4099.2,
+   "n_sensors": 25
+  },
+  {
+   "t": 48,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.3,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4268.95,
+   "n_sensors": 25
+  },
+  {
+   "t": 49,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.3,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4436.47,
+   "n_sensors": 25
+  },
+  {
+   "t": 50,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4639.52,
+   "n_sensors": 25
+  },
+  {
+   "t": 51,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4815.51,
+   "n_sensors": 25
+  },
+  {
+   "t": 52,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.2,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4940.21,
+   "n_sensors": 25
+  },
+  {
+   "t": 53,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.4,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4927.67,
+   "n_sensors": 25
+  },
+  {
+   "t": 54,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.3,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4846.14,
+   "n_sensors": 25
+  },
+  {
+   "t": 55,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.3,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4737.1,
+   "n_sensors": 25
+  },
+  {
+   "t": 56,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4704.13,
+   "n_sensors": 25
+  },
+  {
+   "t": 57,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.1,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4685.04,
+   "n_sensors": 25
+  },
+  {
+   "t": 58,
+   "control_miss": 0.0,
+   "control_breaches": 0,
+   "camera_late": 0.0,
+   "sensors_viol": 1.0,
+   "aoi_mean_ms": 4774.45,
+   "n_sensors": 25
+  }
+ ],
+ "controller": [
+  {
+   "i": 0,
+   "t": 2.001,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9751135238072183,
+     "UPF": 0.023651885877053365,
+     "N6": 0.0012345903157283174,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6938967300571754,
+     "UPF": 0.005212035660212503,
+     "N6": 0.300891234282612,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.950078660592569,
+     "UPF": 0.012456858837671874,
+     "N6": 0.037464480569759186,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 218.0,
+     "prb_ul": 45575.0,
+     "thp_dl": 0.001,
+     "thp_ul": 13.209,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5740.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 320.0,
+     "prb_ul": 15799.0,
+     "thp_dl": 0.002,
+     "thp_ul": 2.087,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 1,
+   "t": 3.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9610430236584173,
+     "UPF": 0.037726111143600013,
+     "N6": 0.0012308651979827177,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6101041332413998,
+     "UPF": 0.006440126924611091,
+     "N6": 0.3834557398339892,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9790434813230617,
+     "UPF": 0.008262224013934711,
+     "N6": 0.012694294663003584,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 199.0,
+     "prb_ul": 18923.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5930.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 170.0,
+     "prb_ul": 12192.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.074,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 2,
+   "t": 4.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9663401568029405,
+     "UPF": 0.03238508612430836,
+     "N6": 0.00127475707275109,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6030617622187078,
+     "UPF": 0.006166713595593305,
+     "N6": 0.39077152418569894,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9664606129931548,
+     "UPF": 0.008325179796082048,
+     "N6": 0.025214207210763208,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 198.0,
+     "prb_ul": 18986.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5980.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 185.0,
+     "prb_ul": 11882.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.085,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 3,
+   "t": 5.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9669927046744123,
+     "UPF": 0.03144015131045663,
+     "N6": 0.0015671440151310456,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.608735179106131,
+     "UPF": 0.004974984289289745,
+     "N6": 0.3862898366045793,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9643108834492125,
+     "UPF": 0.01367104944938329,
+     "N6": 0.022018067101404252,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 19010.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 6030.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 208.0,
+     "prb_ul": 12068.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.062,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 4,
+   "t": 6.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9761707571954567,
+     "UPF": 0.022620152161811097,
+     "N6": 0.0012090906427322714,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6050959306323902,
+     "UPF": 0.004024103188518265,
+     "N6": 0.39087996617909154,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9687205379812064,
+     "UPF": 0.009930151773445936,
+     "N6": 0.021349310245347624,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 198.0,
+     "prb_ul": 18907.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5950.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 220.0,
+     "prb_ul": 12350.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.091,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 5,
+   "t": 7.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9774470605512725,
+     "UPF": 0.021317774797389232,
+     "N6": 0.0012351646513383057,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6081204864206614,
+     "UPF": 0.004927949380794589,
+     "N6": 0.386951564198544,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9638262296784288,
+     "UPF": 0.010112456402917445,
+     "N6": 0.02606131391865373,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 188.0,
+     "prb_ul": 18939.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5970.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 227.0,
+     "prb_ul": 12361.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.078,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 6,
+   "t": 8.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9675822789618926,
+     "UPF": 0.03109588067005715,
+     "N6": 0.001321840368050232,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6002263445144757,
+     "UPF": 0.004538744012410011,
+     "N6": 0.3952349114731144,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9607936377554404,
+     "UPF": 0.008592216819847575,
+     "N6": 0.030614145424712087,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 200.0,
+     "prb_ul": 18875.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5990.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 190.0,
+     "prb_ul": 11998.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.077,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 7,
+   "t": 9.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9810026687545653,
+     "UPF": 0.01786012670616487,
+     "N6": 0.00113720453926984,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6086100588570047,
+     "UPF": 0.004155992427745109,
+     "N6": 0.3872339487152502,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9695429385806903,
+     "UPF": 0.01042884515749809,
+     "N6": 0.020028216261811654,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 191.0,
+     "prb_ul": 18638.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 263.0,
+     "prb_ul": 5920.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 190.0,
+     "prb_ul": 12151.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.086,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 8,
+   "t": 10.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9694566447661026,
+     "UPF": 0.029387176734730024,
+     "N6": 0.0011561784991674152,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6117472796512118,
+     "UPF": 0.005985839993324671,
+     "N6": 0.3822668803554635,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9741056835930441,
+     "UPF": 0.00782020651153192,
+     "N6": 0.018074109895424045,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 186.0,
+     "prb_ul": 18745.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5940.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 155.0,
+     "prb_ul": 11970.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.076,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 9,
+   "t": 11.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9610521624760662,
+     "UPF": 0.037538920231026944,
+     "N6": 0.0014089172929069049,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.5994101404759407,
+     "UPF": 0.005916518106786887,
+     "N6": 0.3946733414172724,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9684373786814622,
+     "UPF": 0.009300240932295131,
+     "N6": 0.02226238038624268,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 196.0,
+     "prb_ul": 18815.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5900.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 185.0,
+     "prb_ul": 12148.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.082,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 10,
+   "t": 12.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9661475132860259,
+     "UPF": 0.0324240469388382,
+     "N6": 0.001428439775135932,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.5992205250234495,
+     "UPF": 0.005351903251370295,
+     "N6": 0.3954275717251802,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9644378754992766,
+     "UPF": 0.008677729722796925,
+     "N6": 0.026884394777926483,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 221.0,
+     "prb_ul": 19244.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 6010.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 200.0,
+     "prb_ul": 12033.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.079,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 11,
+   "t": 13.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9543483336736359,
+     "UPF": 0.044471516677917815,
+     "N6": 0.0011801496484463154,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.5974446798062433,
+     "UPF": 0.006689179187185516,
+     "N6": 0.39586614100657125,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9590351811188325,
+     "UPF": 0.012902061459939862,
+     "N6": 0.028062757421227647,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 178.0,
+     "prb_ul": 19001.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 6030.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 255.0,
+     "prb_ul": 12232.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.072,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 12,
+   "t": 14.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9449072175382627,
+     "UPF": 0.0535102987952671,
+     "N6": 0.001582483666470218,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6035189040204786,
+     "UPF": 0.006362004033407762,
+     "N6": 0.3901190919461136,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9583201414562932,
+     "UPF": 0.012092150787283549,
+     "N6": 0.029587707756423314,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 195.0,
+     "prb_ul": 19099.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 273.0,
+     "prb_ul": 6040.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 230.0,
+     "prb_ul": 12380.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.08,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 13,
+   "t": 15.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9737171502948259,
+     "UPF": 0.025113420257151055,
+     "N6": 0.0011694294480231295,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6074327708803973,
+     "UPF": 0.005111588974038723,
+     "N6": 0.387455640145564,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.960279809448419,
+     "UPF": 0.011244445359076405,
+     "N6": 0.02847574519250461,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 198.0,
+     "prb_ul": 19272.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 268.0,
+     "prb_ul": 6020.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 249.0,
+     "prb_ul": 12079.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.07,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 14,
+   "t": 16.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9593847432538495,
+     "UPF": 0.03930372669976866,
+     "N6": 0.0013115300463818742,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6079441907952284,
+     "UPF": 0.005799957804840842,
+     "N6": 0.38625585139993074,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9635822008252646,
+     "UPF": 0.011219460639971795,
+     "N6": 0.02519833853476362,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 193.0,
+     "prb_ul": 18914.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5980.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 185.0,
+     "prb_ul": 12030.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.093,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 15,
+   "t": 17.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9806242988454914,
+     "UPF": 0.018043887961341917,
+     "N6": 0.0013318131931666724,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6152066532156849,
+     "UPF": 0.004181704723318118,
+     "N6": 0.38061164206099696,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9619857145082258,
+     "UPF": 0.008573934022286494,
+     "N6": 0.029440351469487744,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 190.0,
+     "prb_ul": 18925.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 268.0,
+     "prb_ul": 5960.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 215.0,
+     "prb_ul": 11896.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.073,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 16,
+   "t": 18.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.963979245659549,
+     "UPF": 0.03477549391339054,
+     "N6": 0.001245260427060467,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6077632216877609,
+     "UPF": 0.004844539640316591,
+     "N6": 0.3873922386719226,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9639037322248533,
+     "UPF": 0.010635627944325321,
+     "N6": 0.025460639830821453,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 18999.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 5890.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 210.0,
+     "prb_ul": 12208.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.087,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 17,
+   "t": 19.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9698595513512862,
+     "UPF": 0.028969039464544547,
+     "N6": 0.0011714091841692129,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6088966643203453,
+     "UPF": 0.0051108219414570015,
+     "N6": 0.38599251373819776,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9715750750481308,
+     "UPF": 0.008401288956452858,
+     "N6": 0.02002363599541636,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 195.0,
+     "prb_ul": 18809.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 255.0,
+     "prb_ul": 5890.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 183.0,
+     "prb_ul": 12012.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.071,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 18,
+   "t": 20.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9639609484499089,
+     "UPF": 0.03495868063560536,
+     "N6": 0.0010803709144857482,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.6169530981234285,
+     "UPF": 0.004508063155529769,
+     "N6": 0.37853883872104177,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9568134722601512,
+     "UPF": 0.008629018708333477,
+     "N6": 0.03455750903151527,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 178.0,
+     "prb_ul": 18681.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 5880.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 200.0,
+     "prb_ul": 12185.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.08,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "none",
+    "threatened": null,
+    "reason": "no service threatened",
+    "gate": "",
+    "regime": "",
+    "candidates": [],
+    "safe": []
+   },
+   "actuation": null
+  },
+  {
+   "i": 19,
+   "t": 21.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.8,
+    "sensors": 0.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9618775720061297,
+     "UPF": 0.03705395965929517,
+     "N6": 0.0010684683345751934,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4400516621096872,
+     "UPF": 0.0027833693335138636,
+     "N6": 0.5571649685567989,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.9625701838193826,
+     "UPF": 0.008244140440353463,
+     "N6": 0.029185675740263893,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 168.0,
+     "prb_ul": 18915.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5790.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 210.0,
+     "prb_ul": 12022.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.062,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "camera",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "realloc_cam"
+    ],
+    "safe": [
+     "realloc_cam",
+     "none"
+    ]
+   },
+   "actuation": {
+    "n6_s": 0.247,
+    "app_s": 0.052,
+    "ran_s": 0.001
+   }
+  },
+  {
+   "i": 20,
+   "t": 22.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.5,
+    "sensors": 0.004
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9655415683550357,
+     "UPF": 0.033222607706582336,
+     "N6": 0.001235823938381976,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4256626133845825,
+     "UPF": 0.003385339100232861,
+     "N6": 0.5709520475151847,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.22133956609843367,
+     "UPF": 0.0021274850616714133,
+     "N6": 0.7765329488398949,
+     "_matched": 250
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 194.0,
+     "prb_ul": 18691.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5810.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 163.0,
+     "prb_ul": 11967.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.099,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "camera",
+    "reason": "hold"
+   },
+   "actuation": null
+  },
+  {
+   "i": 21,
+   "t": 23.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 0.694
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9765236130292018,
+     "UPF": 0.022241391539446837,
+     "N6": 0.0012349954313513605,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4249328380078518,
+     "UPF": 0.002608311788196686,
+     "N6": 0.5724588502039515,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.040892114063873296,
+     "UPF": 0.00029994208177040933,
+     "N6": 0.9588079438543563,
+     "_matched": 242
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 206.0,
+     "prb_ul": 18722.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 268.0,
+     "prb_ul": 5780.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 155.0,
+     "prb_ul": 12130.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.077,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "hold"
+   },
+   "actuation": null
+  },
+  {
+   "i": 22,
+   "t": 24.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9677308263276354,
+     "UPF": 0.03100982920395369,
+     "N6": 0.0012593444684109334,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42713612520759825,
+     "UPF": 0.003973330887369233,
+     "N6": 0.5688905439050325,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.022645586915633134,
+     "UPF": 0.00020609109423399665,
+     "N6": 0.9771483219901329,
+     "_matched": 203
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 201.0,
+     "prb_ul": 18772.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5870.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 215.0,
+     "prb_ul": 11941.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.081,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 23,
+   "t": 25.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9559666789864975,
+     "UPF": 0.04255692306777657,
+     "N6": 0.001476397945726026,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42163141706854784,
+     "UPF": 0.004637618660857009,
+     "N6": 0.5737309642705951,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.01425220036686789,
+     "UPF": 9.87514025451618e-05,
+     "N6": 0.985649048230587,
+     "_matched": 150
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 203.0,
+     "prb_ul": 18985.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5940.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 200.0,
+     "prb_ul": 12098.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.083,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 24,
+   "t": 26.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.983975678242052,
+     "UPF": 0.014856730663428113,
+     "N6": 0.0011675910945198613,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41486048604831416,
+     "UPF": 0.0028034696856084258,
+     "N6": 0.5823360442660774,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.011560746780178242,
+     "UPF": 0.00012674841092793183,
+     "N6": 0.9883125048088939,
+     "_matched": 118
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 181.0,
+     "prb_ul": 18975.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5870.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 205.0,
+     "prb_ul": 11953.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.079,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 25,
+   "t": 27.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9632470009454542,
+     "UPF": 0.03543509313338272,
+     "N6": 0.0013179059211630316,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.420162642931369,
+     "UPF": 0.003932605502592329,
+     "N6": 0.5759047515660387,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.009641328745970885,
+     "UPF": 0.00011925135946628298,
+     "N6": 0.9902394198945629,
+     "_matched": 81
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 185.0,
+     "prb_ul": 19102.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6070.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 220.0,
+     "prb_ul": 12319.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.056,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 26,
+   "t": 28.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.4,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9676641739914856,
+     "UPF": 0.031068466666733935,
+     "N6": 0.0012673593417803775,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4266093592755512,
+     "UPF": 0.0038110468723890293,
+     "N6": 0.5695795938520597,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.009050322902723826,
+     "UPF": 9.153604557000861e-05,
+     "N6": 0.9908581410517062,
+     "_matched": 53
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 173.0,
+     "prb_ul": 18825.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5920.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 240.0,
+     "prb_ul": 12118.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.095,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "camera",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 27,
+   "t": 29.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9703804258622387,
+     "UPF": 0.028580697360519207,
+     "N6": 0.001038876777242033,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4289843873710977,
+     "UPF": 0.00451055745341988,
+     "N6": 0.5665050551754824,
+     "_matched": 1050
+    },
+    "sensors": {
+     "RAN": 0.007445589328277612,
+     "UPF": 3.768254713737676e-05,
+     "N6": 0.992516728124585,
+     "_matched": 6
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 188.0,
+     "prb_ul": 18740.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5900.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 175.0,
+     "prb_ul": 11887.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.083,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 28,
+   "t": 30.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9600391525305353,
+     "UPF": 0.03866158327410469,
+     "N6": 0.0012992641953600349,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4178662086874907,
+     "UPF": 0.0034512131082628968,
+     "N6": 0.5786825782042464,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 199.0,
+     "prb_ul": 19133.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 6020.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 215.0,
+     "prb_ul": 12223.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.059,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 29,
+   "t": 31.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9556999146289581,
+     "UPF": 0.04326824225667595,
+     "N6": 0.0010318431143659281,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42373274632531777,
+     "UPF": 0.003941643705022934,
+     "N6": 0.5723256099696593,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 181.0,
+     "prb_ul": 19140.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6020.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 200.0,
+     "prb_ul": 11900.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.087,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 30,
+   "t": 32.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9622820794485146,
+     "UPF": 0.0361281836347882,
+     "N6": 0.0015897369166971804,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4227428525880834,
+     "UPF": 0.0043761582072760746,
+     "N6": 0.5728809892046405,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 203.0,
+     "prb_ul": 18819.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6100.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 255.0,
+     "prb_ul": 12519.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.088,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 31,
+   "t": 33.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9529738661128087,
+     "UPF": 0.0457019706097521,
+     "N6": 0.0013241632774392304,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.43134743550722504,
+     "UPF": 0.0033228724378788375,
+     "N6": 0.5653296920548961,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 193.0,
+     "prb_ul": 19086.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 6070.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 215.0,
+     "prb_ul": 12316.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.08,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 32,
+   "t": 34.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.972482245246757,
+     "UPF": 0.026340567137972552,
+     "N6": 0.00117718761527043,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42589863949718565,
+     "UPF": 0.0038433317195456732,
+     "N6": 0.5702580287832687,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 195.0,
+     "prb_ul": 19013.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5930.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 218.0,
+     "prb_ul": 12271.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.075,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 33,
+   "t": 35.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9564680497323975,
+     "UPF": 0.042223626713149054,
+     "N6": 0.0013083235544534327,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4201062637415194,
+     "UPF": 0.0033563474216049913,
+     "N6": 0.5765373888368757,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 173.0,
+     "prb_ul": 18944.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 5970.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 195.0,
+     "prb_ul": 11873.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.079,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 34,
+   "t": 36.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9570551495806814,
+     "UPF": 0.041586763590955714,
+     "N6": 0.0013580868283628842,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4167747177008392,
+     "UPF": 0.004216760699483521,
+     "N6": 0.5790085215996773,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 201.0,
+     "prb_ul": 19033.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 263.0,
+     "prb_ul": 6010.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 243.0,
+     "prb_ul": 12320.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.072,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 35,
+   "t": 37.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.964273122120753,
+     "UPF": 0.034513186902598636,
+     "N6": 0.0012136909766483144,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41407138594291804,
+     "UPF": 0.003474716719975918,
+     "N6": 0.5824538973371061,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 175.0,
+     "prb_ul": 18898.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6080.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 260.0,
+     "prb_ul": 12487.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.087,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 36,
+   "t": 38.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9644818379792727,
+     "UPF": 0.03404994401906223,
+     "N6": 0.001468218001665074,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41826220331983444,
+     "UPF": 0.003407096398562785,
+     "N6": 0.5783307002816027,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 19181.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 6080.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 230.0,
+     "prb_ul": 12128.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.081,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 37,
+   "t": 39.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9546481842702641,
+     "UPF": 0.043924308157956206,
+     "N6": 0.0014275075717796726,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41643421044326095,
+     "UPF": 0.0049063086620977706,
+     "N6": 0.5786594808946413,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 161.0,
+     "prb_ul": 19111.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6060.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 285.0,
+     "prb_ul": 12135.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.065,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 38,
+   "t": 40.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9524577787326491,
+     "UPF": 0.04634149279864105,
+     "N6": 0.0012007284687097792,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4343074961058493,
+     "UPF": 0.004639167259213771,
+     "N6": 0.561053336634937,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 210.0,
+     "prb_ul": 18897.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5980.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 220.0,
+     "prb_ul": 12344.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.094,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 39,
+   "t": 41.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9703515990094717,
+     "UPF": 0.028600059740034496,
+     "N6": 0.0010483412504938188,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4233991661978417,
+     "UPF": 0.0029609491355829017,
+     "N6": 0.5736398846665753,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 186.0,
+     "prb_ul": 18796.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 5940.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 185.0,
+     "prb_ul": 12247.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.077,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 40,
+   "t": 42.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9518176383353882,
+     "UPF": 0.04683144490628771,
+     "N6": 0.0013509167583240164,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4212767383600449,
+     "UPF": 0.004001402216948542,
+     "N6": 0.5747218594230065,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 190.0,
+     "prb_ul": 19071.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 6030.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 251.0,
+     "prb_ul": 12201.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.066,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 41,
+   "t": 43.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.961174801043506,
+     "UPF": 0.03759615450900758,
+     "N6": 0.001229044447486417,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42053444228795356,
+     "UPF": 0.004392832709725738,
+     "N6": 0.5750727250023208,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 186.0,
+     "prb_ul": 19049.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 275.0,
+     "prb_ul": 6020.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 213.0,
+     "prb_ul": 12094.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.079,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 42,
+   "t": 44.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.970965203978017,
+     "UPF": 0.027812982040012712,
+     "N6": 0.00122181398197025,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4242109380161805,
+     "UPF": 0.003710648578194453,
+     "N6": 0.572078413405625,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 201.0,
+     "prb_ul": 19052.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6010.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 205.0,
+     "prb_ul": 12221.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.092,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 43,
+   "t": 45.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9750069680476304,
+     "UPF": 0.023736847810097474,
+     "N6": 0.0012561841422720481,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42731018944558735,
+     "UPF": 0.003951234268533183,
+     "N6": 0.5687385762858795,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 198.0,
+     "prb_ul": 18911.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6000.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 228.0,
+     "prb_ul": 12161.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.074,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 44,
+   "t": 46.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.4,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9643049455480543,
+     "UPF": 0.03424813090445543,
+     "N6": 0.0014469235474902286,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4415133298768696,
+     "UPF": 0.004716225813445133,
+     "N6": 0.5537704443096853,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 203.0,
+     "prb_ul": 18788.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 278.0,
+     "prb_ul": 5700.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 218.0,
+     "prb_ul": 11966.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.086,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "camera",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 45,
+   "t": 47.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9415419522771973,
+     "UPF": 0.057240503063299954,
+     "N6": 0.0012175446595027682,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.44924639424630786,
+     "UPF": 0.003407729362539913,
+     "N6": 0.5473458763911522,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 18708.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.309,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 5610.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 323.0,
+     "prb_ul": 11873.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.076,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 46,
+   "t": 48.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9552466290084035,
+     "UPF": 0.043621553271640016,
+     "N6": 0.0011318177199564961,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.44227805885457216,
+     "UPF": 0.003688431331670802,
+     "N6": 0.5540335098137571,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 193.0,
+     "prb_ul": 18633.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.447,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5610.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 305.0,
+     "prb_ul": 11886.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.06,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 47,
+   "t": 49.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9625177614218159,
+     "UPF": 0.03619571019374046,
+     "N6": 0.001286528384443626,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41852218912733385,
+     "UPF": 0.003928278446812764,
+     "N6": 0.5775495324258534,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 198.0,
+     "prb_ul": 18929.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5890.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 240.0,
+     "prb_ul": 12247.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.095,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 48,
+   "t": 50.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9654088331974885,
+     "UPF": 0.033287454606433176,
+     "N6": 0.0013037121960783142,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4207819579353515,
+     "UPF": 0.00442410351382262,
+     "N6": 0.5747939385508258,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 18907.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6140.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.095,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 253.0,
+     "prb_ul": 12331.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.078,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 49,
+   "t": 51.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9632912461080421,
+     "UPF": 0.03545763118733579,
+     "N6": 0.0012511227046221355,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41631230590825213,
+     "UPF": 0.0046492087325349,
+     "N6": 0.579038485359213,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 211.0,
+     "prb_ul": 19121.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5980.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 170.0,
+     "prb_ul": 12224.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.077,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 50,
+   "t": 52.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9523873481952305,
+     "UPF": 0.046469023778179616,
+     "N6": 0.0011436280265898454,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4177529121175046,
+     "UPF": 0.005398785944553032,
+     "N6": 0.5768483019379425,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 185.0,
+     "prb_ul": 18966.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 6070.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 215.0,
+     "prb_ul": 12029.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.077,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 51,
+   "t": 53.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.4,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9748813487569081,
+     "UPF": 0.024052269747368907,
+     "N6": 0.0010663814957229375,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.41714980103085564,
+     "UPF": 0.004436196885969982,
+     "N6": 0.5784140020831744,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 18854.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 268.0,
+     "prb_ul": 5990.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 160.0,
+     "prb_ul": 12036.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.068,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "camera",
+    "reason": "min predicted cost among safe actions",
+    "gate": "N6",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 52,
+   "t": 54.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.2,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9426346415251002,
+     "UPF": 0.056061535106137726,
+     "N6": 0.0013038233687619992,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4198299252338925,
+     "UPF": 0.00546821027068897,
+     "N6": 0.5747018644954185,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 193.0,
+     "prb_ul": 18793.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 5880.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 248.0,
+     "prb_ul": 12439.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.087,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 53,
+   "t": 55.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9695492856692317,
+     "UPF": 0.02896252523022581,
+     "N6": 0.0014881891005424498,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4156923245698578,
+     "UPF": 0.005064936670574499,
+     "N6": 0.5792427387595677,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 185.0,
+     "prb_ul": 19167.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 6080.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 288.0,
+     "prb_ul": 12175.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.075,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 54,
+   "t": 56.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9484780479802996,
+     "UPF": 0.05004461652026716,
+     "N6": 0.0014773354994332764,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.42018541096706147,
+     "UPF": 0.004499116358164203,
+     "N6": 0.5753154726747743,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 198.0,
+     "prb_ul": 18905.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 260.0,
+     "prb_ul": 6040.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 235.0,
+     "prb_ul": 12264.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.081,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 55,
+   "t": 57.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.0,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9599299029933684,
+     "UPF": 0.038774370808137205,
+     "N6": 0.00129572619849436,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4312136435371202,
+     "UPF": 0.0038441047067442305,
+     "N6": 0.5649422517561355,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 173.0,
+     "prb_ul": 18907.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.379,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 265.0,
+     "prb_ul": 5960.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 208.0,
+     "prb_ul": 12192.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.084,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 56,
+   "t": 58.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.3,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9686825439654625,
+     "UPF": 0.030033807377309377,
+     "N6": 0.0012836486572281125,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4221741416332971,
+     "UPF": 0.004546458358053409,
+     "N6": 0.5732794000086495,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 140.0,
+     "prb_ul": 19037.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 275.0,
+     "prb_ul": 6060.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 274.0,
+     "prb_ul": 12171.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.075,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  },
+  {
+   "i": 57,
+   "t": 59.0,
+   "y": {
+    "control": 0.0,
+    "camera": 0.1,
+    "sensors": 1.0
+   },
+   "breaches": 0,
+   "shares": {
+    "control": {
+     "RAN": 0.9835048678998747,
+     "UPF": 0.015246516532650597,
+     "N6": 0.001248615567474765,
+     "_matched": 50
+    },
+    "camera": {
+     "RAN": 0.4250971557283686,
+     "UPF": 0.004021934902342762,
+     "N6": 0.5708809093692887,
+     "_matched": 1050
+    }
+   },
+   "load": {
+    "camera_mbps": 10.08,
+    "n_sensors": 25
+   },
+   "ran": {
+    "1": {
+     "prb_dl": 183.0,
+     "prb_ul": 18691.0,
+     "thp_dl": 0.001,
+     "thp_ul": 10.378,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "2": {
+     "prb_dl": 270.0,
+     "prb_ul": 5930.0,
+     "thp_dl": 0.001,
+     "thp_ul": 0.094,
+     "n_ue": 1,
+     "n_ind": 1
+    },
+    "3": {
+     "prb_dl": 195.0,
+     "prb_ul": 12110.0,
+     "thp_dl": 0.001,
+     "thp_ul": 2.078,
+     "n_ue": 1,
+     "n_ind": 1
+    }
+   },
+   "decision": {
+    "action": "realloc_cam",
+    "threatened": "sensors",
+    "reason": "min predicted cost among safe actions",
+    "gate": "no-telemetry",
+    "regime": "",
+    "candidates": [
+     "cam_rate_60"
+    ],
+    "safe": [
+     "cam_rate_60",
+     "realloc_cam"
+    ]
+   },
+   "actuation": null
+  }
+ ],
+ "actions": [
+  {
+   "t": 21.0,
+   "action": "realloc_cam",
+   "latency": {
+    "n6_s": 0.247,
+    "app_s": 0.052,
+    "ran_s": 0.001
+   }
+  }
+ ]
+}

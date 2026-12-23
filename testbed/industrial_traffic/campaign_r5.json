@@ -1,0 +1,251 @@
+{
+ "_comment": "R5 confirmatory test (supervisor comments 6 and 9), pre-registered in docs/r5_preregistration_2026-12-22.md before any R5 data: 12 NEW workloads (camera/N6/sensor levels not in R4), same base configuration, actions, window and telemetry as R4; 3 repetitions. All models are fitted and calibrated on R4 only. Run: PROFILES_JSON=profiles_ran_slices.json python3 campaign_r4.py campaign_r5.json results_r5_<date>",
+ "duration_s": 15,
+ "window_s": [
+  4,
+  13
+ ],
+ "repetitions": 3,
+ "seed": 20261223,
+ "health_every": 10,
+ "telemetry_reps": [
+  1,
+  2
+ ],
+ "ran": {
+  "xapp": "192.168.71.171:7000"
+ },
+ "base_ran": [
+  [
+   2,
+   "ul",
+   0,
+   100,
+   0,
+   10,
+   10
+  ]
+ ],
+ "base_queues": {
+  "1": [
+   "P-4",
+   "P-1"
+  ],
+  "2": [
+   1000000,
+   2000000
+  ],
+  "3": [
+   3000000,
+   6000000
+  ]
+ },
+ "workloads": [
+  {
+   "id": "c8_n6drop_p13",
+   "disturbance": "D1_n6_capacity_drop",
+   "camera_mbps": 8,
+   "n_sensors": 25,
+   "parent_mbps": 13,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c11_n6drop_p15",
+   "disturbance": "D1_n6_capacity_drop",
+   "camera_mbps": 11,
+   "n_sensors": 25,
+   "parent_mbps": 15,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c14_n6drop_p18",
+   "disturbance": "D1_n6_capacity_drop",
+   "camera_mbps": 14,
+   "n_sensors": 25,
+   "parent_mbps": 18,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c8_sensburst_s60",
+   "disturbance": "D2_sensor_burst",
+   "camera_mbps": 8,
+   "n_sensors": 60,
+   "parent_mbps": 24,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c11_sensburst_s65",
+   "disturbance": "D2_sensor_burst",
+   "camera_mbps": 11,
+   "n_sensors": 65,
+   "parent_mbps": 24,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c14_sensburst_s70",
+   "disturbance": "D2_sensor_burst",
+   "camera_mbps": 14,
+   "n_sensors": 70,
+   "parent_mbps": 24,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c15_camsurge_p22",
+   "disturbance": "D3_camera_surge_n6",
+   "camera_mbps": 15,
+   "n_sensors": 25,
+   "parent_mbps": 22,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c17_camsurge_p22",
+   "disturbance": "D3_camera_surge_n6",
+   "camera_mbps": 17,
+   "n_sensors": 25,
+   "parent_mbps": 22,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "c19_camsurge_p22",
+   "disturbance": "D3_camera_surge_n6",
+   "camera_mbps": 19,
+   "n_sensors": 25,
+   "parent_mbps": 22,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "radio_c29",
+   "disturbance": "D4_camera_surge_radio",
+   "camera_mbps": 29,
+   "n_sensors": 25,
+   "parent_mbps": 40,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "radio_c31",
+   "disturbance": "D4_camera_surge_radio",
+   "camera_mbps": 31,
+   "n_sensors": 25,
+   "parent_mbps": 40,
+   "bg_ul_mbps": 0
+  },
+  {
+   "id": "radio_c29_b4",
+   "disturbance": "D4_camera_surge_radio",
+   "camera_mbps": 29,
+   "n_sensors": 25,
+   "parent_mbps": 40,
+   "bg_ul_mbps": 4
+  }
+ ],
+ "actions": {
+  "none": {},
+  "realloc_cam": {
+   "q1_delta": [
+    2000000,
+    1000000
+   ],
+   "q3": [
+    1000000,
+    3000000
+   ]
+  },
+  "realloc_s_small": {
+   "q1_delta": [
+    -2000000,
+    -2000000
+   ],
+   "q3": [
+    5000000,
+    8000000
+   ]
+  },
+  "realloc_s_large": {
+   "q1_delta": [
+    -5000000,
+    -4000000
+   ],
+   "q3": [
+    8000000,
+    12000000
+   ]
+  },
+  "headdrop_20": {
+   "q3_leaf": 20
+  },
+  "realloc_s_small_headdrop_20": {
+   "q1_delta": [
+    -2000000,
+    -2000000
+   ],
+   "q3": [
+    5000000,
+    8000000
+   ],
+   "q3_leaf": 20
+  },
+  "cam_rate_60": {
+   "cam_rate_factor": 0.6
+  },
+  "ran_mmtc_ul40": {
+   "ran": [
+    [
+     3,
+     "ul",
+     0,
+     40,
+     0
+    ]
+   ]
+  },
+  "ran_embb_ul60": {
+   "ran": [
+    [
+     1,
+     "ul",
+     60,
+     100,
+     0
+    ]
+   ]
+  },
+  "ran_mmtc_ul40_cam_rate_60": {
+   "ran": [
+    [
+     3,
+     "ul",
+     0,
+     40,
+     0
+    ]
+   ],
+   "cam_rate_factor": 0.6
+  },
+  "realloc_cam_cam_rate_60": {
+   "q1_delta": [
+    2000000,
+    1000000
+   ],
+   "q3": [
+    1000000,
+    3000000
+   ],
+   "cam_rate_factor": 0.6
+  },
+  "ran_mmtc_ul40_headdrop_20": {
+   "ran": [
+    [
+     3,
+     "ul",
+     0,
+     40,
+     0
+    ]
+   ],
+   "q3_leaf": 20
+  }
+ },
+ "telemetry_actions": [
+  "none"
+ ]
+}

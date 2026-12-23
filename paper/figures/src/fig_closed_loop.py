@@ -2,7 +2,7 @@
 """Fig.: closed-loop runs on the testbed (live controller, R4 configuration). Rows: scenarios; columns: camera
 late-frame ratio and sensor freshness violations per second (the robot missed no deadline in any run); line = mean
 over 3 repetitions, band = min-max; dotted vertical line = disturbance at t = 20 s.
-Data: tgccs/results_closed_loop_r4/*_result.json (measured).
+Data: data/closed_loop_r4/*_result.json (measured).
 Outputs ../fig_closed_loop.pdf/.png"""
 import json, statistics as st
 from collections import defaultdict
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 plt.rcParams.update({"axes.edgecolor": "#8a8a8a", "xtick.color": "#4a4a4a", "ytick.color": "#4a4a4a", "axes.labelcolor": "#2f2f2f", "text.color": "#2f2f2f"})   # soft greys for axes, ticks and text
 
 HERE = Path(__file__).resolve().parent
-DIR = HERE.parents[2] / "tgccs/results_closed_loop_r4"
+DIR = HERE.parents[2] / "data/closed_loop_r4"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.0, "axes.titlesize": 7.8, "axes.titleweight": "bold",
                      "axes.labelsize": 7.2, "xtick.labelsize": 6.6, "ytick.labelsize": 6.6, "pdf.fonttype": 42})
 INK, GRID = "#3a3a3a", "#d9d9d9"
